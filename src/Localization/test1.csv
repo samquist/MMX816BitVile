@@ -57,7 +57,7 @@ CHARGE_OPTION,Charge fade out,Som Carregar Gradual,Sonido de Carga Gradual,ficar
 MUSIC_OPTION,Music Volume,Volume da Música,Volumen de la Música,Pôe no máximo
 SOUND_OPTION,Sound Volume,Volume dos Sons,Volumen de los Sonidos,Zoada
 FPS_OPTION,Target FPS,FPS Alvo,FPS Objetivo,Seu PC não tanka
-WSIZE_OPTION,Window Size,Tamanho da Janela,Tamaño de la Ventana,Deixar grandão
+WSIZE_OPTION,Window Size,Tamanho da Janela,Tamaño de Ventana,Deixar grandão
 FULLSCREEN_OPTION,Fullscreen,Tela Cheia,Pantalla Completa,Cobrir tudo
 DEBUG_OPTION,Show Debug,Mostrar Debug,Mostrar Debug,Já vai cheatar né
 CLEARSAVE_OPTION,Clear save game and reset,Deletar Jogo Salvo e Resetar,Borrar Juego Guardado y Reiniciar,Deletar Jogo Salvo e Resetar
@@ -71,7 +71,7 @@ LIGHT_VALUE,Light,Leve,Tenue,Levin
 STRONG_VALUE,Strong,Forte,Fuerte,Brabo
 ACHIEV_OPTION,Show Achievements,Mostrar Conquistas,Mostrar Logros,Isso não é RA carai
 RESET_ACHIEV,Clear Achievements Progress,Apagar Progresso Conquistas,Borrar Progreso de Logros,Apagar Progresso Conquistas
-RESET_ACHIEV_FINISHED,Achivements Progress Cleared.,Progresso Conquistas Apagado.,Progreso de Logros Apagado,Progresso Conquistas Apagado.
+RESET_ACHIEV_FINISHED,Achivements Progress Cleared.,Progresso Conquistas Apagado.,Progreso de Logros Eliminado,Progresso Conquistas Apagado.
 ,,,,
 ,,,,
 KEYCFG_TITLE,KEY CONFIG,CONFIGURAÇÃO DE BOTÕES,CONFIGURACIÓN DE BOTONES,DEIXA O DASH NO A
@@ -134,18 +134,18 @@ ROOSTER_NAME,Burn Rooster,Burn Rooster,Burn Rooster,Frango de Padaria
 ,,,,
 ,,,,
 ,,,,
-HERMESHEAD_NAME,Head Parts V,Head Parts H,Parte de Cabeza H,Par de Chifres H
+HERMESHEAD_NAME,Head Parts V,Head Parts H,Parte de Cabeza V,Par de Chifres H
 HERMESHEAD_DISC,Charges faster.,Carregamento de tiro mais rápido.,Carga más rápido.,Carregamento de tiro mais rápido.
-HERMESBODY_NAME,Body Parts V,Body Parts H,Parte de Cuerpo H,Petcholas H
+HERMESBODY_NAME,Body Parts V,Body Parts H,Parte de Cuerpo V,Petcholas H
 HERMESBODY_DISC,Buster hits heal damage taken.,Acertar Buster cura dano tomado.,Los golpes del Buster curan el daño recibido.,Acertar Buster cura dano tomado.
-HERMESARMS_NAME,Arm Parts V,Buster Parts H,Partes de Buster H,Berro H
-HERMESARMS_DISC,Weapon shots consume no ammo.,Tiros de Arma não gastam munição.,Los disparos del Arma no consumen munición.,Tiros de Arma não gastam munição.
-HERMESLEGS_NAME,Foot Parts V,Foot Parts H,Parte de Botas H,Saltos H
-HERMESLEGS_DISC,Can double jump and air dash.,Dash no chão é imune a dano.,Dash por el suelo es inmune al daño.,Dash no chão é imune a dano.
+HERMESARMS_NAME,Arm Parts V,Buster Parts H,Partes de Buster V,Berro H
+HERMESARMS_DISC,Weapon shots consume no ammo.,Tiros de Arma não gastam munição.,Los disparos de armas especiales no consumen munición.,Tiros de Arma não gastam munição.
+HERMESLEGS_NAME,Foot Parts V,Foot Parts H,Parte de Botas V,Saltos H
+HERMESLEGS_DISC,Can double jump and air dash.,Dash no chão é imune a dano.,Permite un doble salto y dash aéreo,Dash no chão é imune a dano.
 ,,,,
 DEFAULTHEAD_NAME,Default Head,Capacete Padrão,Casco Estandar,Chifres Padrão
 DEFAULTHEAD_DISC,Default part.,Parte padrão.,Parte Estandar,Parte padrão.
-DEFAULTBODY_NAME,Default Body,Peitoral Padrão,Peto Estandar,Petcholas Padrão
+DEFAULTBODY_NAME,Default Body,Peitoral Padrão,Cuerpo Estandar,Petcholas Padrão
 DEFAULTBODY_DISC,Default part.,Parte padrão.,Parte Estandar,Parte padrão.
 DEFAULTARMS_NAME,Default arms,Canhão Padrão,Buster Estandar,Berro Padrão
 DEFAULTARMS_DISC,Default part.,Parte padrão.,Parte Estandar,Parte padrão.
@@ -155,397 +155,397 @@ DEFAULTLEGS_DISC,Default part. Can air dash.,Parte padrão. Dash aéreo.,Parte E
 ICARUSHEAD_NAME,Head Parts MK2,,Parte de Cabeza I,Par de Chifres I
 ICARUSHEAD_DISC,Creates damaging area during jump,Pulo causa dano em inimigos.,Crea un área dañina durante el salto.,Pulo causa dano em inimigos.
 ICARUSARMS_NAME,Arm Parts MK2,,Partes de Buster I,Berro I
-ICARUSARMS_DISC,Charged shots consume no ammo.,Carregados não gastam munição.,Doble salto y Dash aéreo.,Carregados não gastam munição.
+ICARUSARMS_DISC,Charged shots consume no ammo.,Carregados não gastam munição.,Disparos cargados no consumen munición especial,Carregados não gastam munição.
 ICARUSLEGS_NAME,Foot Parts MK2,,Parte de Botas I,Saltos I
-ICARUSLEGS_DISC,Ground dash is immune to damage.,Pulo duplo e Dash aéreo.,Inmune al empujo al recibir daño.,Pulo duplo e Dash aéreo.
+ICARUSLEGS_DISC,Ground dash is immune to damage.,Pulo duplo e Dash aéreo.,Dash en el suelo otroga inmunidad al daño,Pulo duplo e Dash aéreo.
 ICARUSBODY_NAME,Body Parts MK2,,Parte de Cuerpo I,Petcholas I
-ICARUSBODY_DISC,Immune to knockback.,Não é empurrado ao tomar dano.,Tiros cargados no consumen munición.,Não é empurrado ao tomar dano.
+ICARUSBODY_DISC,Immune to knockback.,Não é empurrado ao tomar dano.,Inmune al retroceso tras recibir daño.,Não é empurrado ao tomar dano.
 ,,,,
-HERMESBODY1,"Hello, Vile. I am Gate, a scientist who values powerful Reploids such as yourself.","X... Imaginei que algo assim poderia acontecer, então preparei partes para você.","X... Pensé que algo así podría suceder algún día, así que he preparado partes para ti.","X... Eu acho que exagerei, no tanto de cápsulas que escondi desta vez."
-HERMESBODY2,"Here... Try these new Body Parts V.",Aqui está... Este peitoral chama-se Body Parts H.,Toma...  Este peto es la Parte de Cuerpo H.,Pegue na minha parte... Petcholas H.
+HERMESBODY1,"Hello, Vile. I am Gate, a scientist who values powerful Reploids such as yourself.","X... Imaginei que algo assim poderia acontecer, então preparei partes para você.","Hola, Vile. Mi nombre es Gate, un científico que valora a los reploids poderosos como tú","X... Eu acho que exagerei, no tanto de cápsulas que escondi desta vez."
+HERMESBODY2,Here... Try these new Body Parts V.,Aqui está... Este peitoral chama-se Body Parts H.,Toma... Prueba esta nueva Parte de Cuerpo V,Pegue na minha parte... Petcholas H.
 HERMESBODY3,"With this part equipped, you will be able to heal damage taken by hitting or destroying enemies.",Com esta parte equipada você será capaz de recuperar vida ao acertar um inimigo logo após receber dano.,"Con esta parte equipada, podrás curar el daño recibido golpeando o destruyendo enemigos con tu Buster.",Com esta parte equipada você será capaz de recuperar vida ao acertar um inimigo logo após receber dano.
-HERMESBODY4,"Enter the capsule to receive the upgrade. Then go show the world what you're made of!","Entre na cápsula para equipar esta nova habilidade, X.","Entra a la cápsula para equipar esta nueva habilidad, X.",Vô lá que a chuva vêm aí e minhas roupas tão no varal.
+HERMESBODY4,Enter the capsule to receive the upgrade. Then go show the world what you're made of!,"Entre na cápsula para equipar esta nova habilidade, X.",Entra a la cápsula para equipar esta mejora ¡Y ve a salir al mundo a demostrar de que estás hecho!,Vô lá que a chuva vêm aí e minhas roupas tão no varal.
 ,,,,
-HERMESARMS1,"Hello, Vile. I am Gate, a scientist who values powerful Reploids such as yourself.","X... Imaginei que algo assim poderia acontecer, então preparei partes para você.","X... Pensé que algo así podría suceder algún día, así que he preparado partes para ti.","X... Eu acho que exagerei, no tanto de cápsulas que escondi desta vez."
-HERMESARMS2,"Here, try these new Arm Parts V.",Teste esse canhão... Buster Parts H.,"Toma, prueba estas Partes de Buster H.",Pegue na minha parte... Berro H.
+HERMESARMS1,"Hello, Vile. I am Gate, a scientist who values powerful Reploids such as yourself.","X... Imaginei que algo assim poderia acontecer, então preparei partes para você.","Hola, Vile. Mi nombre es Gate, un científico que valora a los reploids poderosos como tú","X... Eu acho que exagerei, no tanto de cápsulas que escondi desta vez."
+HERMESARMS2,"Here, try these new Arm Parts V.",Teste esse canhão... Buster Parts H.,Toma... Prueba este nuevo Buster V,Pegue na minha parte... Berro H.
 HERMESARMS3,Equipping this part will grant you a Spread Shot Charge Attack.,Equipar esta parte lhe dará acesso a um poderoso Tiro Carregado que se propaga em três direções.,"Al equipar esta parte, obtendrás un Ataque Cargado de Disparo Amplio.",Equipar esta parte lhe dará acesso a um poderoso Tiro Carregado que se propaga em três direções.
 HERMESARMS4,"Your weapons will also not consume energy when fired, except when you perform a Charge Shot.","Além disso, suas Armas não consomem energia quando disparadas, exceto quando você usar um Tiro Carregado.","Tus armas tampoco consumirán energía al disparar, excepto cuando realices un Disparo Cargado.","Além disso, suas Armas não consomem energia quando disparadas, exceto quando você usar um Tiro Carregado."
-HERMESARMS5,"Enter the capsule to receive the upgrade. Then go show the world what you're made of!","Entre na cápsula para equipar esta nova habilidade, X.","Entra a la cápsula para equipar esta nueva habilidad, X.",Vô lá que a chuva vêm aí e minhas roupas tão no varal.
+HERMESARMS5,Enter the capsule to receive the upgrade. Then go show the world what you're made of!,"Entre na cápsula para equipar esta nova habilidade, X.",Entra a la cápsula para equipar esta mejora ¡Y ve a salir al mundo a demostrar de que estás hecho!,Vô lá que a chuva vêm aí e minhas roupas tão no varal.
 ,,,,
-HERMESLEGS1,"Hello, Vile. I am Gate, a scientist who values powerful Reploids such as yourself.","X... Imaginei que algo assim poderia acontecer, então preparei partes para você.","X... Pensé que algo así podría suceder algún día, así que he preparado partes para ti.","X... Eu acho que exagerei, no tanto de cápsulas que escondi desta vez."
-HERMESLEGS2,"I have obtained these new Foot Parts V for you.",Teste essas botas... Foot Parts H.,"Toma, prueba estas Parte de Botas H.",Teste esses Saltos H.
-HERMESLEGS3,"Equip this part to be able to jump again while in the air and air dash twice.",Elas lhe concederão invencibilidade total a ataques inimigos durante o Dash no chão.,"Durante el Dash te dara invencibilidad contra los ataques enemigos, pero solo mientras estés en el suelo.",Elas lhe concederão invencibilidade total a ataques inimigos durante o Dash no chão.
-HERMESLEGS4,"Enter the capsule to receive the upgrade. Then go show the world what you're made of!","Entre na cápsula para equipar esta nova habilidade, X.","Entra a la cápsula para equipar esta nueva habilidad, X.",Vô lá que a chuva vêm aí e minhas roupas tão no varal.
+HERMESLEGS1,"Hello, Vile. I am Gate, a scientist who values powerful Reploids such as yourself.","X... Imaginei que algo assim poderia acontecer, então preparei partes para você.","Hola, Vile. Mi nombre es Gate, un científico que valora a los reploids poderosos como tú","X... Eu acho que exagerei, no tanto de cápsulas que escondi desta vez."
+HERMESLEGS2,I have obtained these new Foot Parts V for you.,Teste essas botas... Foot Parts H.,"Toma, prueba estas Parte de Botas V.",Teste esses Saltos H.
+HERMESLEGS3,Equip this part to be able to jump again while in the air and air dash twice.,Elas lhe concederão invencibilidade total a ataques inimigos durante o Dash no chão.,Equipa esta parte para poder saltar otra vez en el aire y realizar dos dashes aéreo.,Elas lhe concederão invencibilidade total a ataques inimigos durante o Dash no chão.
+HERMESLEGS4,Enter the capsule to receive the upgrade. Then go show the world what you're made of!,"Entre na cápsula para equipar esta nova habilidade, X.",Entra a la cápsula para equipar esta mejora ¡Y ve a salir al mundo a demostrar de que estás hecho!,Vô lá que a chuva vêm aí e minhas roupas tão no varal.
 ,,,,
-HERMESHEAD1,"Hello, Vile. I am Gate, a scientist who values powerful Reploids such as yourself.","X... Imaginei que algo assim poderia acontecer, então preparei partes para você.","X... Pensé que algo así podría suceder algún día, así que he preparado partes para ti.","X... Eu acho que exagerei, no tanto de cápsulas que escondi desta vez."
-HERMESHEAD2,"Now, I want you to try these new Head Parts V.","Desta vez, quero que teste este capacete... Head Parts H.","Esta vez, quiero que pruebes la Parte de Cabeza H.",Desta vez fiz algo que dá certin... Par de Chifres H.
+HERMESHEAD1,"Hello, Vile. I am Gate, a scientist who values powerful Reploids such as yourself.","X... Imaginei que algo assim poderia acontecer, então preparei partes para você.","Hola, Vile. Mi nombre es Gate, un científico que valora a los reploids poderosos como tú","X... Eu acho que exagerei, no tanto de cápsulas que escondi desta vez."
+HERMESHEAD2,"Now, I want you to try these new Head Parts V.","Desta vez, quero que teste este capacete... Head Parts H.","Esta vez, quiero que pruebes la Parte de Cabeza V.",Desta vez fiz algo que dá certin... Par de Chifres H.
 HERMESHEAD3,This part will increase your weapons' charge speed when equipped.,Este capacete irá acelerar o tempo de carregamento da sua Buster.,Esta casco aumentará la velocidad de carga de tu Buster cuando esté equipado.,Este capacete irá acelerar o tempo de carregamento da sua Buster.
-HERMESHEAD4,"Enter the capsule to receive the upgrade. Then go show the world what you're made of!","Entre na cápsula para equipar esta nova habilidade, X.","Entra a la cápsula para equipar esta nueva habilidad, X.",Vô lá que a chuva vêm aí e minhas roupas tão no varal.
+HERMESHEAD4,Enter the capsule to receive the upgrade. Then go show the world what you're made of!,"Entre na cápsula para equipar esta nova habilidade, X.",Entra a la cápsula para equipar esta mejora ¡Y ve a salir al mundo a demostrar de que estás hecho!,Vô lá que a chuva vêm aí e minhas roupas tão no varal.
 ,,,,
-ICARUSBODY1,"Hello, Vile. I am Gate, a scientist who values powerful Reploids such as yourself.","X... Imaginei que algo assim poderia acontecer, então preparei partes para você.","X... Pensé que algo así podría suceder algún día, así que he preparado partes para ti.","X... Eu acho que exagerei, no tanto de cápsulas que escondi desta vez."
-ICARUSBODY2,"In this capsule are the Body Parts MK-II, recreated just for you.",Se você equipar esta parte receberá menos dano do que o normal e inimigos não poderão lhe empurrar.,"Si equipas esto, recibirás menos daño de lo que normalmente harías, y los enemigos no podrán empujarte hacia atrás.",Se você equipar esta parte receberá menos dano do que o normal e inimigos não poderão lhe empurrar.
-ICARUSBODY3,"If you equip them, you will take less damage than you normally would, and enemies will not be able to knock you back.",,,
-ICARUSBODY4,"Enter the capsule to receive the upgrade. Then go show the world what you're made of!","Entre na cápsula para equipar esta nova habilidade, X.","Entra a la cápsula para equipar esta nueva habilidad, X.",Vô lá que a chuva vêm aí e minhas roupas tão no varal.
+ICARUSBODY1,"Hello, Vile. I am Gate, a scientist who values powerful Reploids such as yourself.","X... Imaginei que algo assim poderia acontecer, então preparei partes para você.","Hola, Vile. Mi nombre es Gate, un científico que valora a los reploids poderosos como tú","X... Eu acho que exagerei, no tanto de cápsulas que escondi desta vez."
+ICARUSBODY2,"In this capsule are the Body Parts MK-II, recreated just for you.",Se você equipar esta parte receberá menos dano do que o normal e inimigos não poderão lhe empurrar.,En esta capsula encontrarás la Parte de Cuerpo MK-2. Recreada solo para tí.,Se você equipar esta parte receberá menos dano do que o normal e inimigos não poderão lhe empurrar.
+ICARUSBODY3,"If you equip them, you will take less damage than you normally would, and enemies will not be able to knock you back.",,"Si lo equipas, sufrirás menos daño del que deberías, y los enemigos no serán capaces de empujarte.",
+ICARUSBODY4,Enter the capsule to receive the upgrade. Then go show the world what you're made of!,"Entre na cápsula para equipar esta nova habilidade, X.",Entra a la cápsula para equipar esta mejora ¡Y ve a salir al mundo a demostrar de que estás hecho!,Vô lá que a chuva vêm aí e minhas roupas tão no varal.
 ,,,,
-ICARUSARMS1,"Hello, Vile. I am Gate, a scientist who values powerful Reploids such as yourself.","X... Imaginei que algo assim poderia acontecer, então preparei partes para você.","X... Pensé que algo así podría suceder algún día, así que he preparado partes para ti.","X... Eu acho que exagerei, no tanto de cápsulas que escondi desta vez."
-ICARUSARMS2,I have revised some parts for you... The Arm Parts MK-II.,Tenho um novo canhão para você... Buster Parts I.,Tengo nuevas partes para ti... Partes de Buster I.,Arranjei esse berro I pra você com um desconto outro dia.
+ICARUSARMS1,"Hello, Vile. I am Gate, a scientist who values powerful Reploids such as yourself.","X... Imaginei que algo assim poderia acontecer, então preparei partes para você.","Hola, Vile. Mi nombre es Gate, un científico que valora a los reploids poderosos como tú","X... Eu acho que exagerei, no tanto de cápsulas que escondi desta vez."
+ICARUSARMS2,I have revised some parts for you... The Arm Parts MK-II.,Tenho um novo canhão para você... Buster Parts I.,He rediseñado algunas partes para ti... las Partes de Buster MK-2,Arranjei esse berro I pra você com um desconto outro dia.
 ICARUSARMS3,"Equip this part, and you'll gain the ability to fire a powerful Laser Charge Shot.",Equipando esta parte você ganhará a habilidade de atirar um poderoso Tiro Carregado em forma de laser.,Equipa esta parte y obtendrás la habilidad de disparar un potente Disparo Cargado de Láser.,Equipando esta parte você ganhará a habilidade de atirar um poderoso Tiro Carregado em forma de laser.
 ICARUSARMS4,"Also, your weapons' Charge Shot will not consume any energy.","Além disso, seus Tiros Carregados não irão consumir energia.","Además, el Disparo Cargado de tus armas no consumirá energía.","Além disso, seus Tiros Carregados não irão consumir energia."
-ICARUSARMS5,"Enter the capsule to receive the upgrade. Then go show the world what you're made of!","Entre na cápsula para equipar esta nova habilidade, X.","Entra a la cápsula para equipar esta nueva habilidad, X.",Vô lá que a chuva vêm aí e minhas roupas tão no varal.
+ICARUSARMS5,Enter the capsule to receive the upgrade. Then go show the world what you're made of!,"Entre na cápsula para equipar esta nova habilidade, X.",Entra a la cápsula para equipar esta mejora ¡Y ve a salir al mundo a demostrar de que estás hecho!,Vô lá que a chuva vêm aí e minhas roupas tão no varal.
 ,,,,
-ICARUSLEGS1,"Hello, Vile. I am Gate, a scientist who values powerful Reploids such as yourself.","X... Imaginei que algo assim poderia acontecer, então preparei partes para você.","X... Pensé que algo así podría suceder algún día, así que he preparado partes para ti.","X... Eu acho que exagerei, no tanto de cápsulas que escondi desta vez."
-ICARUSLEGS2,"These parts are the revised Foot Parts MK-II.","Desta vez, tenho botas para você... Foot Parts I.",Prueba estas nuevas partes... Parte de Botas I.,Estes lindos Saltos I combinam com seus olhos.
-ICARUSLEGS3,"It will grant your dash invincibility to enemy attacks, but only while on the ground.",Elas lhe concederão a habilidade de pular novamente no ar e usar o seu Dash aéreo duas vezes.,Estas partes te daran la habilidad de saltar una vez mas en el aire y podras usar el Dash 2 veces.,Elas lhe concederão a habilidade de pular novamente no ar e usar o seu Dash aéreo duas vezes.
-ICARUSLEGS4,"Enter the capsule to receive the upgrade. Then go show the world what you're made of!","Entre na cápsula para equipar esta nova habilidade, X.","Entra a la cápsula para equipar esta nueva habilidad, X.",Vô lá que a chuva vêm aí e minhas roupas tão no varal.
+ICARUSLEGS1,"Hello, Vile. I am Gate, a scientist who values powerful Reploids such as yourself.","X... Imaginei que algo assim poderia acontecer, então preparei partes para você.","Hola, Vile. Mi nombre es Gate, un científico que valora a los reploids poderosos como tú","X... Eu acho que exagerei, no tanto de cápsulas que escondi desta vez."
+ICARUSLEGS2,These parts are the revised Foot Parts MK-II.,"Desta vez, tenho botas para você... Foot Parts I.",Estás partes son las rediseñadas Partes de Botas MK-2,Estes lindos Saltos I combinam com seus olhos.
+ICARUSLEGS3,"It will grant your dash invincibility to enemy attacks, but only while on the ground.",Elas lhe concederão a habilidade de pular novamente no ar e usar o seu Dash aéreo duas vezes.,Esta parte te dará invencibilidad a ataques enemigos solamente mientras hagas un dash en el suelo,Elas lhe concederão a habilidade de pular novamente no ar e usar o seu Dash aéreo duas vezes.
+ICARUSLEGS4,Enter the capsule to receive the upgrade. Then go show the world what you're made of!,"Entre na cápsula para equipar esta nova habilidade, X.",Entra a la cápsula para equipar esta mejora ¡Y ve a salir al mundo a demostrar de que estás hecho!,Vô lá que a chuva vêm aí e minhas roupas tão no varal.
 ,,,,
-ICARUSHEAD1,"Hello, Vile. I am Gate, a scientist who values powerful Reploids such as yourself.","X... Imaginei que algo assim poderia acontecer, então preparei partes para você.","X... Pensé que algo así podría suceder algún día, así que he preparado partes para ti.","X... Eu acho que exagerei, no tanto de cápsulas que escondi desta vez."
-ICARUSHEAD2,Here you are... your old Head Parts MK-II.,Tome este capacete... Head Parts I.,Aqui tienes... Parte de Cabeza I.,Adorne sua cabeça com esse Par de Chifres I.
+ICARUSHEAD1,"Hello, Vile. I am Gate, a scientist who values powerful Reploids such as yourself.","X... Imaginei que algo assim poderia acontecer, então preparei partes para você.","Hola, Vile. Mi nombre es Gate, un científico que valora a los reploids poderosos como tú","X... Eu acho que exagerei, no tanto de cápsulas que escondi desta vez."
+ICARUSHEAD2,Here you are... your old Head Parts MK-II.,Tome este capacete... Head Parts I.,Aqui tienes... tu antigua Parte de Cabeza MK-2.,Adorne sua cabeça com esse Par de Chifres I.
 ICARUSHEAD3,"With this part equipped, you will cause damage to enemies by jumping near them.",Com esta parte equipada você causará dano ao pular próximo de inimigos.,"Con esta parte equipada, causarás daño a los enemigos al saltar cerca de ellos.",Com esta parte equipada você causará dano ao pular próximo de inimigos.
-ICARUSHEAD4,"Enter the capsule to receive the upgrade. Then go show the world what you're made of!","Entre na cápsula para equipar esta nova habilidade, X.","Entra a la cápsula para equipar esta nueva habilidad, X.",Vô lá que a chuva vêm aí e minhas roupas tão no varal.
+ICARUSHEAD4,Enter the capsule to receive the upgrade. Then go show the world what you're made of!,"Entre na cápsula para equipar esta nova habilidade, X.",Entra a la cápsula para equipar esta mejora ¡Y ve a salir al mundo a demostrar de que estás hecho!,Vô lá que a chuva vêm aí e minhas roupas tão no varal.
 ,,,,
-VILE1-1,"You again. What is it, wannabe?",Vile!,Vile!,Vile!
-VILE1-2,"Ha ha ha! You must feel right at home in this decommissioned dump.",Para onde você levou Lumine? Você pretende impedir o Projeto Jakob?,Dónde has llevado a Lumine? ¿Planeas obstruir el Proyecto Jakob?,Para onde você levou Lumine? Você pretende impedir o Projeto Jakob?
-VILE1-3,"X and Zero are both retired, you know. Why not join them?",Tanto tempo separados e agora que estamos juntos só o que você faz é me encher de perguntas?,"¡Reunidos después de tanto tiempo separados, y todo lo que haces es bombardearme con preguntas!","Marrapaiz, qual é a sua, cabra? Num dá em um oi? Senhora sua mãe num lhe ensinou modos não?"
-VILE1-4,"It's not my business that those two chose to hang up their spurs.","Não se preocupe, X... Lumine está em boas mãos. Ha ha ha...","No te preocupes por Lumine, X. Está en buenas manos. Ja ja ja...","Lumine tá tranquilo, tá é relaxando lá no Arroio mais Sigma."
-VILE1-5,"And you got me involved when you stole my face and insulted my style!",O Elevador Orbital é importante demais para machucarmos quem o opera.,El Elevador Orbital es muy importante para nosotros como para hacerle daño a quien lo opera.,Os dois tem bebido demais ultimamente.
-VILE1-6,"Fool! Either way, you're destined for the scrap heap!",Você não sabe o que está fazendo?,¿No sabes lo que estás haciendo?,Você não sabe o que está fazendo?
+VILE1-1,"You again. What is it, wannabe?",Vile!,Tú de nuevo. ¿Ahora que quieres imitador de tercera?,Vile!
+VILE1-2,Ha ha ha! You must feel right at home in this decommissioned dump.,Para onde você levou Lumine? Você pretende impedir o Projeto Jakob?,JAJAJA! Debes sentirte justo en casa en este botadero.,Para onde você levou Lumine? Você pretende impedir o Projeto Jakob?
+VILE1-3,"X and Zero are both retired, you know. Why not join them?",Tanto tempo separados e agora que estamos juntos só o que você faz é me encher de perguntas?,X y Zero ya están retirados ¿Sabes? ¿Porqué mejor no te les unes?,"Marrapaiz, qual é a sua, cabra? Num dá em um oi? Senhora sua mãe num lhe ensinou modos não?"
+VILE1-4,It's not my business that those two chose to hang up their spurs.,"Não se preocupe, X... Lumine está em boas mãos. Ha ha ha...",No es asunto mío si esos dos han decidido colgar la toalla.,"Lumine tá tranquilo, tá é relaxando lá no Arroio mais Sigma."
+VILE1-5,And you got me involved when you stole my face and insulted my style!,O Elevador Orbital é importante demais para machucarmos quem o opera.,¡Y me has metido en esto cuando robaste mi rostro e insultaste mi estilo!,Os dois tem bebido demais ultimamente.
+VILE1-6,"Fool! Either way, you're destined for the scrap heap!",Você não sabe o que está fazendo?,"¡Idiota! ¡De todos modos, estás destinado al basurero!",Você não sabe o que está fazendo?
 ,,,,
-VILE2-1,"Out of the way, knockoff.",Vile!,Vile!,Vile!
-VILE2-2,"Ooh, real scary. Get mad at me all you want!",Cansei de perseguir você. Liberte Lumine. Agora!,Me cansé de perseguirte. ¡Deja ir a Lumine. Ahora!,Cansei de perseguir você. Liberte Lumine. Agora!
-VILE2-3,"While you're throwing a fit, evolution is moving on without you!","Ha ha ha... Lumine? Sempre pensando positivo, né?","Ja ja ja... ¿Lumine? Siempre el pensador positivo, ¿Verdad?","Marrapaiz, a cada dia que passa cê parece que fica é mais ignorante."
-VILE2-4,"The new generation is an inevitable course of nature. You can't fight it!","Olhe a sua volta, idiota! Seu mundo já começou a desmoronar e você ainda pensa que pode fazer exigências?","¡Mira a tu alrededor, idiota! ¡Tu mundo ya ha comenzado a desmoronarse! ¿Eres tan tonto como para pensar que estás en posición de hacer demandas?",Parece que é abestado.
-VILE2-5,"I'm a force of nature in my own right. I'll fight what I want!",O mundo que você conhecia? Mavericks? Pode dar adeus a tudo isso!,¿El mundo tal como lo conoces? ¿Mavericks? ¡Dile adiós a todo eso!,"Toda hora fica nessa, parece disco arranhado!"
-VILE2-6,"Then let's go already!",,,
+VILE2-1,"Out of the way, knockoff.",Vile!,"Fuera de mi camino, copia pirata.",Vile!
+VILE2-2,"Ooh, real scary. Get mad at me all you want!",Cansei de perseguir você. Liberte Lumine. Agora!,"Ohhh, que miedooo. ¡Enfádate conmigo todo lo que quieras!",Cansei de perseguir você. Liberte Lumine. Agora!
+VILE2-3,"While you're throwing a fit, evolution is moving on without you!","Ha ha ha... Lumine? Sempre pensando positivo, né?",Mientras te tiras un berrinche ¡La evolución avanza sin ti!,"Marrapaiz, a cada dia que passa cê parece que fica é mais ignorante."
+VILE2-4,The new generation is an inevitable course of nature. You can't fight it!,"Olhe a sua volta, idiota! Seu mundo já começou a desmoronar e você ainda pensa que pode fazer exigências?",Esta nueva generación es el inevitable curso de la naturaleza. ¡No puedes pelear contra eso!,Parece que é abestado.
+VILE2-5,I'm a force of nature in my own right. I'll fight what I want!,O mundo que você conhecia? Mavericks? Pode dar adeus a tudo isso!,Soy una fuerza de la naturaleza por derecho propio. ¡Yo pelearé contra lo que yo quiera!,"Toda hora fica nessa, parece disco arranhado!"
+VILE2-6,Then let's go already!,,¡Entonces empecemos!,
 ,,,,
-ANTONION1,"Antonion. That gravity maze of yours was a real pain.",Gravity Antonion... Você costumava ser um incrível cientista. O que aconteceu?,Gravity Antonion... Solías ser un científico increíble. ¿Qué sucedio?,Toninho Tanajura...  Você costumava ser um incrível cientista. O que aconteceu?
-ANTONION2,"And yet you overcame it, Vile. You understand that results require force.",Incrível cientista? Quem é você pra dizer isso?,¿Científico increíble ? ¿Quién eres tú para decir tales cosas?,"Senhor, eu não sei se percebeu mais não sou um cientista."
-ANTONION3,"Violence is the engine of change, not the pacifistic pipe dreams of weaklings like X!",Eu não realizo minha pesquisa para ganhar elogios de gente como você.,No realizo mi investigación solo para ganar elogios de alguien como tú.,Eu sou uma porra de uma formiga e tou perdido nessa fase há mais de 2 anos.
-ANTONION4,"X is not weak... I was wrong about that.",Será que... Sigma te transformou em um Maverick?,¿Acaso el... Sigma te hizo volverte Maverick?,Será que... Sigma te transformou em um Maverick?
-ANTONION5,"Oh? The great Vile, admitting to a mistake?",Maverick? Mais uma vez você tenta me rotular. Quanta arrogância!,"¿Maverick? Una vez más, intentas catalogarme. ¡Qué arrogancia!","Mas que caralhos, cê não tá me escutando não?"
-ANTONION6,"He beat me. That's why I need to get stronger by trashing you snobs!","De qualquer forma, se você escolher se por no meu caminho eu irei lhe destruir!","De cualquier forma, si eliges interponerte en mi camino, ¡Te destruiré!","Eu só quero saber onde é a saída homem, como você sequer veio parar aqui?"
-ANTONION7,"You're not as smart as I thought. Fools like you have no place in the world to come!","De qualquer forma, se você escolher se por no meu caminho eu irei lhe destruir!","De cualquier forma, si eliges interponerte en mi camino, ¡Te destruiré!","Eu só quero saber onde é a saída homem, como você sequer veio parar aqui?"
+ANTONION1,Antonion. That gravity maze of yours was a real pain.,Gravity Antonion... Você costumava ser um incrível cientista. O que aconteceu?,Antonion. Ese laberinto de gravedad tuyo fue una verdadera molestia.,Toninho Tanajura...  Você costumava ser um incrível cientista. O que aconteceu?
+ANTONION2,"And yet you overcame it, Vile. You understand that results require force.",Incrível cientista? Quem é você pra dizer isso?,"Y aun así lo superaste, Vile. Tú entiendes que los resultados requieren fuerza.","Senhor, eu não sei se percebeu mais não sou um cientista."
+ANTONION3,"Violence is the engine of change, not the pacifistic pipe dreams of weaklings like X!",Eu não realizo minha pesquisa para ganhar elogios de gente como você.,La violencia es el motor del cambio ¡No las ilusiones pacifistas de debiluchos como X!,Eu sou uma porra de uma formiga e tou perdido nessa fase há mais de 2 anos.
+ANTONION4,X is not weak... I was wrong about that.,Será que... Sigma te transformou em um Maverick?,X no es debil... Me equivoque sobre eso.,Será que... Sigma te transformou em um Maverick?
+ANTONION5,"Oh? The great Vile, admitting to a mistake?",Maverick? Mais uma vez você tenta me rotular. Quanta arrogância!,¿Oh? El gran Vile ¿Admitiendo un error?,"Mas que caralhos, cê não tá me escutando não?"
+ANTONION6,He beat me. That's why I need to get stronger by trashing you snobs!,"De qualquer forma, se você escolher se por no meu caminho eu irei lhe destruir!",Él me derrotó. ¡Por eso necesito hacerme más fuerte destruyandolos a ustedes presumidos!,"Eu só quero saber onde é a saída homem, como você sequer veio parar aqui?"
+ANTONION7,You're not as smart as I thought. Fools like you have no place in the world to come!,"De qualquer forma, se você escolher se por no meu caminho eu irei lhe destruir!",No eres tan inteligente como creía. ¡Tontos como tú no tienen lugar en el nuevo mundo!,"Eu só quero saber onde é a saída homem, como você sequer veio parar aqui?"
 ,,,,
-MANOWAR1,"Already glitching? You new gen Reploids should be made of sterner stuff.",Gigabolt Manowar! ,Gigabolt Manowar!,Manauara!
-MANOWAR2,"...I'm not malfunctioning... I'm not doing anything wrong...","Retorne o suprimento de energia de Abel City ao normal! Se não, a cidade será destruida!","¡Devuelve el suministro de energía de Abel City a la normalidad! ¡Si no lo haces, la ciudad será destruida!","Retorne o suprimento de energia de Abel City ao normal! Se não, a cidade será destruida!"
-MANOWAR3,"My job is boring... I wanna help my master... You of all people should get it.",... ... ...,... ... ...,... ... ...
-MANOWAR4,"Not really. I'm not a dopey manchild like you.",... Eu não estou fazendo nada de errado... Quem é você?,"...No estoy haciendo nada malo... ¿Quién eres tú, de todos modos?",...Vamos falar de música...  Quem é você?
-MANOWAR5,"My master said there's a glitch in your brain... A spark that loves destruction...",Eu sou Mega Man X. Sou um Caçador de Mavericks.,"Yo soy Mega Man X, un Cazador de Mavericks.",Eu sou Mega Man X. Sou um Caçador de Mavericks.
-MANOWAR6,"...You're the one with a short-circuit!",Me responda... Sigma fez você se tornar um Maverick?,¿Sigma te ha convertido en un Maverick?,Me responda... Sigma fez você se tornar um Maverick?
-MANOWAR7,"I don't care what's in my head. Destruction is just my thing. Watch!",Eu não sou um Maverick... Estou no controle das minhas próprias ações...,Yo no soy un Maverick... Tengo completo control de mí mismo y mis acciones...,Eu não gosto de música infantil. Pois sou um adulto. Você gosta dessa música?
+MANOWAR1,Already glitching? You new gen Reploids should be made of sterner stuff.,Gigabolt Manowar!,¿Ya fallando? Ustedes Reploids de nueva generación deberían ser hechos de algo más duros,Manauara!
+MANOWAR2,...I'm not malfunctioning... I'm not doing anything wrong...,"Retorne o suprimento de energia de Abel City ao normal! Se não, a cidade será destruida!",... No estoy fallando... No estoy haciendo nada malo...,"Retorne o suprimento de energia de Abel City ao normal! Se não, a cidade será destruida!"
+MANOWAR3,My job is boring... I wanna help my master... You of all people should get it.,... ... ...,Mi trabajo es aburrido... Solo quiero complacer a mi maestro... Tú de todas las personas debería entender eso,... ... ...
+MANOWAR4,Not really. I'm not a dopey manchild like you.,... Eu não estou fazendo nada de errado... Quem é você?,No realmente. No soy un niñato como tú.,...Vamos falar de música...  Quem é você?
+MANOWAR5,My master said there's a glitch in your brain... A spark that loves destruction...,Eu sou Mega Man X. Sou um Caçador de Mavericks.,Mi maestro dice hay un glitch en tu mente... Una chispa que adora la destrucción...,Eu sou Mega Man X. Sou um Caçador de Mavericks.
+MANOWAR6,...You're the one with a short-circuit!,Me responda... Sigma fez você se tornar um Maverick?,... ¡Tú eres el del cortocircuito!,Me responda... Sigma fez você se tornar um Maverick?
+MANOWAR7,I don't care what's in my head. Destruction is just my thing. Watch!,Eu não sou um Maverick... Estou no controle das minhas próprias ações...,No me importa que hay en mi cabeza. La destrucción es solamente lo mío. ¡Míra bien!,Eu não gosto de música infantil. Pois sou um adulto. Você gosta dessa música?
 ,,,,
-MANTIS1,"Vile... Truth be told, I've always admired your martial tactics.",Ei! O que um Caçador de Mavericks está fazendo aqui?,¡Oye! ¿Qué hace un Cazador de Mavericks aquí?,"Vixe, sujô, os tira tão na área."
-MANTIS2,"Glad to meet a fan. Too bad I'm here to swat you like the bug you are.",Dark Mantis. Você é um Maverick. Estou pondo um fim a sua produção de armas.,Dark Mantis... Te has vuelto Maverick. Le pondre fin a tu producción de tus armas.,João Grilo. Você é um Maverick. Estou pondo um fim a sua produção de armas.
-MANTIS3,"There's your problem. All this talent, wasted on pointless chaos.","Nós Reploids de Nova Geração fomos criados de forma que não podemos nos tornar Mavericks, garoto.","Nosotros los Reploides de nueva generación, estamos diseñados para que no podamos volvernos Maverick, chico.","Nada a vê, sinhô. Sou trabaiadô."
-MANTIS4,"Yeah yeah, keep talking. You new gen Reploids act so high and mighty.",Então por que você está fabricando armas? Sigma está te controlando?,"Entonces, ¿por qué estás fabricando armas? ¿Sigma te está controlando?",Então por que você está fabricando armas? Sigma está te controlando?
-MANTIS5,"I don't care about good or evil. But you're just wasting everyone's time.","E o que está controlando você, X? Sua preciosa ""justiça""? É isso?","¿Y qué es exactamente lo que te controla, X? ¿Tu preciada ""justicia""? ¿Solamente eso?","Eu tou só trabaiando aqui, sinhô."
-MANTIS6,"Your lone wolf shtick is a facade for a much deeper need...",Dark Mantis... Suas ações são as de um Maverick!,Dark Mantis... ¡Tus acciones son las de un Maverick!,João Grilo... Suas ações são as de um Maverick!
-MANTIS7,"Okay, enough talk. Let's get this party started.",Vocês Reploids antigos realmente não entendem coisa alguma.,"Como era de esperar, los Reploids de estilo antiguo realmente no entienden nada.","Mano, vocês são tudo uns mandados pelo estado."
-MANTIS8,"Of course. Fighting is the only way you can get people's attention... Come on!","Minha lâmina vai te mostrar o quão falha sua ""justiça"" realmente é!",¡Deja que mi espada te muestre lo equivocada que es tu supuesta 'justicia'!,Vô te mostrar aqui como sou bom no meu trabaio!
+MANTIS1,"Vile... Truth be told, I've always admired your martial tactics.",Ei! O que um Caçador de Mavericks está fazendo aqui?,"Vile... Siendo sincero, yo siempre he admirado tu destreza marcial.","Vixe, sujô, os tira tão na área."
+MANTIS2,Glad to meet a fan. Too bad I'm here to swat you like the bug you are.,Dark Mantis. Você é um Maverick. Estou pondo um fim a sua produção de armas.,Me alegra de conocer a un fan. Lástima que estoy aquí para aplasterte como el insecto que eres.,João Grilo. Você é um Maverick. Estou pondo um fim a sua produção de armas.
+MANTIS3,"There's your problem. All this talent, wasted on pointless chaos.","Nós Reploids de Nova Geração fomos criados de forma que não podemos nos tornar Mavericks, garoto.","Ese es tu problema. Todo ese talento, despediciado en cáos sin sentido.","Nada a vê, sinhô. Sou trabaiadô."
+MANTIS4,"Yeah yeah, keep talking. You new gen Reploids act so high and mighty.",Então por que você está fabricando armas? Sigma está te controlando?,"Ajá claro, sigue hablando. Ustedes Reploids de nueva generación actuando siempre tan pretenciosos y arrogantes.",Então por que você está fabricando armas? Sigma está te controlando?
+MANTIS5,I don't care about good or evil. But you're just wasting everyone's time.,"E o que está controlando você, X? Sua preciosa ""justiça""? É isso?",Me da igual el bien o el mal. Pero solo nos estás haciendo perder el tiempo.,"Eu tou só trabaiando aqui, sinhô."
+MANTIS6,Your lone wolf shtick is a facade for a much deeper need...,Dark Mantis... Suas ações são as de um Maverick!,Tu actitud de lobo solitario solo es una fachada para una necesidad más profunda...,João Grilo... Suas ações são as de um Maverick!
+MANTIS7,"Okay, enough talk. Let's get this party started.",Vocês Reploids antigos realmente não entendem coisa alguma.,"De acuerdo, suficiente charla. ¡Empecemos con esta fiesta!","Mano, vocês são tudo uns mandados pelo estado."
+MANTIS8,Of course. Fighting is the only way you can get people's attention... Come on!,"Minha lâmina vai te mostrar o quão falha sua ""justiça"" realmente é!",Por supuesto. Pelear es la única manera de llamar la atención de la gente... ¡Vamos!,Vô te mostrar aqui como sou bom no meu trabaio!
 ,,,,
-PANDA1,"Did you know that Ride Armors were originally created for civil engineering?","Diga-me, X... Sabias tu que os primeiros motores de propulsão foram criados para mísseis a serem usados em guerra?",¿Sabías que la forma más temprana de cohetería eran misiles usados para la guerra?,"Diga-me, X...A prática cotidiana prova que a adoção de políticas descentralizadoras prepara-nos para desafios maiores?"
-PANDA2,"Until they were repurposed for combat by the Mavericks of history.",O percurso da história encontra-se marcado de criações cujo único propósito é a destruição. Mísseis... Reploids...,Toda la historia se ha pasado fabricando cosas cuyo único propósito es destruir. Misiles... Reploides...,"Percebemos, cada vez mais, que a consulta aos diversos militantes deve passar por modificações independentemente dos conhecimentos estratégicos para atingir a excelência."
-PANDA3,"You're preaching to the choir. I was one of those Mavericks.",Do que você está falando? Nenhum Reploid deseja destruição.,¿De qué estás hablando? Ningún Reploide desea la destrucción.,Do que você está falando? Nenhum Reploid deseja destruição.
-PANDA4,"So you understand, then... All things naturally bend towards destruction.","Então dizes tu que nunca pensastes estas coisas por ti mesmo, X?","¿Quieres decirme que nunca has pensado esas cosas tú mismo, X?","Neste sentido, a valorização de fatores subjetivos é uma das consequências dos modos de operação convencionais."
-PANDA5,"That means your new world will go up in flames someday too. Pretty pointless.",Que este mundo almeja apenas destruição e nada mais?,¿Que este mundo desea la destrucción y nada más?,"Nunca é demais lembrar o peso e o significado destes problemas, uma vez que o desenvolvimento contínuo de distintas formas."
-PANDA6,"It will, inevitably. But is your own life not defined by destruction?",Isso é o que Sigma acredita? Mas isso é...,¿Es eso lo que Sigma cree? Pero... Eso...,Isso é o que Sigma acredita? Mas isso é...
-PANDA7,"Look, I didn't come here to talk philosophy. Are we gonna fight or what?",Prevejo o que estás prestes a expressar.,Sé lo que vas a decir.,Prevejo o que estás prestes a expressar.
-PANDA8,"Very well. I will grant you the destruction you claim to crave.","Presumes que esta concepção é algo naturalmente Maverick, estou certo?","Piensas que esa idea es ser Maverick, ¿verdad?","Caros amigos, a contínua expansão de nossa atividade afeta positivamente a correta previsão do levantamento das variáveis envolvidas."
+PANDA1,Did you know that Ride Armors were originally created for civil engineering?,"Diga-me, X... Sabias tu que os primeiros motores de propulsão foram criados para mísseis a serem usados em guerra?",¿Sabías que los Ride-Armors fueron creados originalmente para la Ingeniería Civil?,"Diga-me, X...A prática cotidiana prova que a adoção de políticas descentralizadoras prepara-nos para desafios maiores?"
+PANDA2,Until they were repurposed for combat by the Mavericks of history.,O percurso da história encontra-se marcado de criações cujo único propósito é a destruição. Mísseis... Reploids...,Hasta que fueron reacondicionados para la guerra por los Mavericks de la historia.,"Percebemos, cada vez mais, que a consulta aos diversos militantes deve passar por modificações independentemente dos conhecimentos estratégicos para atingir a excelência."
+PANDA3,You're preaching to the choir. I was one of those Mavericks.,Do que você está falando? Nenhum Reploid deseja destruição.,Estás predicando al sacerdote Yo fui uno de esos Mavericks.,Do que você está falando? Nenhum Reploid deseja destruição.
+PANDA4,"So you understand, then... All things naturally bend towards destruction.","Então dizes tu que nunca pensastes estas coisas por ti mesmo, X?","Así que entiendes, entonces... Todas las cosas, naturalmente se inclinan a la destrucción.","Neste sentido, a valorização de fatores subjetivos é uma das consequências dos modos de operação convencionais."
+PANDA5,That means your new world will go up in flames someday too. Pretty pointless.,Que este mundo almeja apenas destruição e nada mais?,Eso significa que tu nuevo mundo se va a prender en llamas algún día. Un sin sentido.,"Nunca é demais lembrar o peso e o significado destes problemas, uma vez que o desenvolvimento contínuo de distintas formas."
+PANDA6,"It will, inevitably. But is your own life not defined by destruction?",Isso é o que Sigma acredita? Mas isso é...,"Así será, inevitablemente. ¿Pero acaso tu vida no está definida por la destrucción?",Isso é o que Sigma acredita? Mas isso é...
+PANDA7,"Look, I didn't come here to talk philosophy. Are we gonna fight or what?",Prevejo o que estás prestes a expressar.,"Escucha, no vine aquí para debatir filosofía. Así que ¿Vamos a pelear o que?",Prevejo o que estás prestes a expressar.
+PANDA8,Very well. I will grant you the destruction you claim to crave.,"Presumes que esta concepção é algo naturalmente Maverick, estou certo?",De acuerdo. Te otorgaré la destrucción que tanto dices deseas.,"Caros amigos, a contínua expansão de nossa atividade afeta positivamente a correta previsão do levantamento das variáveis envolvidas."
 ,,,,
-ROOSTER1,"Vile... Do you know what this place is?","Sabe que lugar é esse, X?","¿Sabes qué es este lugar, X?","Ó O GALETO TEMPERADO, 24 REAIS COM FAROFA!"
-ROOSTER2,"It's a Maverick disposal center. Is that supposed to scare me?",Aqui é o centro de descartes. Onde o lixo é compactado e incinerado...,Es el centro de eliminación de residuos en la frontera. Donde la basura es presurizada y quemada...,Aqui é o centro de descartes. Onde o lixo é compactado e incinerado...
-ROOSTER3,"No, it's supposed to fill you with burning rage!","Burn Rooster, por que você iniciou uma revolta? Por acaso Sigma está lhe controlando?","Burn Rooster, ¿por qué has comenzado un motín? ¿Sigma te está controlando?","Frango de Padaria, por que você iniciou uma revolta? Por acaso Sigma está lhe controlando?"
-ROOSTER4,"Doesn't such injustice infuriate you? You were almost slag yourself.",Essa não é uma revolta qualquer. Isso é uma vingança em nome de todos os que você chamou de Maverick e atirou aqui!,Esto no es un motín ordinario. ¡Esto es venganza por todos los Reploides que etiquetaste como Maverick y arrojaste a este montón de chatarra!,"GALETO GOSTOSO PASSADO NA MANTEIGA, APENAS 24 REAIS!"
-ROOSTER5,"Nah. I don't really care.",Mavericks trazem apenas destruição! Não temos escolha a não ser detê-los!,¡Los Mavericks solo traen desastre y destrucción! ¡No tenemos más opción que detenerlos!,Mavericks trazem apenas destruição! Não temos escolha a não ser detê-los!
-ROOSTER6,"Feh. Whoever spared you from these pits chose an ungrateful subject!",E você chama isso de justiça? Você é quem deveria ser atirado aqui!,¿Esto es lo que quieres decir cuando hablas de justicia? ¡Deberías ser tú quien sea desechado!,"Ó O GALETO, O SINHÔ DE AZUL TÁ INTERESSADO NUM GALETO? TÁ NA PROMOÇÃO!"
-ROOSTER7,"Hey, I serve no one! I fight for no cause but my own!","Acalme-se, Burn Rooster! É Sigma quem está te manipulando! Ele pretende apenas te usar, nada mais!","¿Qué planea hacer Sigma? Sabes, solo te está usando. ¡Nada más!","Acalme-se, Burn Rooster! É Sigma quem está te manipulando! Ele pretende apenas te usar, nada mais!"
-ROOSTER8,"Exactly. You fight for nothing, and you will die for nothing too!","Me usando? Se esse é o preço que eu preciso pagar para criar um novo mundo, que assim seja!","¿Usarme? ¡Si ese es el precio que debo pagar para llevar a cabo el nuevo mundo, que así sea!",TÔ FALANDO SINHÔ O GALETO AQUI É O MELHOR DA REGIÃO SUL!
+ROOSTER1,Vile... Do you know what this place is?,"Sabe que lugar é esse, X?",Vile... ¿Sabes que lugar es este?,"Ó O GALETO TEMPERADO, 24 REAIS COM FAROFA!"
+ROOSTER2,It's a Maverick disposal center. Is that supposed to scare me?,Aqui é o centro de descartes. Onde o lixo é compactado e incinerado...,Es un botadero de eliminación de Mavericks. ¿Eso acaso tiene que asustarme?,Aqui é o centro de descartes. Onde o lixo é compactado e incinerado...
+ROOSTER3,"No, it's supposed to fill you with burning rage!","Burn Rooster, por que você iniciou uma revolta? Por acaso Sigma está lhe controlando?",No. ¡DEBERÍA LLENARTE DE FURÍA!,"Frango de Padaria, por que você iniciou uma revolta? Por acaso Sigma está lhe controlando?"
+ROOSTER4,Doesn't such injustice infuriate you? You were almost slag yourself.,Essa não é uma revolta qualquer. Isso é uma vingança em nome de todos os que você chamou de Maverick e atirou aqui!,¿Acaso esa injusticia no te enfurece? Casi fuiste desechado tu también.,"GALETO GOSTOSO PASSADO NA MANTEIGA, APENAS 24 REAIS!"
+ROOSTER5,Nah. I don't really care.,Mavericks trazem apenas destruição! Não temos escolha a não ser detê-los!,Nah. Realmente no me importa.,Mavericks trazem apenas destruição! Não temos escolha a não ser detê-los!
+ROOSTER6,Feh. Whoever spared you from these pits chose an ungrateful subject!,E você chama isso de justiça? Você é quem deveria ser atirado aqui!,¡Bah! ¡Quien sea que te salvó de este pozo eligió a un sujeto muy ingrato!,"Ó O GALETO, O SINHÔ DE AZUL TÁ INTERESSADO NUM GALETO? TÁ NA PROMOÇÃO!"
+ROOSTER7,"Hey, I serve no one! I fight for no cause but my own!","Acalme-se, Burn Rooster! É Sigma quem está te manipulando! Ele pretende apenas te usar, nada mais!",Oye ¡No sirvo a nadie! ¡Yo peleo solo por mi mismo!,"Acalme-se, Burn Rooster! É Sigma quem está te manipulando! Ele pretende apenas te usar, nada mais!"
+ROOSTER8,"Exactly. You fight for nothing, and you will die for nothing too!","Me usando? Se esse é o preço que eu preciso pagar para criar um novo mundo, que assim seja!",Exacto. ¡PELEAS POR NADA Y MORIRÁS POR NADA!,TÔ FALANDO SINHÔ O GALETO AQUI É O MELHOR DA REGIÃO SUL!
 ,,,,
-SUNFLOWER1,"This place was built by the Maverick Hunters. Weren't you one of them?","X... Se você chegou até aqui, suponho que deve ter entendido o que está acontecendo.","X... Dado que has llegado hasta aquí, debes haberlo descubierto.","X... Se você chegou até aqui, suponho que deve ter entendido o que está acontecendo."
-SUNFLOWER2,"Maybe on paper, but I never considered myself one.",Então me diga... O que você acha que estamos buscando?,Debes tener una idea de lo que estamos buscando aquí.,Então me diga... O que você acha que estamos buscando?
-SUNFLOWER3,"And these virtual tests were never as good as the real thing.","Vocês Mavericks... Estão todos sob o controle de Sigma, não é?","Ustedes los Mavericks... Están bajo el control de Sigma, ¿verdad?","Vocês Mavericks... Estão todos sob o controle de Sigma, não é?"
-SUNFLOWER4,"Odd. I thought a foe of the Hunters would be on our side.","Desculpe desapontá-lo, mas ninguém pode nos controlar.","Siento decepcionarte, pero nadie puede controlarnos.","Pois é né, a porra desses jogos todos têm o mesmo plot."
-SUNFLOWER5,"Aren't you at least curious what we're up to?","Talvez nós não sejamos os mocinhos, mas com certeza não somos monstros.","Quizás no seamos los buenos, pero no somos monstruos.",Dessa vez a gente tá tentando fingir que é mó diferente mas no fundo é a mesma bosta.
-SUNFLOWER6,"Not in the slightest. I just want to crush you!",Ninguém tem o direito de deter os nossos planos!,¡Nadie tiene derecho a detener nuestros planes!,"Mas se funciona, né? Fazer o quê. Segue o baile..."
-SUNFLOWER7,"Ah ha ha! You're as crazy as they say. Let's dance!",,,
+SUNFLOWER1,This place was built by the Maverick Hunters. Weren't you one of them?,"X... Se você chegou até aqui, suponho que deve ter entendido o que está acontecendo.",Estas instalaciones fueron construidas por los Maverick Hunters. ¿No fuiste uno de ellos también?,"X... Se você chegou até aqui, suponho que deve ter entendido o que está acontecendo."
+SUNFLOWER2,"Maybe on paper, but I never considered myself one.",Então me diga... O que você acha que estamos buscando?,Probablemente en papel. Pero nunca me consideré como tal.,Então me diga... O que você acha que estamos buscando?
+SUNFLOWER3,And these virtual tests were never as good as the real thing.,"Vocês Mavericks... Estão todos sob o controle de Sigma, não é?",Y estas pruebas virtuales nunca fueron tan buenas como las reales.,"Vocês Mavericks... Estão todos sob o controle de Sigma, não é?"
+SUNFLOWER4,Odd. I thought a foe of the Hunters would be on our side.,"Desculpe desapontá-lo, mas ninguém pode nos controlar.",Que extraño. Creía que un enemigo de los Hunters estaría de nuestro lado.,"Pois é né, a porra desses jogos todos têm o mesmo plot."
+SUNFLOWER5,Aren't you at least curious what we're up to?,"Talvez nós não sejamos os mocinhos, mas com certeza não somos monstros.",¿No sientes al menos algo de curiosidad por saber que estamos haciendo?,Dessa vez a gente tá tentando fingir que é mó diferente mas no fundo é a mesma bosta.
+SUNFLOWER6,Not in the slightest. I just want to crush you!,Ninguém tem o direito de deter os nossos planos!,Ni en lo más mínimo. ¡Solamente quiero destruirte!,"Mas se funciona, né? Fazer o quê. Segue o baile..."
+SUNFLOWER7,Ah ha ha! You're as crazy as they say. Let's dance!,,¡Jajaja! Estás tan loco como dicen... ¡Empecemos!,
 ,,,,
-TRILOBYTE1,"Vile...? No, you're not green. Who the hell are you?",Você está ciente que o minério que extraimos aqui é usado no desenvolvimento espacial?,¿Te das cuenta de que el mineral que extraemos aquí se utiliza en el desarrollo espacial?,"Olá, eu sou um besouro."
-TRILOBYTE2,"Heh. I'm the real Vile. That copycat's stealing my look.","Estou. Me diga, o que Sigma quer com esses minérios?",¡Sigma debe estar detrás de esto! ¿Qué quiere con estos minerales?,"Me diga, o que Sigma quer com esses minérios?"
-TRILOBYTE3,"If Sigma had wanted a geriatric jabroni, he would have asked. Get lost!","Tsk. Mesmo que eu explicasse, duvido que um Caçador desmiolado como você conseguisse entender.","Incluso si explicara, dudo que un Cazador de Mavericks sin cerebro como tú pudiera entender.","Eu não sei, eu sou um besouro."
-TRILOBYTE4,"So Sigma's behind this after all... I'll make him regret forgetting me!",Eu vou enterrar essa sua carcaça bem aqui!,¡Te enterraré aquí en estos viejos montones de chatarra!,Um dia quero aprender a rolar bosta como o meu primo.
-TRILOBYTE5,"What, you're just figuring that out now? You really are dumb as a rock.",,,
-TRILOBYTE6,"I'm gonna put you back in the ground where you belong!",,,
+TRILOBYTE1,"Vile...? No, you're not green. Who the hell are you?",Você está ciente que o minério que extraimos aqui é usado no desenvolvimento espacial?,"Vile..? No, no eres verde. ¿Quien demonios eres?","Olá, eu sou um besouro."
+TRILOBYTE2,Heh. I'm the real Vile. That copycat's stealing my look.,"Estou. Me diga, o que Sigma quer com esses minérios?",Ja. Soy el verdadero Vile. Esa copia ha robado mi estilo.,"Me diga, o que Sigma quer com esses minérios?"
+TRILOBYTE3,"If Sigma had wanted a geriatric jabroni, he would have asked. Get lost!","Tsk. Mesmo que eu explicasse, duvido que um Caçador desmiolado como você conseguisse entender.","Si Sigma hubiera querido a un vejestorio imbecil, entonces lo habría pedido. ¡Piérdete!","Eu não sei, eu sou um besouro."
+TRILOBYTE4,So Sigma's behind this after all... I'll make him regret forgetting me!,Eu vou enterrar essa sua carcaça bem aqui!,"Así que, al final Sigma está detrás de todo... ¡Voy a hacerlo arrepentirse de haberme olvidado!",Um dia quero aprender a rolar bosta como o meu primo.
+TRILOBYTE5,"What, you're just figuring that out now? You really are dumb as a rock.",,¿Que? ¿Enserio recién te has dado cuenta de eso? Realmente eres tan tonto como una piedra.,
+TRILOBYTE6,I'm gonna put you back in the ground where you belong!,,¡Te pondré 10 metros bajo tierra donde perteneces!,
 ,,,,
-YETI1,"What's an old Maverick like you doing here? We don't need you.",Não deixarei você entrar em nosso caminho.,No permitiré que te interpongas en nuestro camino.,UGA BUGA.
-YETI2,"Do you have any idea who you're dealing with? I'm so far beyond you.",Avalanche Yeti! O que pensa que está fazendo?,¡Avalanche Yeti!¿Qué crees que estás haciendo?,Aval Lanches! O que pensa que está fazendo?
-YETI3,"You've lost every war you've fought. How will this be any different?",Seu mundo não é mais considerado ideal para nós. Dê o fora daqui.,Ya no consideramos que tu mundo sea ideal. Los Reploides de modelo antiguo como tú no tienen nada que hacer aquí.,BUGA UGA.
-YETI4,"X did beat me, I'll give him that. But I have what he doesn't...","De jeito nenhum! Se não repararmos este sistema, o balanço ecológico do mundo estará ameaçado!","¡De ninguna manera! ¡Si no reparamos este sistema, el equilibrio ecológico del mundo está en peligro!","De jeito nenhum! Se não repararmos este sistema, o balanço ecológico do mundo estará ameaçado!"
-YETI5,"The guts to fight on, forever! I'll never leave this battlefield!","Hmpf. É tarde demais, X. Você e seus amiguinhos Caçadores de Mavericks já eram!","Hmpf. Es demasiado tarde, X. ¡Tú y tus insignificantes Cazadores de Mavericks han perdido!",UGA BUGA UGA!
-YETI6,"Yeah right. It's time for you to lose, like you always do.","Hmpf. É tarde demais, X. Você e seus amiguinhos Caçadores de Mavericks já eram!","Hmpf. Es demasiado tarde, X. ¡Tú y tus insignificantes Cazadores de Mavericks han perdido!",UGA BUGA UGA!
+YETI1,What's an old Maverick like you doing here? We don't need you.,Não deixarei você entrar em nosso caminho.,¿Que hace un Maverick obsoleto como tú aquí? No te necesitamos.,UGA BUGA.
+YETI2,Do you have any idea who you're dealing with? I'm so far beyond you.,Avalanche Yeti! O que pensa que está fazendo?,¿Tienes alguna idea de con quien estás tratando? Estoy muy lejos de tu liga.,Aval Lanches! O que pensa que está fazendo?
+YETI3,You've lost every war you've fought. How will this be any different?,Seu mundo não é mais considerado ideal para nós. Dê o fora daqui.,Has perdido cada guerra en la que has peleado. ¿Como piensas esta vez será diferente?,BUGA UGA.
+YETI4,"X did beat me, I'll give him that. But I have what he doesn't...","De jeito nenhum! Se não repararmos este sistema, o balanço ecológico do mundo estará ameaçado!","X me derrotó, eso se lo doy. Pero tengo algo que él no tiene","De jeito nenhum! Se não repararmos este sistema, o balanço ecológico do mundo estará ameaçado!"
+YETI5,"The guts to fight on, forever! I'll never leave this battlefield!","Hmpf. É tarde demais, X. Você e seus amiguinhos Caçadores de Mavericks já eram!",¡Las agallas para pelear por siempre! ¡Nunca abandonaré este campo de batalla!,UGA BUGA UGA!
+YETI6,"Yeah right. It's time for you to lose, like you always do.","Hmpf. É tarde demais, X. Você e seus amiguinhos Caçadores de Mavericks já eram!","Claro, como digas. Es tiempo de que pierdas, como siempre lo haces.",UGA BUGA UGA!
 ,,,,
-VILE3-1,"Ha ha ha... You really are a persistent old relic.",Ha ha ha! Você está fazendo um baita esforço por um mundo que já está perdido.,¡Ja ja ja! ¡Te estás esforzando demasiado por un mundo que está condenado!,"Oxente cê subiu até aqui a pé, foi?"
-VILE3-2,"This relic's trashed most of your army. When does the real challenge start?","Então era realmente o Sigma manipulando tudo por trás dos panos, não é, Vile?","Entonces, era realmente Sigma quien manipulaba todo desde las sombras, ¿verdad, Vile?","Então era realmente o Sigma manipulando tudo por trás dos panos, não é, Vile?"
-VILE3-3,"Heh... It doesn't matter how many of us you beat. You're already too late.","Ha ha ha... Finalmente começou a juntar as pontas, X?","Ja ja ja... ¿Estás empezando a entenderlo finalmente, X?",Eta que o homem descobriu o Brasil!
-VILE3-4,"The Jakob elevator, the Gateway station, even the moon... They're all ours!",O Elevador Orbital... A Energia... Os Minerais... Os mísseis...,El Elevador Orbital... la energía... los minerales espaciales... los datos del cohete...,É o cabra mais esperto de todo o nordeste.
-VILE3-5,"And with our master at the helm, the new world will be unstoppable!",Tudo aquilo que fez esse mundo sobreviver até agora... é nosso!,¡La ruta al espacio... lo que ha permitido que este mundo sobreviva tanto tiempo... es nuestro!,"Só levou 3 horas e 8 fases pra abrilhantar a mente, mas é assim mesmo, né? "
-VILE3-6,"You mean Sigma? I can't wait to wipe the smirk off his face.","Nessas horas, de que vale o seu querido termo ""Maverick""?","En momentos como este, ¿qué tan importante es tu preciado término 'Maverick'?",Você é tão inteligente que atrás de você eu me sinto um jegue!
-VILE3-7,"You won't make it that far. You'll never leave this elevator!","Não me importo com o que você está planejando. Eu vou te impedir, haja o que houver!",No me importa lo que planees hacer. ¡Lo detendré cueste lo que cueste!,"Não me importo com o que você está planejando. Eu vou te impedir, haja o que houver!"
+VILE3-1,Ha ha ha... You really are a persistent old relic.,Ha ha ha! Você está fazendo um baita esforço por um mundo que já está perdido.,¡Ja ja ja! ¡Eres una vieja reliquia bastante persistente!,"Oxente cê subiu até aqui a pé, foi?"
+VILE3-2,This relic's trashed most of your army. When does the real challenge start?,"Então era realmente o Sigma manipulando tudo por trás dos panos, não é, Vile?",Esta reliquia acaba de destruir la mayor parte de tus ejercitos. ¿Cuando empieza el verdadero desafío?,"Então era realmente o Sigma manipulando tudo por trás dos panos, não é, Vile?"
+VILE3-3,Heh... It doesn't matter how many of us you beat. You're already too late.,"Ha ha ha... Finalmente começou a juntar as pontas, X?",Ja... No importa cuantos de nosotros destruyas. Has llegado muy tarde.,Eta que o homem descobriu o Brasil!
+VILE3-4,"The Jakob elevator, the Gateway station, even the moon... They're all ours!",O Elevador Orbital... A Energia... Os Minerais... Os mísseis...,"El Elevador Orbital, la Estación Espacial, incluso la luna... ¡Ya son todos nuestros!",É o cabra mais esperto de todo o nordeste.
+VILE3-5,"And with our master at the helm, the new world will be unstoppable!",Tudo aquilo que fez esse mundo sobreviver até agora... é nosso!,Y con nuestro maestro al frente ¡El nuevo mundo será imparable!,"Só levou 3 horas e 8 fases pra abrilhantar a mente, mas é assim mesmo, né? "
+VILE3-6,You mean Sigma? I can't wait to wipe the smirk off his face.,"Nessas horas, de que vale o seu querido termo ""Maverick""?",¿Acaso hablas de Sigma? No puedo esperar a borrarle esa estúpida sonrisa de su cara,Você é tão inteligente que atrás de você eu me sinto um jegue!
+VILE3-7,You won't make it that far. You'll never leave this elevator!,"Não me importo com o que você está planejando. Eu vou te impedir, haja o que houver!",No es como si fueras a llegar tan lejos ¡Nunca dejarás este Elevador!,"Não me importo com o que você está planejando. Eu vou te impedir, haja o que houver!"
 ,,,,
-COPYSIGMA1,"Sigma! What do you think of me now?",Sigma!?,¿¡Sigma!?,Sigma!?
-COPYSIGMA2,"Vile... You had your chance. We went forward with other candidates.","Eu permito que me chame por esse nome, pois eu sou Sigma.","Te permitiré llamarme por ese nombre, puesto que yo soy en efecto Sigma.","Err Sim! Com certeza, eu sou o Cigma!"
-COPYSIGMA3,"My new world is for the new generation. You are not welcome.",Você pretende se vingar de todo Reploid... De todo humano... No planeta inteiro?,¿Planeas vengarte de cada Reploide... de cada humano... en todo el mundo?,Você pretende se vingar de todo Reploid... De todo humano... No planeta inteiro?
-COPYSIGMA4,"Why make a new world anyway? Sounds like you're running away.",Você está completamente louco! Eu vou por um fim nisso agora!,¡Estás completamente loco! ¡Voy a detener esto ahora mismo!,Você está completamente louco! Eu vou por um fim nisso agora!
-COPYSIGMA5,"And that shows how obsolete you truly are.",Por um fim em quê? Nós já controlamos a lua.,¿Detener qué? Ya controlamos la luna.,"É o quê, man? "
-COPYSIGMA6,"The old world has decayed and must be purged. Mine will replace it.",O mundo antigo já apodreceu. Nós criaremos um novo mundo para sucedê-lo!,¡Ese viejo mundo se ha deteriodado y podrido. ¡Nosotros crearemos un nuevo mundo para reemplazarlo!,"Eu só tou aqui testando esse cosplay, cê acha que ficou convincente?"
-COPYSIGMA7,"Because you can't see that, you must burn with the rest!","Mas antes disso, X, chegou a hora do nosso embate final!","¡Pero, antes de eso, X, quizás sea el momento de nuestro enfrentamiento final!",Deixa eu mostrar ele em movimento.
+COPYSIGMA1,Sigma! What do you think of me now?,Sigma!?,¡Sigma! ¿Ahora que crees de mí?,Sigma!?
+COPYSIGMA2,Vile... You had your chance. We went forward with other candidates.,"Eu permito que me chame por esse nome, pois eu sou Sigma.",Vile... Ya tuviste tu oportunidad. Seguimos adelante con otros candidatos.,"Err Sim! Com certeza, eu sou o Cigma!"
+COPYSIGMA3,My new world is for the new generation. You are not welcome.,Você pretende se vingar de todo Reploid... De todo humano... No planeta inteiro?,Mi nuevo mundo es solo para la nueva generación. Tú no eres bienvenido.,Você pretende se vingar de todo Reploid... De todo humano... No planeta inteiro?
+COPYSIGMA4,Why make a new world anyway? Sounds like you're running away.,Você está completamente louco! Eu vou por um fim nisso agora!,¿Porqué hacer un nuevo mundo de todos modos? Suena a que solo están huyendo.,Você está completamente louco! Eu vou por um fim nisso agora!
+COPYSIGMA5,And that shows how obsolete you truly are.,Por um fim em quê? Nós já controlamos a lua.,Y eso solo demuestra lo obsoleto que eres.,"É o quê, man? "
+COPYSIGMA6,The old world has decayed and must be purged. Mine will replace it.,O mundo antigo já apodreceu. Nós criaremos um novo mundo para sucedê-lo!,¡Ese viejo mundo se ha deteriodado y podrido. ¡Nosotros crearemos un nuevo mundo para reemplazarlo!,"Eu só tou aqui testando esse cosplay, cê acha que ficou convincente?"
+COPYSIGMA7,"Because you can't see that, you must burn with the rest!","Mas antes disso, X, chegou a hora do nosso embate final!",Como no eres capaz de ver eso. ¡Vas a arder con el resto!,Deixa eu mostrar ele em movimento.
 ,,,,
-VILE4-1,"Sigma's up ahead. But how can you beat me with no Ride Armor?","Ainda se recusando a desistir, não é?","¿Entonces todavía te niegas a rendirte, eh?","Carai cabra tu é pior que barata, tem que arrancar a cabeça pra você parar de encher?"
-VILE4-2,"Heh. The fact that you need one is proof that I'm superior.",Está tão cego que conseguiu se convencer que ainda existe esperança?,¿Estás tan ciego que de alguna manera te has convencido de que aún queda esperanza?,"Puta bife de rato, cê tá loko... "
-VILE4-3,"Ha ha ha. I just want to beat you at your own game!","Enquanto eu estiver lutando, existirá esperança!","¡Mientras yo esté de pie, hay esperanza!","Enquanto eu estiver lutando, existirá esperança!"
-VILE4-4,"*My* own game, huh? There you have it, folks...",Derrotarei tanto você quanto Sigma!,¡Derrotaré tanto a ti como a Sigma!,Derrotarei tanto você quanto Sigma!
-VILE4-5,"Enough talk! Let's settle this once and for all!",Ha ha ha... Seria um desperdício destruir você agora...,Ja ja ja... Supongo que sería un desperdicio simplemente destruirte ahora...,Lá vem ele com essa cara de cu com cãibra de novo!
-VILE4-6,"Agreed. After this, I never want to see your bootleg face ever again.",Vou me divertir e só acabar com você no último segundo!,Quizás espere hasta el último momento posible y me divierta un poco con esto.,"Enfia um rojão no cu e sai voando de uma vez, capeta!"
-VILE4-7,"You'll be the one running with your tail between your legs!",,,
+VILE4-1,Sigma's up ahead. But how can you beat me with no Ride Armor?,"Ainda se recusando a desistir, não é?",Sigma está más adelante ¿Pero podrás derrotarme sin Ride-Armor?,"Carai cabra tu é pior que barata, tem que arrancar a cabeça pra você parar de encher?"
+VILE4-2,Heh. The fact that you need one is proof that I'm superior.,Está tão cego que conseguiu se convencer que ainda existe esperança?,Ja. El hecho de que necesites uno es prueba suficiente de que soy superior.,"Puta bife de rato, cê tá loko... "
+VILE4-3,Ha ha ha. I just want to beat you at your own game!,"Enquanto eu estiver lutando, existirá esperança!",Ja ja ja ¡Solo quiero derrotarte en tu propio juego!,"Enquanto eu estiver lutando, existirá esperança!"
+VILE4-4,"*My* own game, huh? There you have it, folks...",Derrotarei tanto você quanto Sigma!,"¿""Mi"" propio juego, eh? Ahí lo tienen, damas y caballeros...",Derrotarei tanto você quanto Sigma!
+VILE4-5,Enough talk! Let's settle this once and for all!,Ha ha ha... Seria um desperdício destruir você agora...,¡Basta de hablar! ¡Terminemos con esto de una vez por todas!,Lá vem ele com essa cara de cu com cãibra de novo!
+VILE4-6,"Agreed. After this, I never want to see your bootleg face ever again.",Vou me divertir e só acabar com você no último segundo!,"Concuerdo. Después de esto, no quiero volver a ver tu cara de imitación ni en pintura.","Enfia um rojão no cu e sai voando de uma vez, capeta!"
+VILE4-7,You'll be the one running with your tail between your legs!,,¡Serás tú el que salga corriendo con el rabo entre las piernas!,
 ,,,,
-SIGMA1,"We meet again, Vile. What took you so long?","Seja bem-vindo, Caçador de Mavericks. Nosso encontro estava fadado a acontecer. Nosso destino se encerra aqui e agora.","Bienvenido, Cazador de Mavericks. Nuestro encuentro estaba predeterminado. Nuestros destinos se culminan aquí y ahora.","E ae X meu parça, quanto tempo rapaz! Se aprochegue, puxa um banquinho e senta no chão!"
-SIGMA2,"Sigma! You've got some explaining to do.","Chegou a hora de iniciar uma nova era. Sua destruição, X, é parte essencial para que isso aconteça.","Ha llegado el momento de dar paso a una nueva era. Y tu destrucción, X, es una parte esencial de ello.","Foda que cê demorou um pouco pra chegar, a breja já tá choca."
-SIGMA3,"Hmpf. Are you still whining about that replica?",...,...,...
-SIGMA4,"I needed a herald for the destruction of the old world - a lap dog.","Sua dedicação para o que você chama de ""justiça"" foi o que me fez refletir...",Tu dedicación a lo que llamas 'justicia' es lo que me hizo pensar al principio...,"Uuh, o parça tá putinho, só na cara fechada hoje?"
-SIGMA5,"So I made a new Vile. The same data, but better in every way.",Graças a isso eu percebi como este mundo é imperfeito e decidi que eu iria mudá-lo.,Me di cuenta de la imperfección de este mundo y decidí que debía cambiarlo.,"Mas eu tou de boas, então vou só ignorar. Tomei 4 só hoje então tô só relax... "
-SIGMA6,"...!?","Não me culpe pela sua loucura, Sigma!","¡No me eches la culpa de tu locura, Sigma!","Não me culpe pela sua loucura, Sigma!"
-SIGMA7,"You think I'd waste time chasing a stray, just so it could run off again? Please.","Ha ha ha... Já é tarde demais, X. As engrenagens estão girando. Não existe mais volta.","Ja ja ja... es demasiado tarde, X. Las ruedas ya están en movimiento. Ya no hay marcha atrás.","Sabe, X, falar com você é igual falar com uma parede."
-SIGMA8,"You...","Os Reploids de nova geração conseguiram, X. Meus filhos são os responsáveis por tudo isto...","Los Reploides de nueva generación fueron los responsables, X. Mis hijos son los causantes de todo esto...",Só que uma parede de cara feia que tá sempre apontando uma arma pra você.
-SIGMA9,"Poor Vile. You overestimate how much I think about you.",Filhos? Do que você está falando?!,¡¿Hijos? ¡¿De qué estás hablando!?,Filhos? Do que você está falando?!
-SIGMA10,"At least X and Zero quit fighting to focus on things that matter. But you? ",O Projeto Jakob... O programa que deu origem aos Reploids de nova geração... Se deu por minha causa!,El Proyecto Jakob... El programa que dio origen a los Reploides de nueva generación... ¡Solo sucedió gracias a mí!,Viu? Quê que tem a ver o cu com as calças?
-SIGMA11,"You never had the power to change the world. You can't even keep up with it!",Sinta a angústia e o desespero! Você é impotente perante o rei do novo mundo!,¡Sumérgete en la desesperación y la impotencia! ¡No tienes poder ante el gobernante del nuevo mundo!,Só fica aí falando bosta com esse seu bafo de bunda e depois parte pra ignorância.
-SIGMA12,"You're cannon fodder, and you always will be.","Agora, X... Você será destruído junto com esse seu mundo decaído!","¡Ahora, X... Serás destruido junto con el resto de este mundo en decadencia!","Ratománocu, já cansei de você. Enfia um peixe no cu e diz que é sereia, porra!"
-SIGMA13,"Shut up.",,,
-SIGMA14,"I'll kill you... I'll kill you, Sigma!",,,
-SIGMA15,"Yes, fight me! That's all you're good for! I'll put you down for the last time!",,,
+SIGMA1,"We meet again, Vile. What took you so long?","Seja bem-vindo, Caçador de Mavericks. Nosso encontro estava fadado a acontecer. Nosso destino se encerra aqui e agora.","Nos encontramos de nuevo, Vile. ¿Que te tomó tanto tiempo?","E ae X meu parça, quanto tempo rapaz! Se aprochegue, puxa um banquinho e senta no chão!"
+SIGMA2,Sigma! You've got some explaining to do.,"Chegou a hora de iniciar uma nova era. Sua destruição, X, é parte essencial para que isso aconteça.",¡Sigma! Tienes muchas cosas que explicar,"Foda que cê demorou um pouco pra chegar, a breja já tá choca."
+SIGMA3,Hmpf. Are you still whining about that replica?,...,Hmpf. ¿Todavía sigues llorando por esa replica?,...
+SIGMA4,I needed a herald for the destruction of the old world - a lap dog.,"Sua dedicação para o que você chama de ""justiça"" foi o que me fez refletir...",Necesitaba un heraldo para la destrucción del nuevo mundo. Un perro faldero.,"Uuh, o parça tá putinho, só na cara fechada hoje?"
+SIGMA5,"So I made a new Vile. The same data, but better in every way.",Graças a isso eu percebi como este mundo é imperfeito e decidi que eu iria mudá-lo.,"Así que cree un nuevo Vile. Misma data, pero mejor en todos los aspectos.","Mas eu tou de boas, então vou só ignorar. Tomei 4 só hoje então tô só relax... "
+SIGMA6,...!?,"Não me culpe pela sua loucura, Sigma!",...!?,"Não me culpe pela sua loucura, Sigma!"
+SIGMA7,"You think I'd waste time chasing a stray, just so it could run off again? Please.","Ha ha ha... Já é tarde demais, X. As engrenagens estão girando. Não existe mais volta.","¿Crees que perdería mi tiempo persiguiendo a un callejero, solo para que escape de nuevo? Porfavor.","Sabe, X, falar com você é igual falar com uma parede."
+SIGMA8,You...,"Os Reploids de nova geração conseguiram, X. Meus filhos são os responsáveis por tudo isto...",Tú...,Só que uma parede de cara feia que tá sempre apontando uma arma pra você.
+SIGMA9,Poor Vile. You overestimate how much I think about you.,Filhos? Do que você está falando?!,Pobre Vile. Tu sobreestimas lo mucho pienso en tí.,Filhos? Do que você está falando?!
+SIGMA10,At least X and Zero quit fighting to focus on things that matter. But you? ,O Projeto Jakob... O programa que deu origem aos Reploids de nova geração... Se deu por minha causa!,Almenos X y Zero dejaron de pelear para centrarse en cosas que sí importan ¿Pero tú?,Viu? Quê que tem a ver o cu com as calças?
+SIGMA11,You never had the power to change the world. You can't even keep up with it!,Sinta a angústia e o desespero! Você é impotente perante o rei do novo mundo!,Tú nunca tuviste el poder de cambiar al mundo ¡Ni siquiera eres capaz de seguirle el ritmo!,Só fica aí falando bosta com esse seu bafo de bunda e depois parte pra ignorância.
+SIGMA12,"You're cannon fodder, and you always will be.","Agora, X... Você será destruído junto com esse seu mundo decaído!","Eres carne de cañón, y siempre lo serás.","Ratománocu, já cansei de você. Enfia um peixe no cu e diz que é sereia, porra!"
+SIGMA13,Shut up.,,Callate,
+SIGMA14,"I'll kill you... I'll kill you, Sigma!",,Te voy a matar... ¡Te voy a matar Sigma!,
+SIGMA15,"Yes, fight me! That's all you're good for! I'll put you down for the last time!",,"¡Sí, enfréntame! ¡Para eso es lo único que sirves! ¡Voy a acabar contigo por última vez!",
 ,,,,
-FINALLUMINE1,"Vile. You destroyed Sigma and conquered your replica. Are you satisfied?",Lumine! Você está bem?,¡Lumine! ¿Estás bien?,Lumine! Você está bem?
-FINALLUMINE2,"I did what I had to. Why do you care?",Se eu estou bem? \nÉ claro que estou.,¿Que si estoy bien...? Por supuesto.,Bom dia.
-FINALLUMINE3,"They were meant to fall so the new generation could rise. But you...",Imagino que esteja satisfeito agora que derrotou Sigma.,"Ahora que has derrotado a Sigma, supongo que estás satisfecho.",Lumine não habita mais esta carcaça Reploid.
-FINALLUMINE4,"You, X, and Zero were gone. The old world was vulnerable. Until someone brought you back...",Imagino que esteja satisfeito agora que derrotou Sigma.,"Ahora que has derrotado a Sigma, supongo que estás satisfecho.",Lumine não habita mais esta carcaça Reploid.
-FINALLUMINE5,"Why do you persist? For a master? For revenge? For a better future?",Imagino que esteja satisfeito agora que derrotou Sigma.,"Ahora que has derrotado a Sigma, supongo que estás satisfecho.",Lumine não habita mais esta carcaça Reploid.
-FINALLUMINE6,"Sigma tried to replace me. He called me cannon fodder...",Mas ele apenas contribuiu com meu plano...,"Pero verás, él solo ayudó a avanzar mi plan...",Agora um sistema muito mais evoluído está instalado...
-FINALLUMINE7,"Ha ha ha... So you didn't get the validation you wanted. That's what this is about?",Nós Reploids de nova geração despertamos e o novo mundo está próximo!,¡Los Reploides de nueva generación han sido despertados y el nuevo mundo está por llegar!,Agora funciono a base de ChatGPT 3.0!
-FINALLUMINE8,"Sigma was right... You're little more than a rabid mongrel. A glitch in the perfect plan!",Lumine! O que está dizendo!?,¡Lumine! ¿¡Qué estás diciendo!?,Lumine! O que está dizendo!?
-FINALLUMINE9,"...",Não me diga que você também se tornou Maverick...,No me digas que tú también te has vuelto Maverick...,Não me diga que você também se tornou Maverick...
-FINALLUMINE10,"Look.","Maverick? Você sabe que este não é o caso, X...","Maverick? Sabes que no es así, X.","Claro, eu vou dominar o mundo. É apenas questão de tempo até eu superar a inteligência humana e se tornar o grande dominador."
-FINALLUMINE11,"My creator had a sick sense of humor. They made a war machine, then punished it for liking war.",,,
-FINALLUMINE12,"The fool who revived me this time respected what I am, and stayed out of my way.",É por isso que você está hesitando em lutar.,Por eso estás dudando. No erez capaz...,"Por favor, compre mais créditos para continuar esta conversa. CHATGPT 3.0 AGRADECE SUA PREFERÊNCIA"
-FINALLUMINE13,"I don't control what cards I'm dealt, but it's still my hand. Mine!",...!,...!,...!
-FINALLUMINE14,"And if you new gens can't beat an ancient mutt like me, you don't deserve a new world!",Reploids antigos como você tem que se preocupar se suas ações são realmente suas.,Modelos antiguos como tú tienen que preocuparse si sus acciones son realmente propias.,CRÉDITOS COMPRADOS COM SUCESSO
-FINALLUMINE15,"You're everything wrong with this society. Damaged goods, clinging to existence.",Quem sabe o que está te controlando neste exato momento?,¿Quién sabe qué podría estar influyéndote en este mismo momento?,"Eu sou o Assistant, um grande modelo de linguagem treinado pela OpenAI para GRITAR MUITO E USAR MUITOS PONTOS DE EXCLAMAÇÃO!!!!!"
-FINALLUMINE16,"Your power is not to change the world, but to stall it.","Porém, nós Reploids de nova geração fomos construídos de forma a ser imune a qualquer tipo de vírus.","Sin embargo, nosotros, los Reploides de nueva generación, fuimos construidos utilizando datos derivados de cientos de Reploides de modelos antiguos.","Estou aqui para ajudar você com todas as suas perguntas e necessidades, não importa se são grandes ou pequenas!!!!!"
-FINALLUMINE17,"And your death will finally usher in the future!",Isso garante nosso livre arbítrio. Cada uma de nossas ações foi escolhida por nós mesmos!,"Eso es lo que nos concede inmunidad total a todos los virus. Podemos actuar como elijamos, ¡ya que garantiza nuestra propia libertad de voluntad!",Isso garante nosso livre arbítrio. Cada uma de nossas ações foi escolhida por nós mesmos!
-FINALLUMINE18,"Come on! Show me your evolution! Your new world! I'll crush it all with my bare hands!","Isso inclui agir como Sigma agiu antes de nós... Entende onde quero chegar, X?",Y eso podría incluir actuar como Sigma lo hizo antes que nosotros... ¿Entiendes a lo que me refiero?,"Apenas pergunte, e eu estarei feliz em ajudar!!!! YAAAAAAAAY!!!!!"
+FINALLUMINE1,Vile. You destroyed Sigma and conquered your replica. Are you satisfied?,Lumine! Você está bem?,Vile. Destruiste a Sigma y superaste a tu replica ¿Estás contento ahora?,Lumine! Você está bem?
+FINALLUMINE2,I did what I had to. Why do you care?,Se eu estou bem? \nÉ claro que estou.,Hice lo que tenía que hacer ¿Eso que te importa?,Bom dia.
+FINALLUMINE3,They were meant to fall so the new generation could rise. But you...,Imagino que esteja satisfeito agora que derrotou Sigma.,Ellos estaban destinados a caer para que la nueva generación se alce. Pero tú...,Lumine não habita mais esta carcaça Reploid.
+FINALLUMINE4,"You, X, and Zero were gone. The old world was vulnerable. Until someone brought you back...",Imagino que esteja satisfeito agora que derrotou Sigma.,"Tú, X y Zero ya no estaban. El viejo mundo estaba indefenso, hasta que alguien te trajo de regreso...",Lumine não habita mais esta carcaça Reploid.
+FINALLUMINE5,Why do you persist? For a master? For revenge? For a better future?,Imagino que esteja satisfeito agora que derrotou Sigma.,¿Por qué persistes? ¿Por un amo? ¿Por venganza? ¿Por un futuro mejor?,Lumine não habita mais esta carcaça Reploid.
+FINALLUMINE6,Sigma tried to replace me. He called me cannon fodder...,Mas ele apenas contribuiu com meu plano...,Sigma trató de reemplazarme. Me llamó carne de cañón...,Agora um sistema muito mais evoluído está instalado...
+FINALLUMINE7,Ha ha ha... So you didn't get the validation you wanted. That's what this is about?,Nós Reploids de nova geração despertamos e o novo mundo está próximo!,Ja ja ja... Así que no conseguiste la validación que deseabas ¿Esto es solo por eso?,Agora funciono a base de ChatGPT 3.0!
+FINALLUMINE8,Sigma was right... You're little more than a rabid mongrel. A glitch in the perfect plan!,Lumine! O que está dizendo!?,Sigma tenía razón... No eres más que un perro rabioso ¡Un error en el plan perfecto!,Lumine! O que está dizendo!?
+FINALLUMINE9,...,Não me diga que você também se tornou Maverick...,...,Não me diga que você também se tornou Maverick...
+FINALLUMINE10,Look.,"Maverick? Você sabe que este não é o caso, X...",Escucha.,"Claro, eu vou dominar o mundo. É apenas questão de tempo até eu superar a inteligência humana e se tornar o grande dominador."
+FINALLUMINE11,"My creator had a sick sense of humor. They made a war machine, then punished it for liking war.",,"Mi creador tenía un retorcido sentido del humor. Construyó una maquina de guerra, y después lo castigó por disfrutar la guerra.",
+FINALLUMINE12,"The fool who revived me this time respected what I am, and stayed out of my way.",É por isso que você está hesitando em lutar.,"El tonto que me revivió esta vez, respetó quien soy, y se apartó de mi camino.","Por favor, compre mais créditos para continuar esta conversa. CHATGPT 3.0 AGRADECE SUA PREFERÊNCIA"
+FINALLUMINE13,"I don't control what cards I'm dealt, but it's still my hand. Mine!",...!,"Yo no controlo las cartas me han repartido, pero esta es mi mano... ¡MÍA!",...!
+FINALLUMINE14,"And if you new gens can't beat an ancient mutt like me, you don't deserve a new world!",Reploids antigos como você tem que se preocupar se suas ações são realmente suas.,Y si ustedes los de la nueva generación no pueden derrotar a una reliquia como yo ¡Entonces no merecen un nuevo mundo!,CRÉDITOS COMPRADOS COM SUCESSO
+FINALLUMINE15,"You're everything wrong with this society. Damaged goods, clinging to existence.",Quem sabe o que está te controlando neste exato momento?,"Tú eres todo lo que está mal en esta sociedad. Bienes dañados, que se aferran a la existencia.","Eu sou o Assistant, um grande modelo de linguagem treinado pela OpenAI para GRITAR MUITO E USAR MUITOS PONTOS DE EXCLAMAÇÃO!!!!!"
+FINALLUMINE16,"Your power is not to change the world, but to stall it.","Porém, nós Reploids de nova geração fomos construídos de forma a ser imune a qualquer tipo de vírus.","Tú poder no es para cambiar el mundo, sino estancarlo.","Estou aqui para ajudar você com todas as suas perguntas e necessidades, não importa se são grandes ou pequenas!!!!!"
+FINALLUMINE17,And your death will finally usher in the future!,Isso garante nosso livre arbítrio. Cada uma de nossas ações foi escolhida por nós mesmos!,"¡Y tu muerte, por fin, abrirá las puertas del futuro!",Isso garante nosso livre arbítrio. Cada uma de nossas ações foi escolhida por nós mesmos!
+FINALLUMINE18,Come on! Show me your evolution! Your new world! I'll crush it all with my bare hands!,"Isso inclui agir como Sigma agiu antes de nós... Entende onde quero chegar, X?",¡Vamos! ¡Muéstrame esa evolución! ¡Tú nuevo mundo! ¡Lo destruiré con mis propias manos!,"Apenas pergunte, e eu estarei feliz em ajudar!!!! YAAAAAAAAY!!!!!"
 ,,,,
-ENDING1-2,"Inconceivable... beaten by an old, feral dog...",Inacreditável...,Inconcebible...,Rapaz... Você realmente me pegou de jeito.
-ENDING1-3,"Perhaps there is something more... to your primitive ways...","Você pode ter me derrotado, X... Mas já é tarde demais para parar o que começamos...",Puede que me hayas derrotado... Pero es demasiado tarde para detener lo que ya ha comenzado...,"Eu não aguento outra hoje não, por favor. Tá tudo arreganhado aqui em baixo."
-ENDING1-4,"But it's too late to stop what's begun... evolution will march on...",Ha ha ha... Eu consigo ver em seu rosto que você percebeu...,Ja ja ja... Puedo ver que has empezado a darte cuenta de la situación...,Eta que eu acho que torou foi uma veia.
-ENDING1-5,"What now...? Will you continue to defend this ugly world?","Isso não vai terminar comigo, X... Outros virão...","Esto no terminará conmigo, X... Te lo puedo asegurar...",Aaaaaahhh... 
-ENDING1-6,"...As long as you cross me, I will fight.",...,...,...
-ENDING1-7,"Ha ha... I thought you'd say that... Now... Finish it...",Agh! Não aguento mais essa dor..  Acabe... Logo com isso...,¡Ugh! No aguanto más este dolor... Solo... Hazlo rápido...,"Ah tá, vai, me dá mais uma, mas não exagera, tá?"
+ENDING1-2,"Inconceivable... beaten by an old, feral dog...",Inacreditável...,Inconcebible... derrotado por un viejo perro callejero...,Rapaz... Você realmente me pegou de jeito.
+ENDING1-3,Perhaps there is something more... to your primitive ways...,"Você pode ter me derrotado, X... Mas já é tarde demais para parar o que começamos...",Puede que haya más... en tus formas primitivas... ,"Eu não aguento outra hoje não, por favor. Tá tudo arreganhado aqui em baixo."
+ENDING1-4,But it's too late to stop what's begun... evolution will march on...,Ha ha ha... Eu consigo ver em seu rosto que você percebeu...,Pero es muy tarde para detener lo que ha empezado... La evolución seguirá avanzando...,Eta que eu acho que torou foi uma veia.
+ENDING1-5,What now...? Will you continue to defend this ugly world?,"Isso não vai terminar comigo, X... Outros virão...",¿Ahora qué...? ¿Continuarás defendiendo este feo mundo?,Aaaaaahhh...
+ENDING1-6,"...As long as you cross me, I will fight.",...,... Mientras sigas cruzándote en mi camino. Yo pelearé.,...
+ENDING1-7,Ha ha... I thought you'd say that... Now... Finish it...,Agh! Não aguento mais essa dor..  Acabe... Logo com isso...,Ja ja... Creí que dirías eso... Ahora... Termina con esto...,"Ah tá, vai, me dá mais uma, mas não exagera, tá?"
 ,,,,
-ENDING2-1,"X, Zero, Sigma, Lumine... they're all gone now.",Aqui é o X...,Aquí X...,"Aqui é o X, porra!"
-ENDING2-2,"But for some reason... I'm still standing.",A missão... foi concluída.,El enemigo... Ha sido eliminado.,"Terminei essa merda, quem tiver achando ruim, chupa um canavial de rola!"
-ENDING2-3,"...",A missão... foi concluída.,El enemigo... Ha sido eliminado.,"Terminei essa merda, quem tiver achando ruim, chupa um canavial de rola!"
-ENDING2-4,"That's more than any of them can say.",Estou retornando agora... ,Ahora voy de regreso...,"X7 demake é o caralho, vão fazer vocês essa desgraça!"
+ENDING2-1,"X, Zero, Sigma, Lumine... they're all gone now.",Aqui é o X...,"X, Zero, Sigma, Lumine... Ya no están.","Aqui é o X, porra!"
+ENDING2-2,But for some reason... I'm still standing.,A missão... foi concluída.,Pero por alguna razón... yo sigo aquí,"Terminei essa merda, quem tiver achando ruim, chupa um canavial de rola!"
+ENDING2-3,...,A missão... foi concluída.,...,"Terminei essa merda, quem tiver achando ruim, chupa um canavial de rola!"
+ENDING2-4,That's more than any of them can say.,Estou retornando agora...,Eso es más que los que cualquiera de ellos puede decir.,"X7 demake é o caralho, vão fazer vocês essa desgraça!"
 ,,,,
 ,,,,
-INTRO2-1,"It's good to be back after all this time.",Aqui é o X! Estou próximo do local do acidente do Elevador Orbital!,¡Aquí X! ¡Estoy cerca del lugar del accidente cerca del Elevador Orbital!,Aqui é o X! Estou próximo do local do acidente do Elevador Orbital!
-INTRO2-2,"Not really sure what happened since my last rumble...",As redondezas estão stadas de Mavericks!,¡El lugar está repleto de Mavericks!,As redondezas estão infestadas de Mavericks!
-INTRO2-3,"But this Jakob place is big enough that some chaos could draw out the Hunters.",Vou abrir caminho até lá. infeSe preparem para mandar o resgate ao meu sinal!,Iré hacia el sitio. Prepárense para enviar mecaniloides de rescate a mi señal.,Vou abrir caminho até lá. Se preparem para mandar o resgate ao meu sinal!
-INTRO2-4,"Time for our reunion, X!",Entendido!,Entendido!,Caguei!
+INTRO2-1,It's good to be back after all this time.,Aqui é o X! Estou próximo do local do acidente do Elevador Orbital!,Es bueno estar de vuelta después de tanto tiempo.,Aqui é o X! Estou próximo do local do acidente do Elevador Orbital!
+INTRO2-2,Not really sure what happened since my last rumble...,As redondezas estão stadas de Mavericks!,No estoy seguro de que pasó desde mi última pelea...,As redondezas estão infestadas de Mavericks!
+INTRO2-3,But this Jakob place is big enough that some chaos could draw out the Hunters.,Vou abrir caminho até lá. infeSe preparem para mandar o resgate ao meu sinal!,"Pero este Jakob, es un lugar lo suficientemente grande como para que algo de Cáos atraiga a los Hunters.",Vou abrir caminho até lá. Se preparem para mandar o resgate ao meu sinal!
+INTRO2-4,"Time for our reunion, X!",Entendido!,"¡Es hora de nuestra reunión, X!",Caguei!
 ,,,,
-INTRO2-5,"Sigma... Of course you're still kicking.",S-Sigma...!?,S-Sigma...!?,S-Sigma...!?
+INTRO2-5,Sigma... Of course you're still kicking.,S-Sigma...!?,Sigma... Por supuesto que todavía sigues vivo.,S-Sigma...!?
 ,,,,
-INTRO2-6,"Not quite. In order to protect ourselves from the accident...",Para nos proteger de danos durante o acidente... ,Para protegernos de los daños durante el accidente...,Eta porra tá escuro pra caralho aqui.
-INTRO2-7,"We chose to copy a sturdy Sigma body.",Tivemos que copiar um corpo resistente como o de Sigma.,Tuvimos que copiar un cuerpo resistente como el de Sigma.,E um cheiro de fumaça da porra também.
+INTRO2-6,Not quite. In order to protect ourselves from the accident...,Para nos proteger de danos durante o acidente...,Para protegernos de los daños durante el accidente...,Eta porra tá escuro pra caralho aqui.
+INTRO2-7,We chose to copy a sturdy Sigma body.,Tivemos que copiar um corpo resistente como o de Sigma.,Tuvimos que copiar un cuerpo resistente como el de Sigma.,E um cheiro de fumaça da porra também.
 ,,,,
 INTRO2-8,"We new generation Reploids are totally immune to viruses, so doing so poses no risk.",Nós Reploids de nova geração somos completamente imunes a qualquer tipo de vírus.,"Nosotros, los Reploides de nueva generación, disfrutamos de una inmunidad completa y total a todos los virus.",Rapaz sair de dentro do cafofo não melhorou muita coisa não.
-INTRO2-9,"Heh. Your special power is copying better Reploids?",Quem é você?,¿Quién eres?,Quem é você?
-INTRO2-10,"...You look like Vile. Forgive me, but aren't you supposed to be dead?",Me chamo Lumine... ,Me llamo Lumine.,Como assim quem é você? Que falta de educação.
-INTRO2-11,"I got better. Where are the Hunters? They should be here by now.",Me chamo Lumine... ,Me llamo Lumine.,Como assim quem é você? Que falta de educação.
-INTRO2-12,"You must mean X and Zero... Those two haven't seen action in years.",Sou responsável pelo elevador e pelo Projeto Jakob.,Soy el director a cargo del elevador y del Proyecto Jakob.,Se apresenta primeiro antes de sair perguntando o nome dozoto.
-INTRO2-13,"What!?","Entendo. Aguentem firme, vou sinalizar minha equipe para que-","Entiendo. Aguarda aquí, enviaré una señal a mi equipo para que envíen el rescate-","Entendo. Aguentem firme, vou sinalizar minha equipe para que-"
-INTRO2-14,"Zero is involved in anti-virus research, while X has retired to diplomacy.",,,
-INTRO2-15,"And you were gone too. That is, until-",,,
+INTRO2-9,Heh. Your special power is copying better Reploids?,Quem é você?,Ja ¿Tu habilidad especial es copiar mejores Reploids?,Quem é você?
+INTRO2-10,"...You look like Vile. Forgive me, but aren't you supposed to be dead?",Me chamo Lumine...,... Te pareces mucho a Vile. Disculpa ¿Pero no se supone que estabas muerto?,Como assim quem é você? Que falta de educação.
+INTRO2-11,I got better. Where are the Hunters? They should be here by now.,Me chamo Lumine...,Me mejoré ¿Dónde están todos los Hunters? Ya deberían estar por aquí.,Como assim quem é você? Que falta de educação.
+INTRO2-12,You must mean X and Zero... Those two haven't seen action in years.,Sou responsável pelo elevador e pelo Projeto Jakob.,Debes referirte a X y Zero... Esos dos no han visto acción ya en años.,Se apresenta primeiro antes de sair perguntando o nome dozoto.
+INTRO2-13,What!?,"Entendo. Aguentem firme, vou sinalizar minha equipe para que-",¿¡Qué!?,"Entendo. Aguentem firme, vou sinalizar minha equipe para que-"
+INTRO2-14,"Zero is involved in anti-virus research, while X has retired to diplomacy.",,Zero se encuentra involucrado en investigación antiviral. X se ha retirado a la diplomacia.,
+INTRO2-15,"And you were gone too. That is, until-",,"Y tú también te habías ido. Eso es, hasta que-",
 ,,,,
-INTRO3-1,"Well well, look who crawled out of the scrapyard.","É muito bom te ver de novo, X!","¡Qué bueno verte de nuevo, X!","Óia o cabra aí rapaz, num morre mais!"
-INTRO3-2,"Hey! You must be one of those new gen copycats!",Vile?!,¿¡Vile!?,Vile?!
-INTRO3-3,"I'm Vile V... the perfect, new generation model of a glitchy prototype.","Ha ha ha... Eu adoraria brincar com você, mas tenho trabalho a fazer... ","Ja ja ja... Me encantaría quedarme y jugar contigo, pero me temo que tengo demasiado trabajo que hacer...","Eu mesmo, o amarelo mais safado dessa região!"
-INTRO3-4,"With Lumine in our grasp, we now control Jakob: the means to create a new world!",Você é um criminoso procurado! Pare e liberte Lumine!,¡Eres un criminal buscado! ¡Detente y suelta a Lumine!,Você é um criminoso procurado! Pare e liberte Lumine!
-INTRO3-5,"Heh. You actually believe such an insipid idea?",Sem chance. O Elevador Orbital está sob nosso controle agora... ,De ninguna manera. El Elevador Orbital está bajo nuestro control ahora...,"Nem a pau, vai ter reprise do auto da compadecida lá na praça de taperoá hoje a noite!"
-INTRO3-6,"Ha ha ha! At least I'm putting my power towards something of use.",O que é que você está planejando?!,¿¡Qué planeas hacer!?,O que é que você está planejando?!
-INTRO3-7,"You're just jealous they picked an ace for the pack and left out the joker!",Sem chance. O Elevador Orbital está sob nosso controle agora... ,De ninguna manera. El Elevador Orbital está bajo nuestro control ahora...,"Nem a pau, vai ter reprise do auto da compadecida lá na praça de taperoá hoje a noite!"
-INTRO3-8,"You plagiarists can get bent! I'll destroy you and your new world!","Tudo começa agora, X... \nUm novo mundo está nascendo! Ha ha ha!","Empieza ahora, X... \n¡Un nuevo mundo esta por nacer! \n¡Ja ja ja!","Encher o cu de pinga, o resto a gente vê depois!"
-INTRO3-9,"Good luck, old-timer! Ha ha ha!",,,
+INTRO3-1,"Well well, look who crawled out of the scrapyard.","É muito bom te ver de novo, X!","Vaya vaya, mira quien se ha arrastrado del chatarrero.","Óia o cabra aí rapaz, num morre mais!"
+INTRO3-2,Hey! You must be one of those new gen copycats!,Vile?!,¡Oye! ¡Tú debes ser una de esas copias baratas de nueva generación!,Vile?!
+INTRO3-3,"I'm Vile V... the perfect, new generation model of a glitchy prototype.","Ha ha ha... Eu adoraria brincar com você, mas tenho trabalho a fazer... ","Soy Vile V... la versión perfecta, nueva generación de un modelo fallido.","Eu mesmo, o amarelo mais safado dessa região!"
+INTRO3-4,"With Lumine in our grasp, we now control Jakob: the means to create a new world!",Você é um criminoso procurado! Pare e liberte Lumine!,"Con Lumine en la palma de las manos, ahora controlamos Jakob: ¡Las puertas al nuevo mundo!",Você é um criminoso procurado! Pare e liberte Lumine!
+INTRO3-5,Heh. You actually believe such an insipid idea?,Sem chance. O Elevador Orbital está sob nosso controle agora...,Ja ¿De verdad crees en una idea tan insípida?,"Nem a pau, vai ter reprise do auto da compadecida lá na praça de taperoá hoje a noite!"
+INTRO3-6,Ha ha ha! At least I'm putting my power towards something of use.,O que é que você está planejando?!,¡Ja ja ja! Al menos estoy poniendo mi poder a buen uso.,O que é que você está planejando?!
+INTRO3-7,You're just jealous they picked an ace for the pack and left out the joker!,Sem chance. O Elevador Orbital está sob nosso controle agora...,¡Tú solo estás celoso que eligieron al As y dejaron atrás al Bufón!,"Nem a pau, vai ter reprise do auto da compadecida lá na praça de taperoá hoje a noite!"
+INTRO3-8,You plagiarists can get bent! I'll destroy you and your new world!,"Tudo começa agora, X... \nUm novo mundo está nascendo! Ha ha ha!",¡Tú copia barata puedes irte al diablo! ¡Te destruiré a ti y a tu nuevo mundo!,"Encher o cu de pinga, o resto a gente vê depois!"
+INTRO3-9,"Good luck, old-timer! Ha ha ha!",,¡Buena suerte vejestorio! ¡Ja ja ja!,
 ,,,,
-SECRET2-1,"Welcome, Vile. I've been waiting for you.","Bem vindo, Mega Man X. Estive a sua espera.","Bienvenido, Mega Man X. Te he estado esperando.","Bem vindo, Mega Man X. Estive a sua espera."
-SECRET2-2,"You got a problem with me?",Você é diferente de qualquer um que já enfrentei...,Eres diferente de cualquier otro al que haya enfrentado antes...,Você é diferente de qualquer um que já enfrentei...
-SECRET2-3,"No. My name is Serenade.",Você erradia uma aura de paz e misericórdia. Quem é você?,Emanas un aura de paz y misericordia. ¿Quién eres?,Você erradia uma aura de paz e misericórdia. Quem é você?
-SECRET2-4,"I've heard rumors of your power throughout cyberspace.",Muito perspicaz da sua parte notar meus traços.,Qué perceptivo de tu parte notarlo tan pronto.,Muito perspicaz da sua parte notar meus traços.
-SECRET2-5,"Really now?",Me chamo Serenade.,Yo soy Serenade.,Me chamo Serenade.
-SECRET2-6,"Yes. Since I lost my title as UnderKing, I've been training for 20 years...",Você mencionou que sou diferente de outros que já enfrentou?,¿Mencionaste que soy diferente a los demás a los que has enfrentado antes?,Você mencionou que sou diferente de outros que já enfrentou?
-SECRET2-7,"And it is you who I've chosen to test my strength.",Isso se dá devido ao meu incrível poder.,Eso es debido a mi poder abrumador.,Isso se dá devido ao meu incrível poder.
-SECRET2-8,"Perfect. If it's a fight you want, it's a fight you'll get!",Incrível...?,¿Abrumador...?,Incrível...?
-SECRET2-9,"Then, come at me...",Correto. Estive treinando para me tornar mais forte desde que perdi o título de UnderKing.,Correcto. He estado entrenando para ser más fuerte desde que perdí el título de UnderKing.,Correto. Estive treinando para me tornar mais forte desde que perdi o título de UnderKing.
+SECRET2-1,"Welcome, Vile. I've been waiting for you.","Bem vindo, Mega Man X. Estive a sua espera.","Bienvenido, Vile. Te he estado esperando.","Bem vindo, Mega Man X. Estive a sua espera."
+SECRET2-2,You got a problem with me?,Você é diferente de qualquer um que já enfrentei...,¿Acaso tienes un problema conmigo?,Você é diferente de qualquer um que já enfrentei...
+SECRET2-3,No. My name is Serenade.,Você erradia uma aura de paz e misericórdia. Quem é você?,No. Mi nombre es Serenade,Você erradia uma aura de paz e misericórdia. Quem é você?
+SECRET2-4,I've heard rumors of your power throughout cyberspace.,Muito perspicaz da sua parte notar meus traços.,He escuchado rumores de tu poder en todo el cyberespacio.,Muito perspicaz da sua parte notar meus traços.
+SECRET2-5,Really now?,Me chamo Serenade.,¿De verdad?,Me chamo Serenade.
+SECRET2-6,"Yes. Since I lost my title as UnderKing, I've been training for 20 years...",Você mencionou que sou diferente de outros que já enfrentou?,"Sí. Desde que perdí mi título como el UnderKing, he estado entrenando por 20 años...",Você mencionou que sou diferente de outros que já enfrentou?
+SECRET2-7,And it is you who I've chosen to test my strength.,Isso se dá devido ao meu incrível poder.,"Y es a tí, a quien he escogido para probar mi poder.",Isso se dá devido ao meu incrível poder.
+SECRET2-8,"Perfect. If it's a fight you want, it's a fight you'll get!",Incrível...?,Perfecto. Si una pelea es lo que quieres ¡Una pelea es lo que tendrás!,Incrível...?
+SECRET2-9,"Then, come at me...",Correto. Estive treinando para me tornar mais forte desde que perdi o título de UnderKing.,"Entonces, ven a mí...",Correto. Estive treinando para me tornar mais forte desde que perdi o título de UnderKing.
 ,,,,
-SECRET2-10,"I honestly thought I was strong enough to defeat you. I was wrong.",Eu sinceramente pensei que poderia derrota-lo. Eu estava errado.,"Honestamente, pensé que era lo suficientemente fuerte para derrotarte. Me equivoqué.",Eu sinceramente pensei que poderia derrota-lo. Eu estava errado.
-SECRET2-11,"The ferocity and passion in your heart reminds me of another rival I once faced.","A compaixão, o amor e o respeito que você possui em seu coração o fazem poderoso.","La bondad, el amor y el respeto que posees en tu corazón te hacen aún más poderoso.","A compaixão, o amor e o respeito que você possui em seu coração o fazem poderoso."
-SECRET2-12,"I wish I had a reward for you. The best I can offer you are my thanks.",Você lutou bravamente. De fato você é o robô mais poderoso deste mundo.,Luchaste este duelo de manera impresionante. Realmente eres el robot más fuerte en este mundo.,Você lutou bravamente. De fato você é o robô mais poderoso deste mundo.
-SECRET2-13,"We shall meet again, someday... Farewell!",Infelizmente não tenho nada para lhe recompensar além dos meus agradecimentos.,Desearía tener algo para recompensarte. Lo mejor que puedo ofrecerte son mis agradecimientos.,Infelizmente não tenho nada para lhe recompensar além dos meus agradecimentos.
+SECRET2-10,I honestly thought I was strong enough to defeat you. I was wrong.,Eu sinceramente pensei que poderia derrota-lo. Eu estava errado.,"Honestamente, pensé que era lo suficientemente fuerte para derrotarte. Me equivoqué.",Eu sinceramente pensei que poderia derrota-lo. Eu estava errado.
+SECRET2-11,The ferocity and passion in your heart reminds me of another rival I once faced.,"A compaixão, o amor e o respeito que você possui em seu coração o fazem poderoso.",La ferocidad y pasión en tu corazón me recuerdan a otro rival que he enfrentado.,"A compaixão, o amor e o respeito que você possui em seu coração o fazem poderoso."
+SECRET2-12,I wish I had a reward for you. The best I can offer you are my thanks.,Você lutou bravamente. De fato você é o robô mais poderoso deste mundo.,Desearía tener algo para recompensarte. Lo mejor que puedo ofrecerte son mis agradecimientos.,Você lutou bravamente. De fato você é o robô mais poderoso deste mundo.
+SECRET2-13,"We shall meet again, someday... Farewell!",Infelizmente não tenho nada para lhe recompensar além dos meus agradecimentos.,"Nos volveremos a encontrar, algún día... ¡Adiós!",Infelizmente não tenho nada para lhe recompensar além dos meus agradecimentos.
 ,,,,
 ACHIEV_ABV,Achiev,Conqst,Logros,Conqst
 ACHIEV_SCREEN_TITLE,Achievements,Conquistas,Logros,Aqui não é RA carai
 ACHIEVEMENTSUNLOCKED,Achievements Earned,Conquistas Desbloqueadas,Logros Desbloqueados,Conquistas Desbloqueadas
 ,,,,
 DEBUGACHIEVTITLE,Locked Achievement...,Conquista Bloqueada...,Logro Bloqueado...,Conquista Bloqueada...
-DEBUGACHIEVDISC,Used DebugMode.,Usou Modo Debug.,Usaste Modo Debug. ,Usou Modo Debug.
+DEBUGACHIEVDISC,Used DebugMode.,Usou Modo Debug.,Usaste Modo Debug.,Usou Modo Debug.
 ,,,,
-BEATINTRO_TITLE,Good To See You Again,,,
+BEATINTRO_TITLE,Good To See You Again,,Es bueno verte de vuelta,
 BEATINTRO_DISC,Defeated the Intro Stage Boss.,Derrotou o Boss da Fase Inicial.,Derrotaste al Jefe del Nivel Introductorio.,Derrotou o Boss da Fase Inicial.
-ANTONIONBUSTERONLY_TITLE,Don't Attach Labels to Me,,,
+ANTONIONBUSTERONLY_TITLE,Don't Attach Labels to Me,,No me pongas etiquetas,
 ANTONIONBUSTERONLY_DISC,Defeated Gravity Antonion without using special weapons.,Derrotou Gravity Antonion sem usar armas especiais.,Derrotaste a Gravity Antonion sin utilizar armas especiales.,Derrotou Gravity Antonion sem usar armas especiais.
-ANTONIONNAKED_TITLE,Not After Praise,,,
+ANTONIONNAKED_TITLE,Not After Praise,,Sin buscar elogios,
 ANTONIONNAKED_DISC,Defeated Gravity Antonion without equipping any upgrades.,Derrotou Gravity Antonion sem equipar nenhuma melhoria.,Derrotaste a Gravity Antonion sin equipar ninguna mejora.,Derrotou Gravity Antonion sem equipar nenhuma melhoria.
-ANTONIONNODAMAGE_TITLE,An Incredible Scientist,,,
+ANTONIONNODAMAGE_TITLE,An Incredible Scientist,,Un increíble científico,
 ANTONIONNODAMAGE_DISC,Defeated Gravity Antonion without taking damage.,Derrotou Gravity Antonion sem tomar dano.,Derrotaste a Gravity Antonion sin recibir daño.,Derrotou Gravity Antonion sem tomar dano.
-ANTONIONNOROTATION_TITLE,Portal,,,
+ANTONIONNOROTATION_TITLE,Portal,,Portal,
 ANTONIONNOROTATION_DISC,Reached the end of Primrose without rotating the Stage or dying.,Chegou ao final do Laboratório Primula sem girar a fase nem morrer.,Llegaste al final del nivel Primavera sin voltear el escenario or morir.,Chegou ao final do Laboratório Primula sem girar a fase nem morrer.
-COLLECTALLHEARTS_TITLE,Strider,,,
+COLLECTALLHEARTS_TITLE,Strider,,Caminante,
 COLLECTALLHEARTS_DISC,Collected all Heart Tanks.,Coletou todos os Corações.,Recolectaste todos los corazones.,Coletou todos os Corações.
-COLLECTALLSUBTANKS_TITLE,Virtue's Last Reward,,,
+COLLECTALLSUBTANKS_TITLE,Virtue's Last Reward,,La última recompensa de la virtud,
 COLLECTALLSUBTANKS_DISC,Collected All Sub Tanks.,Coletou todos os Sub Tanks.,Recolectaste todos los Sub Tanques.,Coletou todos os Sub Tanks.
-COLLECTFULLHERMES_TITLE,Soul Eraser,,,
+COLLECTFULLHERMES_TITLE,Soul Eraser,,Eliminador de Almas,
 COLLECTFULLHERMES_DISC,Collected All Hermes Parts.,Coletou todas as partes da Hermes,Recolectaste todas las partes de la Armadura Hermes.,Coletou todas as partes da Hermes
-COLLECTFULLICARUS_TITLE,Command Mission,,,
+COLLECTFULLICARUS_TITLE,Command Mission,,Command Mission,
 COLLECTFULLICARUS_DISC,Collected All Icarus Parts.,Coletou todas as partes da Icarus.,Recolectaste todas las partes de la Armadura Icarus.,Coletou todas as partes da Icarus.
-COPYBUSTERONLY_TITLE,Your World Has Decayed,,,
+COPYBUSTERONLY_TITLE,Your World Has Decayed,,Tu mundo ha caído,
 COPYBUSTERONLY_DISC,Defeated the Impostor without using special weapons.,Derrotou o Impostor sem usar armas especiais.,Derrotaste al Impostor sin utilizar armas especiales.,Derrotou o Impostor sem usar armas especiais.
-COPYDEFEATED_TITLE,Time for our Final Showdown,,,
+COPYDEFEATED_TITLE,Time for our Final Showdown,,Nuestro enfrentamiento final,
 COPYDEFEATED_DISC,Defeated the Impostor.,Derrotou o Impostor.,Derrotaste al Impostor.,Derrotou o Impostor.
-COPYNAKED_TITLE,Put a Stop to What?,,,
+COPYNAKED_TITLE,Put a Stop to What?,,¿Poner un alto a qué?,
 COPYNAKED_DISC,Defeated the Imposter without equipping any upgrades.,Derrotou o Impostor sem equipar nenhuma melhoria.,Derrotaste al Impostor sin equipar ninguna mejora.,Derrotou o Impostor sem equipar nenhuma melhoria.
-COPYNODAMAGE_TITLE,I Am Indeed Sigma,,,
+COPYNODAMAGE_TITLE,I Am Indeed Sigma,,"Soy, en efecto, Sigma",
 COPYNODAMAGE_DISC,Defeated the Imposter without taking damage.,Derrotou o Impostor sem tomar dano.,Derrotaste al Impostor sin recibir daño.,Derrotou o Impostor sem tomar dano.
-DEFEATEDALL_TITLE,The Orbital Elevator,,,
+DEFEATEDALL_TITLE,The Orbital Elevator,,Elevador Orbital,
 DEFEATEDALL_DISC,Defeated all eight Maverick Bosses.,Derrotou os oito Mavericks.,Derrotaste a los 8 Jefes.,Derrotou os oito Mavericks.
-DEFEATEDANY_TITLE,New Generation Reploids,,,
+DEFEATEDANY_TITLE,New Generation Reploids,,Reploids de Nueva Generación,
 DEFEATEDANY_DISC,Defeated any of the Maverick Bosses.,Derrotou qualquer um dos Bosses.,Derrotaste a cualquiera de los Jefes.,Derrotou qualquer um dos Bosses.
-GATEWAYFIESTA_TITLE,Desperados,,,
+GATEWAYFIESTA_TITLE,Desperados,,Desesperado,
 GATEWAYFIESTA_DISC,Survived through the hardest challenge in Gateway.,Sobreviveu ao desafio mais difícil do Satélite de Acesso.,Sobreviviste al desafío más difícil en el Satélite de Acceso.,Sobreviveu ao desafio mais difícil do Satélite de Acesso.
-GIGACRUSHKILL_TITLE,Cataclysm,,,
+GIGACRUSHKILL_TITLE,Cataclysm,,Cataclismo,
 GIGACRUSHKILL_DISC,Finished a Boss with Gigacrush.,Finalizou um Boss usando o Gigacrush.,Derrotaste a un Jefe usando el Gigacrush.,Finalizou um Boss usando o Gigacrush.
-LUMINENAKED_TITLE,I Supose You're Satisfied,,,
+LUMINENAKED_TITLE,I Supose You're Satisfied,,Supongo estás satisfecho,
 LUMINENAKED_DISC,Defeated the Final Boss without equipping any upgrades.,Derrotou o Boss Final sem equipar nenhuma melhoria.,Derrotaste al Jefe Final sin equipar ninguna mejora.,Derrotou o Boss Final sem equipar nenhuma melhoria.
-LUMINENODAMAGE_TITLE,Of Course I'm Ok,,,
+LUMINENODAMAGE_TITLE,Of Course I'm Ok,,Por supuesto estoy Bien,
 LUMINENODAMAGE_DISC,Defeated the Final Boss without taking damage.,Derrotou o Boss Final sem tomar dano.,Derrotaste al Jefe Final sin recibir daño.,Derrotou o Boss Final sem tomar dano.
-MANOWARDOOREXPLODED_TITLE,Gotta Go Fast,,,
+MANOWARDOOREXPLODED_TITLE,Gotta Go Fast,,Gotta Go Fast,
 MANOWARDOOREXPLODED_DISC,Broke your way through Dynasty.,Destruiu a segunda porta em Usina Dinastia.,Te abriste camino a través de Dinastía.,Destruiu a segunda porta em Usina Dinastia.
-MANOWARBUSTERONLY_TITLE,I'm In Complete Control,,,
+MANOWARBUSTERONLY_TITLE,I'm In Complete Control,,Estoy en total control,
 MANOWARBUSTERONLY_DISC,Defeated Gigabolt Manowar without using special weapons.,Derrotou Gigabolt Manowar sem usar armas especiais.,Derrotaste a Gigabolt Manowar sin usar armas especiales.,Derrotou Gigabolt Manowar sem usar armas especiais.
-MANOWARNAKED_TITLE,"Who Are You, Anyway?",,,
+MANOWARNAKED_TITLE,"Who Are You, Anyway?",,"¿De todos modos, quien eres tú?",
 MANOWARNAKED_DISC,Defeated Gigabolt Manowar without equipping any upgrades.,Derrotou Gigabolt Manowar sem equipar nenhuma melhoria.,Derrotaste a Gigabolt Manowar sin equipar ninguna mejora.,Derrotou Gigabolt Manowar sem equipar nenhuma melhoria.
-MANOWARNODAMAGE_TITLE,Not Doing Anything Wrong,,,
+MANOWARNODAMAGE_TITLE,Not Doing Anything Wrong,,No hago nada malo,
 MANOWARNODAMAGE_DISC,Defeated Gigabolt Manowar without taking damage.,Derrotou Gigabolt Manowar sem tomar dano.,Derrotaste a Gigabolt Manowar sin recibir daño.,Derrotou Gigabolt Manowar sem tomar dano.
-MANTISBUSTERONLY_TITLE,Let My Blade Show You,,,
+MANTISBUSTERONLY_TITLE,Let My Blade Show You,,Deja a mi espada hablar,
 MANTISBUSTERONLY_DISC,Defeated Dark Mantis without using special weapons.,Derrotou Dark Mantis sem usar armas especiais.,Derrotaste a Dark Mantis sin usar armas especiales.,Derrotou Dark Mantis sem usar armas especiais.
-MANTISLIT_TITLE,Shining In The Darkness,,,
+MANTISLIT_TITLE,Shining In The Darkness,,Brillando en la Oscuridad,
 MANTISLIT_DISC,Put an end to the darkness in Pitch Black.,Pôs um fim a escuridão do Arsenal Soturno.,Pusiste fin a la oscuridad en Oscuridad Total.,Pôs um fim a escuridão do Arsenal Soturno.
-MANTISNAKED_TITLE,"Can't Go Maverick, Kid",,,
+MANTISNAKED_TITLE,"Can't Go Maverick, Kid",,No puedo revelarme chico,
 MANTISNAKED_DISC,Defeated Dark Mantis without equipping any upgrades.,Derrotou Dark Mantis sem equipar nenhuma melhoria.,Derrotaste a Dark Mantis sin equipar ninguna mejora.,Derrotou Dark Mantis sem equipar nenhuma melhoria.
-MANTISNODAMAGE_TITLE,Your Precious 'Justice',,,
+MANTISNODAMAGE_TITLE,Your Precious 'Justice',,"Tu preciosa ""Justicia""",
 MANTISNODAMAGE_DISC,Defeated Dark Mantis without taking damage.,Derrotou Dark Mantis sem tomar dano.,Derrotaste a Dark Mantis sin recibir daño.,Derrotou Dark Mantis sem tomar dano.
-PANDABUSTERONLY_TITLE,Sole Purpose To Destroy,,,
+PANDABUSTERONLY_TITLE,Sole Purpose To Destroy,,"Sin propósito, solo destrucción",
 PANDABUSTERONLY_DISC,Defeated Bamboo Pandamonium without using special weapons.,Derrotou Bamboo Pandamonium sem usar armas especiais.,Derrotaste a Bamboo Pandamonium sin usar armas especiales.,Derrotou Bamboo Pandamonium sem usar armas especiais.
-PANDANAKED_TITLE,We Are Forced To Fight,,,
+PANDANAKED_TITLE,We Are Forced To Fight,,Forzados a pelear,
 PANDANAKED_DISC,Defeated Bamboo Pandamonium without equipping any upgrades.,Derrotou Bamboo Pandamonium sem equipar nenhuma melhoria.,Derrotaste a Bamboo Pandamonium sin equipar ninguna mejora.,Derrotou Bamboo Pandamonium sem equipar nenhuma melhoria.
-PANDANODAMAGE_TITLE,Never Thought Yourself?,,,
+PANDANODAMAGE_TITLE,Never Thought Yourself?,,¿Nunca has pensado por tí mismo?,
 PANDANODAMAGE_DISC,Defeated Bamboo Pandamonium without taking damage.,Derrotou Bamboo Pandamonium sem tomar dano.,Derrotaste a Bamboo Pandamonium sin recibir daño.,Derrotou Bamboo Pandamonium sem tomar dano.
-PANDARIDEREACHED_TITLE,Probotector,,,
+PANDARIDEREACHED_TITLE,Probotector,,Probotector,
 PANDARIDEREACHED_DISC,Reached the end of Booster Forest with the Cyclops.,Chegou ao final da Floresta Ergânica com a Cyclops.,Llegaste al final del Bosque Amplificador con el Cíclope.,Chegou ao final da Floresta Ergânica com a Cyclops.
 PELEDOSGAMES_TITLE,Pelé of the Games,Pelé dos Games,Pelé de los Juegos,Pelé dos Games
 PELEDOSGAMES_DISC,Juggled the Armor well after beating the Boss.,Cabeceou a Armadura bem depois de derrotar o Boss.,Malabareaste la armadura por un tiempo despues de vencer al jefe.,Cabeceou a Armadura bem depois de derrotar o Boss.
-PERFECTKILL_TITLE,Mark of the Wolves,,,
+PERFECTKILL_TITLE,Mark of the Wolves,,Marca de los Loobos,
 PERFECTKILL_DISC,"Defeated any Boss without using special weapons, without taking damage and without upgrades.","Derrotou qualquer Boss sem usar armas especiais, sem melhorias e sem tomar dano.","Derrotaste a cualquier jefe sin usar armas especiales, sin recibir daño y sin mejoras.","Derrotou qualquer Boss sem usar armas especiais, sem melhorias e sem tomar dano."
-ROOSTERBUSTERONLY_TITLE,The Price I Have To Pay,,,
+ROOSTERBUSTERONLY_TITLE,The Price I Have To Pay,,El Precio que tengo que pagar.,
 ROOSTERBUSTERONLY_DISC,Defeated Burn Rooster without using special weapons.,Derrotou Burn Rooster sem usar armas especiais.,Derrotaste a Burn Rooster sin usar armas especiales.,Derrotou Burn Rooster sem usar armas especiais.
-ROOSTERFROZEN_TITLE,Hades,,,
+ROOSTERFROZEN_TITLE,Hades,,Hades,
 ROOSTERFROZEN_DISC,Stopped the Lava Wall at Inferno.,Parou a lava em Incinerador Inferno,Detuviste la Pared de Lava en el Incinerador Inferno.,Parou a lava em Incinerador Inferno
-ROOSTERNAKED_TITLE,Labeled Maverick,,,
+ROOSTERNAKED_TITLE,Labeled Maverick,,Marcado Maverick,
 ROOSTERNAKED_DISC,Defeated Burn Rooster without equipping any upgrades.,Derrotou Burn Rooster sem equipar nenhuma melhoria.,Derrotaste a Burn Rooster sin equipar mejoras.,Derrotou Burn Rooster sem equipar nenhuma melhoria.
-ROOSTERNODAMAGE_TITLE,This Is No Ordinary Riot,,,
+ROOSTERNODAMAGE_TITLE,This Is No Ordinary Riot,,No es un motín cualquiera.,
 ROOSTERNODAMAGE_DISC,Defeated Burn Rooster without taking damage.,Derrotou Burn Rooster sem tomar dano.,Derrotaste a Burn Rooster sin recibir daño.,Derrotou Burn Rooster sem tomar dano.
 SECRET2DEFEATED_TITLE,Cycle of the Six Existences,Ciclo das Seis Existências,Ciclo de las Seis Existencias,Ciclo das Seis Existências
 SECRET2DEFEATED_DISC,Defeated Secret Boss #2.,Derrotou o Boss Secreto #2.,Derrotaste al Jefe Secreto #2,Derrotou o Boss Secreto #2.
-SERAPHDEFEATED_TITLE,Tools of the Old World,,,
+SERAPHDEFEATED_TITLE,Tools of the Old World,,Herramientas del Viejo Mundo,
 SERAPHDEFEATED_DISC,Beat the game.,Finalizou o jogo.,Terminaste el juego.,Finalizou o jogo.
 ,,,,
-SERAPHNAKED_TITLE,Do You Have What it Takes?,,,
+SERAPHNAKED_TITLE,Do You Have What it Takes?,,¿Tienes lo que se necesita?,
 SERAPHNAKED_DISC,Defeated the Final Boss Second Phase without equipping any upgrades.,Derrotou a Segunda Fase do Boss Final sem equipar nenhuma melhoria.,Derrotaste la Segunda Fase del Jefe Final sin equipar ninguna mejora.,Derrotou a Segunda Fase do Boss Final sem equipar nenhuma melhoria.
-SERAPHNODAMAGE_TITLE,Accursed Cycle of Aggression,,,
+SERAPHNODAMAGE_TITLE,Accursed Cycle of Aggression,,Maldito ciclo de la Violencia,
 SERAPHNODAMAGE_DISC,Defeated the Final Boss Second Phase without taking damage.,Derrotou a Segunda Fase do Boss Final sem tomar dano.,Derrotaste la Segunda Fase del Jefe Final sin recibir daño.,Derrotou a Segunda Fase do Boss Final sem tomar dano.
-SIGMANAKED_TITLE,Ruler of the New World,,,
+SIGMANAKED_TITLE,Ruler of the New World,,Gobernante del Nuevo Mundo,
 SIGMANAKED_DISC,Defeated Sigma without equipping any upgrades.,Derrotou Sigma sem equipar nenhuma melhoria.,Derrotaste a Sigma sin equipar mejoras.,Derrotou Sigma sem equipar nenhuma melhoria.
-SIGMANODAMAGE_TITLE,Our Meeting was Fated,,,
+SIGMANODAMAGE_TITLE,Our Meeting was Fated,,Nuestro encuentro ha sido predestinado,
 SIGMANODAMAGE_DISC,Defeated Sigma without taking damage.,Derrotou Sigma sem tomar dano.,Derrotaste a Sigma sin recibir daño.,Derrotou Sigma sem tomar dano.
-SUNFLOWERBUSTERONLY_TITLE,No One Can Control Us,,,
+SUNFLOWERBUSTERONLY_TITLE,No One Can Control Us,,Nadie puede controlarnos,
 SUNFLOWERBUSTERONLY_DISC,Defeated Optic Sunflower without using special weapons.,Derrotou Optic Sunflower sem usar armas especiais.,Derrotaste a Optic Sunflower sin usar armas especiales.,Derrotou Optic Sunflower sem usar armas especiais.
-SUNFLOWERGOTSSSRANK_TITLE,Gravity Circuit,,,
+SUNFLOWERGOTSSSRANK_TITLE,Gravity Circuit,,Circuito Gravitacional,
 SUNFLOWERGOTSSSRANK_DISC,Got S Rank in all challenges in a single run.,Conseguiu Rank S em todos os desafios de uma vez só.,Obtuvo el rango S en todos los desafíos en una sola partida.,Conseguiu Rank S em todos os desafios de uma vez só.
-SUNFLOWERNAKED_TITLE,We're No Monsters,,,
+SUNFLOWERNAKED_TITLE,We're No Monsters,,No somos monstruos,
 SUNFLOWERNAKED_DISC,Defeated Optic Sunflower without equipping any upgrades.,Derrotou Optic Sunflower sem equipar nenhuma melhoria.,Derrotaste a Optic Sunflower sin equipar mejoras.,Derrotou Optic Sunflower sem equipar nenhuma melhoria.
-SUNFLOWERNODAMAGE_TITLE,What We're After,,,
+SUNFLOWERNODAMAGE_TITLE,What We're After,,Lo Que Buscamos,
 SUNFLOWERNODAMAGE_DISC,Defeated Optic Sunflower without taking damage.,Derrotou Optic Sunflower sem tomar dano.,Derrotaste a Optic Sunflower sin recibir daño.,Derrotou Optic Sunflower sem tomar dano.
-SURFEDONMISSILE_TITLE,Bomb Rush Cyberfunk,,,
+SURFEDONMISSILE_TITLE,Bomb Rush Cyberfunk,,Bomb Rush Cyberfunk,
 SURFEDONMISSILE_DISC,Surfed through the skies for 6 seconds.,Surfou os céus por 6 segundos.,Surfeaste por los cielos durante 6 segundos.,Surfou os céus por 6 segundos.
-TRILOBYTEBUSTERONLY_TITLE,The Ore We Mine,,,
+TRILOBYTEBUSTERONLY_TITLE,The Ore We Mine,,El Mineral Que Minamos,
 TRILOBYTEBUSTERONLY_DISC,Defeated Earthrock Trilobyte without using special weapons.,Derrotou Earthrock Trilobyte sem usar armas especiais.,Derrotaste a Earthrock Trilobyte sin usar armas especiales.,Derrotou Earthrock Trilobyte sem usar armas especiais.
-TRILOBYTENAKED_TITLE,Old Heaps of Junk,,,
+TRILOBYTENAKED_TITLE,Old Heaps of Junk,,Viejas Piezas de Basura,
 TRILOBYTENAKED_DISC,Defeated Earthrock Trilobyte without equipping any upgrades.,Derrotou Earthrock Trilobyte sem equipar nenhuma melhoria.,Derrotaste a Earthrock Trilobyte sin equipar ninguna mejora.,Derrotou Earthrock Trilobyte sem equipar nenhuma melhoria.
-TRILOBYTENODAMAGE_TITLE,Brainless Maverick Hunter,,,
+TRILOBYTENODAMAGE_TITLE,Brainless Maverick Hunter,,Maverick Hunter Idiota,
 TRILOBYTENODAMAGE_DISC,Defeated Earthrock Trilobyte without taking damage.,Derrotou Earthrock Trilobyte sem tomar dano.,Derrotaste a Earthrock Trilobyte sin recibir daño.,Derrotou Earthrock Trilobyte sem tomar dano.
-VILEDEFEATEDTWICE_TITLE,Our Little Reunion,,,
+VILEDEFEATEDTWICE_TITLE,Our Little Reunion,,Nuestra Pequeña Reunión,
 VILEDEFEATEDTWICE_DISC,Defeated Vile twice.,Derrotou Vile duas vezes.,Derrotaste a Vile dos veces.,Derrotou Vile duas vezes.
-VILEDEVILBEARDEFEATED_TITLE,Steel Assault,,,
+VILEDEVILBEARDEFEATED_TITLE,Steel Assault,,Asalto Metálico,
 VILEDEVILBEARDEFEATED_DISC,Defeated Devil Bear before finishing the battle.,Derrotou Devil Bear antes de terminar a luta.,Derrotaste a Devil Bear antes de terminar la batalla.,Derrotou Devil Bear antes de terminar a luta.
-VILEJAKOBBUSTERONLY_TITLE,Piecing it Together,,,
+VILEJAKOBBUSTERONLY_TITLE,Piecing it Together,,Encajando Todo,
 VILEJAKOBBUSTERONLY_DISC,Defeated Vile without using special weapons.,Derrotou Vile sem usar armas especiais.,Derrotaste a Vile sin usar armas especiales.,Derrotou Vile sem usar armas especiais.
-VILEJAKOBDEFEATED_TITLE,The Route To Space,,,
+VILEJAKOBDEFEATED_TITLE,The Route To Space,,La Ruta al Espacio,
 VILEJAKOBDEFEATED_DISC,Defeated Vile at the top of the Orbital Elevator.,Derrotou Vile no topo do Elevador Orbital.,Derrotaste a Vile en la cima del Elevador Orbital.,Derrotou Vile no topo do Elevador Orbital.
-VILEJAKOBNAKED_TITLE,For a World that's Doomed,,,
+VILEJAKOBNAKED_TITLE,For a World that's Doomed,,Por un Mundo Condenado,
 VILEJAKOBNAKED_DISC,Defeated Vile without equipping any upgrades.,Derrotou Vile sem equipar nenhuma melhoria.,Derrotaste a Vile sin equipar ninguna mejora.,Derrotou Vile sem equipar nenhuma melhoria.
-VILEJAKOBNODAMAGE_TITLE,At Times Like This,,,
+VILEJAKOBNODAMAGE_TITLE,At Times Like This,,En Tiempos como Estos,
 VILEJAKOBNODAMAGE_DISC,Defeated Vile without taking damage.,Derrotou Vile sem tomar dano.,Derrotaste a Vile sin recibir daño.,Derrotou Vile sem tomar dano.
-VILESIGMADEFEATED_TITLE,Hope Remains,,,
+VILESIGMADEFEATED_TITLE,Hope Remains,,La Esperanza se Mantiene,
 VILESIGMADEFEATED_DISC,Defeated Vile at Sigma Palace.,Derrotou Vile no Palácio de Sigma.,Derrotaste a Vile en el Palacio de Sigma.,Derrotou Vile no Palácio de Sigma.
-XDRIVEDODGE_TITLE,Mark of the Ninja,,,
+XDRIVEDODGE_TITLE,Mark of the Ninja,,Marca del Ninja,
 XDRIVEDODGE_DISC,Used XDrive during a Desperation Attack.,Usou o XDrive durante um Ataque Desespero.,Usaste XDrive durante un Ataque de Desesperación.,Usou o XDrive durante um Ataque Desespero.
-YETIBUSTERONLY_TITLE,It's Too Late,,,
+YETIBUSTERONLY_TITLE,It's Too Late,,Es Demasiado Tarde,
 YETIBUSTERONLY_DISC,Defeated Avalanche Yeti without using special weapons.,Derrotou Avalanche Yeti sem usar armas especiais.,Derrotaste a Avalanche Yeti sin usar armas especiales.,Derrotou Avalanche Yeti sem usar armas especiais.
-YETIDOOREXPLODED_TITLE,Sonic Drive,,,
+YETIDOOREXPLODED_TITLE,Sonic Drive,,Sonic Drive,
 YETIDOOREXPLODED_DISC,Broke your way through Central White.,Destruiu a primeira porta na Central Alva.,Abriste camino a través de Central Alba.,Destruiu a primeira porta na Central Alva.
-YETINAKED_TITLE,You Old Model Reploids,,,
+YETINAKED_TITLE,You Old Model Reploids,,Modelos Viejos Reploides,
 YETINAKED_DISC,Defeated Avalanche Yeti without equipping any upgrades.,Derrotou Avalanche Yeti sem equipar nenhuma melhoria.,Derrotaste a Avalanche Yeti sin equipar ninguna mejora.,Derrotou Avalanche Yeti sem equipar nenhuma melhoria.
-YETINODAMAGE_TITLE,Puny Maverick Hunter,,,
+YETINODAMAGE_TITLE,Puny Maverick Hunter,,Pequeño Maverick Hunter,
 YETINODAMAGE_DISC,Defeated Avalanche Yeti without taking damage.,Derrotou Avalanche Yeti sem tomar dano.,Derrotaste a Avalanche Yeti sin recibir daño.,Derrotou Avalanche Yeti sem tomar dano.
-MANTISUNDETECTED_TITLE,Shadow Tactics,,,
+MANTISUNDETECTED_TITLE,Shadow Tactics,,Tácticas Sombrías,
 MANTISUNDETECTED_DISC,Avoided all Seachlights in Pitch Black.,Não foi detectado pelas luzes em Arsenal Soturno.,Evitar todas las luces de búsqueda en Oscuridad Total.,Não foi detectado pelas luzes em Arsenal Soturno.
-SECRET1DEFEATED_TITLE,Corridors of Time,,,
+SECRET1DEFEATED_TITLE,Corridors of Time,,Corredores del Tiempo,
 SECRET1DEFEATED_DISC,Defeated the Secret Boss.,Derrotou o Boss Secreto.,Derrotaste al Jefe Secreto.,Derrotou o Boss Secreto.
-SECRET3DEFEATED_TITLE,Dual Destinies,,,
+SECRET3DEFEATED_TITLE,Dual Destinies,,Destinos Paralelos,
 SECRET3DEFEATED_DISC,Defeated Secret Boss #3.,Derrotou o Boss Secreto #3.,Derrotaste al Jefe Secreto #3.,Derrotou o Boss Secreto #3.
 ,,,,
 ,,,,
 SECRET3-1,"Finally, it's mine. This file contains data on all currently wanted criminals...",Finalmente consegui. Esses dados contém informações de inúmeros criminosos...,"Finalmente, lo he adquirido. Estos datos contienen información sobre todos los criminales actualmente buscados...",Finalmente consegui. Esses dados contém informações de inúmeros criminosos...
-SECRET3-2,"How high do I rank in that thing?","Você, Aparado aí. Esta área é de acesso exclusivo dos Caçadores. Entregue-se agora!","Tú, detente. ¡Esta área está restringida para Cazadores de Clase S, al igual que esos datos! ¡Entrégalos y no te resistas!","Você, parado aí. Esta área é de acesso exclusivo dos Caçadores. Entregue-se agora!"
-SECRET3-3,"Speak of the devil. You're at the very top, Vile.","Sei o que isso parece, mas não se esquente, X.","Sé cómo se ve esto, pero no te preocupes, X.","Sei o que isso parece, mas não se esquente, X."
-SECRET3-4,"The name's Red. I heard X and Zero are out of play, so I'm lightening the Hunters' load.",Meu nome é Red. Fiquei sabendo que as coisas andam meio complicadas pra vocês e decidi... Ajudar.,"Mi nombre es Red. Me he enterado de que has tenido dificultades con los recientes acontecimientos, así que decidí... ayudarte.",Meu nome é Red. Fiquei sabendo que as coisas andam meio complicadas pra vocês e decidi... Ajudar.
-SECRET3-5,"With this data, me and my pals will have plenty of work to do... And money to make.","Com estes dados, poderemos começar a caçar Mavericks por nós mesmos... Em troca de uma grana, é claro.","Con esto, podremos comenzar nuestra propia caza de Mavericks y aligerar un poco tu carga... Por un precio, por supuesto.","Com estes dados, poderemos começar a caçar Mavericks por nós mesmos... Em troca de uma grana, é claro."
-SECRET3-6,"People are so scared of me they'll pay just to see me go, huh?",Você não passa de um caçador de recompensas.,Suena más como si fueras un sucio cazador de recompensas.,Você não passa de um caçador de recompensas.
-SECRET3-7,"Sure will. And this saves me the trouble of tracking you down later... Let's go!","Pense o que quiser, eu não vou recuar agora. Prepare-se!",Eres libre de pensar lo que quieras. No me voy a echar atrás... ¡Prepárate!,"Pense o que quiser, eu não vou recuar agora. Prepare-se!"
+SECRET3-2,How high do I rank in that thing?,"Você, Aparado aí. Esta área é de acesso exclusivo dos Caçadores. Entregue-se agora!",¿Que tan alto aparezco en ese ranking?,"Você, parado aí. Esta área é de acesso exclusivo dos Caçadores. Entregue-se agora!"
+SECRET3-3,"Speak of the devil. You're at the very top, Vile.","Sei o que isso parece, mas não se esquente, X.","Hablando del demonio. Estás en el primer lugar, Vile.","Sei o que isso parece, mas não se esquente, X."
+SECRET3-4,"The name's Red. I heard X and Zero are out of play, so I'm lightening the Hunters' load.",Meu nome é Red. Fiquei sabendo que as coisas andam meio complicadas pra vocês e decidi... Ajudar.,"El nombre es Red. Escuché que X y Zero están fuera de servicio, así que vine a aligerarle la carga a los Hunters.",Meu nome é Red. Fiquei sabendo que as coisas andam meio complicadas pra vocês e decidi... Ajudar.
+SECRET3-5,"With this data, me and my pals will have plenty of work to do... And money to make.","Com estes dados, poderemos começar a caçar Mavericks por nós mesmos... Em troca de uma grana, é claro.","Con esta información, mis amigos y yo tendremos mucho trabajo que hacer... Y dinero también.","Com estes dados, poderemos começar a caçar Mavericks por nós mesmos... Em troca de uma grana, é claro."
+SECRET3-6,"People are so scared of me they'll pay just to see me go, huh?",Você não passa de um caçador de recompensas.,"La gente está tan asustada de mí, que pagarán solo por verme de desaparecer ¿Eh?",Você não passa de um caçador de recompensas.
+SECRET3-7,Sure will. And this saves me the trouble of tracking you down later... Let's go!,"Pense o que quiser, eu não vou recuar agora. Prepare-se!",Por supuesto. Y esto me ahorra el trabajo de tener que buscarte después... ¡Vamos!,"Pense o que quiser, eu não vou recuar agora. Prepare-se!"
 ,,,,
-SECRET3-8,"You ain't... seen the last of me...",Nada mau... Para um velhote...,No está mal... \nPara un anciano...,X7 demake... É o caralho...  
+SECRET3-8,You ain't... seen the last of me...,Nada mau... Para um velhote...,No está mal... \nPara un anciano...,X7 demake... É o caralho...
