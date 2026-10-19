@@ -280,7 +280,7 @@ position = Vector2( 0, -4 )
 z_index = 5
 frames = ExtResource( 1 )
 animation = "shot_strong"
-frame = 8
+frame = 2
 playing = true
 
 [node name="head_armor" type="AnimatedSprite" parent="animatedSprite"]
@@ -513,10 +513,13 @@ cast_to = Vector2( 0, 8 )
 visible = false
 
 [node name="Shot Position" type="Node2D" parent="."]
-position = Vector2( 18, -3 )
+position = Vector2( 19, -5 )
 
 [node name="AltFire Position" type="Node2D" parent="."]
 position = Vector2( 16, -11 )
+
+[node name="AltFireUp Position" type="Node2D" parent="."]
+position = Vector2( 9, -23 )
 
 [node name="WeaponChanger" type="Node2D" parent="."]
 script = ExtResource( 8 )

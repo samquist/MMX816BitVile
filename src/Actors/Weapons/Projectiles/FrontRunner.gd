@@ -16,18 +16,16 @@ func _ready() -> void:
 		character.listen("cutscene_deactivate",self,"finish")
 	lock_angle_based_on_input()
 	set_velocity_based_on_angle()
-	
-	# Apply rotation immediately
-	if get_facing_direction() < 0:
-		rotation_degrees = -shot_angle
-	else:
-		rotation_degrees = shot_angle
+	_apply_visuals()
 
 func _physics_process(delta: float) -> void:
 	._physics_process(delta)
-	
-	# Apply the rotation to the sprite; flip when facing left
-	if get_facing_direction() < 0:
+	_apply_visuals()
+
+func _apply_visuals() -> void:
+	var facing = get_facing_direction()
+	scale.x = abs(scale.x) * (1 if facing > 0 else -1)
+	if facing < 0:
 		rotation_degrees = -shot_angle
 	else:
 		rotation_degrees = shot_angle
