@@ -7,6 +7,7 @@ export var damage_to_weakness := 1.0
 export var horizontal_velocity := 360.0
 export var vertical_position_range := 1
 export var time_outside_screen := 0.4
+export var max_lifetime := 0.0
 export var fire_sound : AudioStream
 export var hit_sound : AudioStream
 export var hit : PackedScene
@@ -51,7 +52,8 @@ func _physics_process(delta: float) -> void:
 	
 		if countdown_to_destruction > time_outside_screen:
 			destroy()
-	
+	elif max_lifetime > 0.0 and timer_since_spawn >= max_lifetime:
+		destroy()
 	elif timer_since_spawn > 2:
 		if not visibilityNotifier.is_on_screen():
 			destroy()

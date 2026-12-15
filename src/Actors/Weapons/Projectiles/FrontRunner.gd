@@ -2,7 +2,7 @@ extends Lemon
 class_name FrontRunner
 
 export var up_aim_angle_degrees := 45.0
-export var down_aim_angle_degrees := 35.0
+export var down_aim_angle_degrees := 15.0
 export var spawn_forward_offset := 12.0
 
 var aim_direction := 0

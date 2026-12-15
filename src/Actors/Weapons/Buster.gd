@@ -2,8 +2,9 @@ extends Weapon
 class_name Buster
 
 export var automatic_fire := true
-export var auto_fire_interval := 0.15
+export var auto_fire_interval := 0.16
 export var max_auto_shots_alive := 6
+export var shot_lifetime := 0.4
 export var can_charge := false
 
 var fire_cooldown := 0.0
@@ -27,6 +28,8 @@ func fire(_charge_level := 0) -> void:
 
 func add_projectile_to_scene(charge_level) -> void:
 	var shot = .add_projectile_to_scene(charge_level)
+	if shot_lifetime > 0.0 and shot is WeaponShot:
+		shot.max_lifetime = shot_lifetime
 	if charge_level < 1:
 		Event.emit_signal("shot_lemon", self, shot)
 

@@ -5,6 +5,8 @@ export var attack_duration := 0.45
 export var freeze_movement := true
 export var cooldown_time := 0.08
 export var ground_animation := "shot_strong"
+export var ground_up_animation := "shot_strong_up"
+export var ground_down_animation := "shot_strong_down"
 export var air_animation := "shot_strong_air"
 export var air_end_fall_frame := 5
 export var uses_arm_pointing_layer := false
@@ -75,7 +77,13 @@ func connect_charged_shot_event(_shot):
 		_shot.call_deferred("initialize", arm_cannon.character.get_facing_direction())
 
 func get_attack_animation(on_floor: bool) -> String:
-	var anim : String = ground_animation if on_floor else air_animation
+	var anim : String = ground_animation
+	if not on_floor:
+		anim = air_animation
+	elif current_aim_direction < 0:
+		anim = ground_up_animation
+	elif current_aim_direction > 0:
+		anim = ground_down_animation
 	var frames : SpriteFrames = character.animatedSprite.frames
 	if frames and frames.has_animation(anim):
 		return anim
