@@ -30,6 +30,12 @@ onready var low_jumpcasts = [walljumpcast_left3,walljumpcast_right3]
 onready var collisor := $"Enemy Collision Detector".get_node("CollisionShape2D")
 
 onready var shot_position := get_node("Shot Position")
+onready var altfire_position := get_node("AltFire Position")
+onready var altfireup_position := get_node("AltFireUp Position")
+onready var altfiredown_position = get_node_or_null("AltFireDown Position")
+onready var legfire_position = get_node_or_null("LegFire Position")
+onready var altfire_ability = get_node_or_null("AltFire")
+onready var legfire_ability = get_node_or_null("LegFire")
 
 var colors = []
 
@@ -89,6 +95,14 @@ func stop_shot():
 	for ability in executing_moves:
 		if ability.name == "Shot":
 			ability.EndAbility()
+
+func is_alt_fire_attacking() -> bool:
+	return (altfire_ability and altfire_ability.current_weapon is ShoulderWeapon and altfire_ability.current_weapon.is_attacking) \
+		or (legfire_ability and legfire_ability.current_weapon is ShoulderWeapon and legfire_ability.current_weapon.is_attacking)
+
+func is_alt_fire_freezing() -> bool:
+	return (altfire_ability and altfire_ability.current_weapon is ShoulderWeapon and altfire_ability.current_weapon.is_attacking and altfire_ability.current_weapon.freeze_movement) \
+		or (legfire_ability and legfire_ability.current_weapon is ShoulderWeapon and legfire_ability.current_weapon.is_attacking and legfire_ability.current_weapon.freeze_movement)
 
 func make_invisible():
 	Log ("invisible")
@@ -303,22 +317,22 @@ func print_states() -> String:
 	return final_text
 
 func get_action_just_pressed(action) -> bool:
-	if listening_to_inputs:
+	if listening_to_inputs and not is_alt_fire_freezing():
 		return Input.is_action_just_pressed(action)
 	return false
 
 func get_action_pressed(action) -> bool:
-	if listening_to_inputs:
+	if listening_to_inputs and not is_alt_fire_freezing():
 		return Input.is_action_pressed(action)
 	return false
 
 func get_action_strength(action) -> float:
-	if listening_to_inputs:
+	if listening_to_inputs and not is_alt_fire_freezing():
 		return Input.get_action_strength(action)
 	return 0.0
 
 func get_action_just_released(action) -> bool:
-	if listening_to_inputs:
+	if listening_to_inputs and not is_alt_fire_freezing():
 		return Input.is_action_just_released(action)
 	return false
 

@@ -25,7 +25,7 @@ fire_sound = ExtResource( 3 )
 [node name="animatedSprite" type="AnimatedSprite" parent="."]
 frames = ExtResource( 1 )
 animation = "loop"
-frame = 6
+frame = 1
 playing = true
 
 [node name="collisionShape2D" type="CollisionShape2D" parent="."]

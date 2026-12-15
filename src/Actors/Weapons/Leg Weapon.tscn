@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://src/Actors/Weapons/Leg_Weapon.gd" type="Script" id=1]
+[ext_resource path="res://src/Actors/Weapons/Projectiles/BumpityBoom.tscn" type="PackedScene" id=2]
+[ext_resource path="res://src/Sounds/BlastLaunch - Fire.ogg" type="AudioStream" id=3]
+
+[node name="BumpityBoom" type="Node2D"]
+script = ExtResource( 1 )
+shots = [ ExtResource( 2 ) ]
+max_shots_alive = 2
+max_charged_shots_alive = 0
+max_ammo = 3.0
+ammo_per_shot = 0.0
+attack_duration = 0.6
+cooldown_time = 0.14
+fire_frame = 2
+wait_for_animation = true
+ground_animation = "shot_knee"
+air_animation = "shot_knee_air"
+fire_sound = ExtResource( 3 )
+
+[node name="audioStreamPlayer" type="AudioStreamPlayer" parent="."]
+pause_mode = 2
+volume_db = -10.0
+bus = "SFX"

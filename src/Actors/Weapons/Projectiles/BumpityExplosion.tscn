@@ -1,0 +1,105 @@
+[gd_scene load_steps=20 format=2]
+
+[ext_resource path="res://src/Sounds/FX - Explosion 2.wav" type="AudioStream" id=1]
+[ext_resource path="res://src/Actors/NewStateMachine/audioplayer.gd" type="Script" id=2]
+[ext_resource path="res://src/Actors/Weapons/Projectiles/bumpity_boom_explosion.png" type="Texture" id=3]
+[ext_resource path="res://src/Actors/Weapons/Projectiles/BumpityExplosion.gd" type="Script" id=4]
+[ext_resource path="res://src/Levels/PitchBlack/X_Lightsource.gd" type="Script" id=5]
+[ext_resource path="res://src/Levels/PitchBlack/light.png" type="Texture" id=6]
+[ext_resource path="res://src/Levels/Primrose/rotation_disabler.gd" type="Script" id=7]
+
+[sub_resource type="AtlasTexture" id=1]
+atlas = ExtResource( 3 )
+region = Rect2( 0, 0, 46, 49 )
+
+[sub_resource type="AtlasTexture" id=2]
+atlas = ExtResource( 3 )
+region = Rect2( 46, 0, 46, 49 )
+
+[sub_resource type="AtlasTexture" id=3]
+atlas = ExtResource( 3 )
+region = Rect2( 92, 0, 46, 49 )
+
+[sub_resource type="AtlasTexture" id=4]
+atlas = ExtResource( 3 )
+region = Rect2( 138, 0, 46, 49 )
+
+[sub_resource type="AtlasTexture" id=5]
+atlas = ExtResource( 3 )
+region = Rect2( 184, 0, 46, 49 )
+
+[sub_resource type="AtlasTexture" id=6]
+atlas = ExtResource( 3 )
+region = Rect2( 230, 0, 46, 49 )
+
+[sub_resource type="AtlasTexture" id=7]
+atlas = ExtResource( 3 )
+region = Rect2( 276, 0, 46, 49 )
+
+[sub_resource type="AtlasTexture" id=8]
+atlas = ExtResource( 3 )
+region = Rect2( 322, 0, 46, 49 )
+
+[sub_resource type="AtlasTexture" id=9]
+atlas = ExtResource( 3 )
+region = Rect2( 368, 0, 46, 49 )
+
+[sub_resource type="AtlasTexture" id=10]
+atlas = ExtResource( 3 )
+region = Rect2( 414, 0, 46, 49 )
+
+[sub_resource type="SpriteFrames" id=11]
+animations = [ {
+"frames": [ SubResource( 1 ), SubResource( 2 ), SubResource( 3 ), SubResource( 4 ), SubResource( 5 ), SubResource( 6 ), SubResource( 7 ), SubResource( 8 ), SubResource( 9 ), SubResource( 10 ) ],
+"loop": false,
+"name": "default",
+"speed": 20.0
+} ]
+
+[sub_resource type="CircleShape2D" id=12]
+radius = 20.0
+
+[node name="BumpityExplosion" type="KinematicBody2D" groups=["Player Projectile"]]
+z_index = 10
+collision_layer = 4
+collision_mask = 0
+script = ExtResource( 4 )
+damage = 1.25
+damage_to_bosses = 0.75
+damage_to_weakness = 10.0
+time_off_screen = 1.0
+pop_in_time = 0.0
+
+[node name="animatedSprite" type="AnimatedSprite" parent="."]
+position = Vector2( 0, -6 )
+frames = SubResource( 11 )
+animation = "default"
+
+[node name="visibilityNotifier2D" type="VisibilityNotifier2D" parent="."]
+
+[node name="collisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2( 0, -6 )
+z_index = -1
+shape = SubResource( 12 )
+
+[node name="sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource( 1 )
+volume_db = -2.0
+max_distance = 600.0
+bus = "SFX"
+script = ExtResource( 2 )
+
+[node name="light" type="Light2D" parent="."]
+scale = Vector2( 1.5, 1 )
+z_index = 277
+texture = ExtResource( 6 )
+energy = 0.35
+range_layer_min = -2
+range_layer_max = -1
+script = ExtResource( 5 )
+
+[node name="disabler" type="Node" parent="."]
+script = ExtResource( 7 )
+fade_out = true
+delete_after_fade = true
+undo_on_rotation_end = false

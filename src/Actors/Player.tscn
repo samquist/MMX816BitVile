@@ -1,4 +1,4 @@
-[gd_scene load_steps=132 format=2]
+[gd_scene load_steps=135 format=2]
 
 [ext_resource path="res://src/Actors/Player/x_sprites/x.res" type="SpriteFrames" id=1]
 [ext_resource path="res://src/Actors/Player.gd" type="Script" id=2]
@@ -20,7 +20,7 @@
 [ext_resource path="res://src/Actors/Player/Modules/Fall.tscn" type="PackedScene" id=18]
 [ext_resource path="res://AirDash.gd" type="Script" id=19]
 [ext_resource path="res://DashWallJump.gd" type="Script" id=20]
-[ext_resource path="res://src/Actors/Weapons/Lemon_Only.tscn" type="PackedScene" id=21]
+[ext_resource path="res://src/Actors/Weapons/Shoulder Weapon.tscn" type="PackedScene" id=21]
 [ext_resource path="res://src/Actors/PrimaryShot.gd" type="Script" id=22]
 [ext_resource path="res://src/Effects/Materials/mat_x_armor.tres" type="Material" id=23]
 [ext_resource path="res://Charge.gd" type="Script" id=24]
@@ -119,6 +119,9 @@
 [ext_resource path="res://src/Actors/Bosses/SatanSigma/flash.gd" type="Script" id=117]
 [ext_resource path="res://src/Effects/Textures/elec_particles.png" type="Texture" id=118]
 [ext_resource path="res://src/Effects/Materials/xdrive_particles.tres" type="Material" id=119]
+[ext_resource path="res://src/Actors/Weapons/Projectiles/FrontRunner.tscn" type="PackedScene" id=120]
+[ext_resource path="res://src/Actors/Weapons/LegFire.gd" type="Script" id=121]
+[ext_resource path="res://src/Actors/Weapons/Leg Weapon.tscn" type="PackedScene" id=122]
 
 [sub_resource type="RectangleShape2D" id=32]
 extents = Vector2( 6.995, 7 )
@@ -278,8 +281,8 @@ material = ExtResource( 53 )
 position = Vector2( 0, -4 )
 z_index = 5
 frames = ExtResource( 1 )
-animation = "idle"
-frame = 1
+animation = "shot_strong_down"
+frame = 6
 playing = true
 
 [node name="head_armor" type="AnimatedSprite" parent="animatedSprite"]
@@ -512,7 +515,19 @@ cast_to = Vector2( 0, 8 )
 visible = false
 
 [node name="Shot Position" type="Node2D" parent="."]
-position = Vector2( 18, -3 )
+position = Vector2( 19, -5 )
+
+[node name="AltFire Position" type="Node2D" parent="."]
+position = Vector2( 16, -11 )
+
+[node name="AltFireUp Position" type="Node2D" parent="."]
+position = Vector2( 9, -23 )
+
+[node name="AltFireDown Position" type="Node2D" parent="."]
+position = Vector2( 16, -6 )
+
+[node name="LegFire Position" type="Node2D" parent="."]
+position = Vector2( 10, 6 )
 
 [node name="WeaponChanger" type="Node2D" parent="."]
 script = ExtResource( 8 )
@@ -728,7 +743,7 @@ weapon = ExtResource( 101 )
 
 [node name="break_vfx" type="AnimatedSprite" parent="Shot/XDrive"]
 modulate = Color( 0.258824, 0.705882, 1, 0.654902 )
-position = Vector2( -1, 3 )
+position = Vector2( 0, 5 )
 z_index = 25
 frames = ExtResource( 95 )
 frame = 9
@@ -796,6 +811,7 @@ bus = "SFX"
 
 [node name="Charge" type="Node2D" parent="."]
 script = ExtResource( 24 )
+active = false
 conflicting_moves = [ "Death", "WeaponStasis", "Nothing" ]
 actions = [ "fire" ]
 sound = ExtResource( 103 )
@@ -803,8 +819,6 @@ super_charged_sound = ExtResource( 27 )
 color = Color( 0, 0.25098, 0.941176, 1 )
 super_color = Color( 0.282353, 0.533333, 0.698039, 1 )
 minimum_charge_time = 0.75
-level_3_charge = 2.0
-level_4_charge = 3.0
 
 [node name="audioStreamPlayer" type="AudioStreamPlayer" parent="Charge"]
 pause_mode = 2
@@ -827,11 +841,22 @@ normal_sprites = ExtResource( 1 )
 arm_pointing_sprites = ExtResource( 10 )
 
 [node name="Buster" parent="AltFire" instance=ExtResource( 21 )]
+shots = [ ExtResource( 120 ) ]
+max_charged_shots_alive = 1
 
 [node name="Icarus Buster" parent="AltFire" instance=ExtResource( 43 )]
 active = false
 shots = [ ExtResource( 115 ) ]
 max_charged_shots_alive = 0
+
+[node name="LegFire" type="Node2D" parent="."]
+script = ExtResource( 121 )
+conflicting_moves = [ "Death", "WeaponStasis", "Damage", "Ride", "Nothing" ]
+actions = [ "leg_fire" ]
+normal_sprites = ExtResource( 1 )
+arm_pointing_sprites = ExtResource( 10 )
+
+[node name="BumpityBoom" parent="LegFire" instance=ExtResource( 122 )]
 
 [node name="DashWallJump" type="Node2D" parent="."]
 script = ExtResource( 20 )
