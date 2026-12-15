@@ -3,16 +3,15 @@ class_name BumpityExplosion
 
 export var hitbox_end_frame := 5
 var target_list : Array
-var interval := 0.064
-var damage_timer := 0.0
-const continuous_damage := true
+var hit_targets : Array
 const destroyer := true
 onready var animation := AnimationController.new($animatedSprite)
 onready var sound: AudioStreamPlayer2D = $sound
 onready var light: Light2D = $light
 
 func _DamageTarget(body) -> int:
-	target_list.append(body)
+	if not body in hit_targets and not body in target_list:
+		target_list.append(body)
 	return 0
 
 func _OnHit(_target_remaining_HP) -> void:
@@ -24,16 +23,12 @@ func _OnDeflect() -> void:
 func _Setup() -> void:
 	enable_visuals()
 	animation.play("default")
-	damage_timer = interval
 	sound.play_rp(0.05, 1.0)
 	light.light(0.7, Vector2(4, 2.5), Color.gold)
 
-func _Update(delta) -> void:
+func _Update(_delta) -> void:
 	if attack_stage == 0:
-		damage_timer += delta
-		if damage_timer >= interval:
-			damage_targets_in_list()
-			damage_timer = 0.0
+		damage_targets_in_list()
 		if animation.get_frame() >= hitbox_end_frame or animation.has_finished_last():
 			light.dim(0.35, 0)
 			disable_damage()
@@ -44,10 +39,13 @@ func _Update(delta) -> void:
 			destroy()
 
 func damage_targets_in_list() -> void:
-	if target_list.size() > 0:
-		for body in target_list:
-			if is_instance_valid(body):
-				body.damage(damage, self)
+	for body in target_list.duplicate():
+		if not is_instance_valid(body):
+			target_list.erase(body)
+		elif body.should_be_damaged(self):
+			body.damage(damage, self)
+			hit_targets.append(body)
+			target_list.erase(body)
 
 func leave(_body) -> void:
 	if _body in target_list:

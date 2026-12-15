@@ -79,6 +79,9 @@ func bounce() -> void:
 		last_bounce = timer
 		sound.play_rp()
 
+func _DamageTarget(_body) -> int:
+	return 0
+
 func _OnDeflect() -> void:
 	explode()
 
