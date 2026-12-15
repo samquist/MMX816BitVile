@@ -214,6 +214,16 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://src/Actors/Props/Brake.gd"
 }, {
+"base": "SimplePlayerProjectile",
+"class": "BumpityBoom",
+"language": "GDScript",
+"path": "res://src/Actors/Weapons/Projectiles/BumpityBoom.gd"
+}, {
+"base": "SimplePlayerProjectile",
+"class": "BumpityExplosion",
+"language": "GDScript",
+"path": "res://src/Actors/Weapons/Projectiles/BumpityExplosion.gd"
+}, {
 "base": "Weapon",
 "class": "Buster",
 "language": "GDScript",
@@ -513,6 +523,16 @@ _global_script_classes=[ {
 "class": "LaserBuster",
 "language": "GDScript",
 "path": "res://src/Actors/Weapons/Projectiles/Laser Buster.gd"
+}, {
+"base": "Shot",
+"class": "LegFire",
+"language": "GDScript",
+"path": "res://src/Actors/Weapons/LegFire.gd"
+}, {
+"base": "Weapon",
+"class": "LegWeapon",
+"language": "GDScript",
+"path": "res://src/Actors/Weapons/Leg_Weapon.gd"
 }, {
 "base": "WeaponShot",
 "class": "Lemon",
@@ -891,6 +911,8 @@ _global_script_class_icons={
 "BossIntro": "",
 "BossWeapon": "",
 "Break": "",
+"BumpityBoom": "",
+"BumpityExplosion": "",
 "Buster": "",
 "CallbackButton": "",
 "CameraLimits": "",
@@ -951,6 +973,8 @@ _global_script_class_icons={
 "KingCrabStun": "",
 "KingCrabWalk": "",
 "LaserBuster": "",
+"LegFire": "",
+"LegWeapon": "",
 "Lemon": "",
 "LifeUp": "",
 "LightGroup": "",
@@ -1213,7 +1237,7 @@ move_down={
 dash={
 "deadzone": 0.85,
 "events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":65,"physical_scancode":0,"unicode":0,"echo":false,"script":null)
-, Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":0,"button_index":1,"pressure":0.0,"pressed":false,"script":null)
+, Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":0,"button_index":5,"pressure":0.0,"pressed":false,"script":null)
  ]
 }
 fire={
@@ -1237,13 +1261,13 @@ jump={
 weapon_select_left={
 "deadzone": 0.85,
 "events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":81,"physical_scancode":0,"unicode":0,"echo":false,"script":null)
-, Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":0,"button_index":4,"pressure":0.0,"pressed":false,"script":null)
+, Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":0,"button_index":6,"pressure":0.0,"pressed":false,"script":null)
  ]
 }
 weapon_select_right={
 "deadzone": 0.85,
 "events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":69,"physical_scancode":0,"unicode":0,"echo":false,"script":null)
-, Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":0,"button_index":5,"pressure":0.0,"pressed":false,"script":null)
+, Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":0,"button_index":7,"pressure":0.0,"pressed":false,"script":null)
  ]
 }
 pause={
@@ -1264,8 +1288,7 @@ debug={
 }
 debug2={
 "deadzone": 0.85,
-"events": [ Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":0,"button_index":6,"pressure":0.0,"pressed":false,"script":null)
-, Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":48,"physical_scancode":0,"unicode":0,"echo":false,"script":null)
+"events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":48,"physical_scancode":0,"unicode":0,"echo":false,"script":null)
  ]
 }
 debug3={
@@ -1311,7 +1334,7 @@ reset_weapon={
 select_special={
 "deadzone": 0.5,
 "events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":90,"physical_scancode":0,"unicode":0,"echo":false,"script":null)
-, Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":0,"button_index":7,"pressure":0.0,"pressed":false,"script":null)
+, Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":0,"button_index":4,"pressure":0.0,"pressed":false,"script":null)
  ]
 }
 dash_emulated={
@@ -1341,6 +1364,12 @@ up_emulated={
 down_emulated={
 "deadzone": 0.5,
 "events": [  ]
+}
+leg_fire={
+"deadzone": 0.85,
+"events": [ Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":0,"button_index":1,"pressure":0.0,"pressed":false,"script":null)
+, Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":67,"physical_scancode":0,"unicode":0,"echo":false,"script":null)
+ ]
 }
 
 [layer_names]

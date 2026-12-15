@@ -4,7 +4,7 @@ class_name Buster
 export var automatic_fire := true
 export var auto_fire_interval := 0.16
 export var max_auto_shots_alive := 6
-export var shot_lifetime := 0.4
+export var shot_lifetime := 0.45
 export var can_charge := false
 
 var fire_cooldown := 0.0

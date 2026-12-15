@@ -32,7 +32,10 @@ onready var collisor := $"Enemy Collision Detector".get_node("CollisionShape2D")
 onready var shot_position := get_node("Shot Position")
 onready var altfire_position := get_node("AltFire Position")
 onready var altfireup_position := get_node("AltFireUp Position")
+onready var altfiredown_position = get_node_or_null("AltFireDown Position")
+onready var legfire_position = get_node_or_null("LegFire Position")
 onready var altfire_ability = get_node_or_null("AltFire")
+onready var legfire_ability = get_node_or_null("LegFire")
 
 var colors = []
 
@@ -94,10 +97,12 @@ func stop_shot():
 			ability.EndAbility()
 
 func is_alt_fire_attacking() -> bool:
-	return altfire_ability != null and altfire_ability.current_weapon is ShoulderWeapon and altfire_ability.current_weapon.is_attacking
+	return (altfire_ability and altfire_ability.current_weapon is ShoulderWeapon and altfire_ability.current_weapon.is_attacking) \
+		or (legfire_ability and legfire_ability.current_weapon is ShoulderWeapon and legfire_ability.current_weapon.is_attacking)
 
 func is_alt_fire_freezing() -> bool:
-	return is_alt_fire_attacking() and altfire_ability.current_weapon.freeze_movement
+	return (altfire_ability and altfire_ability.current_weapon is ShoulderWeapon and altfire_ability.current_weapon.is_attacking and altfire_ability.current_weapon.freeze_movement) \
+		or (legfire_ability and legfire_ability.current_weapon is ShoulderWeapon and legfire_ability.current_weapon.is_attacking and legfire_ability.current_weapon.freeze_movement)
 
 func make_invisible():
 	Log ("invisible")

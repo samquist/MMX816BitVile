@@ -27,6 +27,8 @@ func find_default_weapon():
 func _StartCondition() -> bool:
 	if not current_weapon or not character.has_control():
 		return false
+	if character.is_alt_fire_attacking():
+		return false
 	if current_weapon.is_cooling_down():
 		return false
 	return has_infinite_regular_ammo() or current_weapon.has_ammo()

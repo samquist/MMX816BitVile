@@ -4,6 +4,8 @@ class_name ShoulderWeapon
 export var attack_duration := 0.45
 export var freeze_movement := true
 export var cooldown_time := 0.08
+export var fire_frame := 0
+export var wait_for_animation := false
 export var ground_animation := "shot_strong"
 export var ground_up_animation := "shot_strong_up"
 export var ground_down_animation := "shot_strong_down"
@@ -25,6 +27,8 @@ var current_aim_direction := 0
 var was_on_floor := false
 var active_attack_anim := ""
 var last_attack_frame := 0
+var has_fired := false
+var pending_charge := 0
 
 func _ready() -> void:
 	Event.listen("damage", self, "cancel_attack")
@@ -45,8 +49,8 @@ func should_unlock(item_collectible: String) -> bool:
 	return collectible != "" and collectible == item_collectible
 
 func get_vertical_aim_input() -> int:
-	var holding_up : bool = Input.is_action_pressed("move_up") or Input.is_action_pressed("up_emulated")
-	var holding_down : bool = Input.is_action_pressed("move_down") or Input.is_action_pressed("down_emulated")
+	var holding_up = Input.is_action_pressed("move_up") or Input.is_action_pressed("up_emulated")
+	var holding_down = Input.is_action_pressed("move_down") or Input.is_action_pressed("down_emulated")
 	if holding_up and not holding_down:
 		return -1
 	elif holding_down and not holding_up:
@@ -56,10 +60,8 @@ func get_vertical_aim_input() -> int:
 func get_spawn_position(aim_dir: int) -> Vector2:
 	if aim_dir < 0 and character.altfireup_position:
 		return character.altfireup_position.position
-	if aim_dir > 0:
-		var down_pos = character.get_node_or_null("AltFireDown Position")
-		if down_pos:
-			return down_pos.position
+	if aim_dir > 0 and character.altfiredown_position:
+		return character.altfiredown_position.position
 	return character.altfire_position.position
 
 func position_shot(shot) -> void:
@@ -77,31 +79,39 @@ func connect_charged_shot_event(_shot):
 		_shot.call_deferred("initialize", arm_cannon.character.get_facing_direction())
 
 func get_attack_animation(on_floor: bool) -> String:
-	var anim : String = ground_animation
+	var anim = ground_animation
 	if not on_floor:
 		anim = air_animation
 	elif current_aim_direction < 0:
 		anim = ground_up_animation
 	elif current_aim_direction > 0:
 		anim = ground_down_animation
-	var frames : SpriteFrames = character.animatedSprite.frames
-	if frames and frames.has_animation(anim):
+	var frames = character.animatedSprite.frames
+	if frames.has_animation(anim):
 		return anim
-	return ground_animation
+	if frames.has_animation(ground_animation):
+		return ground_animation
+	return ""
+
+func get_animation_duration(anim: String) -> float:
+	var frames = character.animatedSprite.frames
+	if anim != "" and frames.has_animation(anim):
+		return float(frames.get_frame_count(anim)) / max(1.0, frames.get_animation_speed(anim))
+	return 0.0
 
 func transition_to_ground_animation() -> void:
-	var ground_anim : String = get_attack_animation(true)
-	var frames : SpriteFrames = character.animatedSprite.frames
-	if not frames or not frames.has_animation(ground_anim):
+	var ground_anim = get_attack_animation(true)
+	var frames = character.animatedSprite.frames
+	if ground_anim == "" or not frames.has_animation(ground_anim):
 		return
 	
-	var cur_frame : int = character.animatedSprite.frame if character.get_animation() == active_attack_anim else last_attack_frame
-	var air_count : int = int(max(1, frames.get_frame_count(active_attack_anim))) if frames.has_animation(active_attack_anim) else 1
-	var ground_count : int = int(max(1, frames.get_frame_count(ground_anim)))
+	var cur_frame = character.animatedSprite.frame if character.get_animation() == active_attack_anim else last_attack_frame
+	var air_count = max(1, frames.get_frame_count(active_attack_anim)) if frames.has_animation(active_attack_anim) else 1
+	var ground_count = max(1, frames.get_frame_count(ground_anim))
 	
-	var next_frame : int = cur_frame + 1
+	var next_frame = cur_frame + 1
 	if air_count != ground_count:
-		next_frame = int(round(float(cur_frame + 1) / float(air_count) * float(ground_count)))
+		next_frame = round(float(cur_frame + 1) / float(air_count) * float(ground_count))
 	next_frame = int(clamp(next_frame, 0, ground_count - 1))
 	
 	active_attack_anim = ground_anim
@@ -113,16 +123,41 @@ func stop_movement_abilities() -> void:
 		if character.is_executing(move_name):
 			character.force_end(move_name)
 
+func play_fire_sound() -> void:
+	pass
+
+func update_freeze_movement(_delta: float, on_floor: bool) -> void:
+	character.set_vertical_speed(0, on_floor)
+	character.set_horizontal_speed(0)
+
+func spawn_projectile() -> void:
+	if has_fired:
+		return
+	has_fired = true
+	play_fire_sound()
+	var level = int(clamp(pending_charge, 0, shots.size() - 1))
+	add_projectile_to_scene(level)
+	reduce_ammo(ammo_per_shot)
+	Event.emit_signal("shot", self)
+
 func fire(charge_level := 0) -> void:
 	if is_cooling_down() or shots.empty():
 		return
 	
 	current_aim_direction = get_vertical_aim_input()
 	was_on_floor = character.is_on_floor()
+	active_attack_anim = get_attack_animation(was_on_floor)
+	last_attack_frame = 0
+	has_fired = false
+	pending_charge = charge_level
 	
-	if attack_duration > 0.0:
+	var lock_duration = attack_duration
+	if wait_for_animation:
+		lock_duration = max(attack_duration, get_animation_duration(active_attack_anim))
+	
+	if lock_duration > 0.0:
 		is_attacking = true
-		attack_timer = attack_duration
+		attack_timer = lock_duration
 		if freeze_movement:
 			stop_movement_abilities()
 			character.set_horizontal_speed(0)
@@ -130,13 +165,14 @@ func fire(charge_level := 0) -> void:
 	
 	cooldown_timer = cooldown_time
 	
-	active_attack_anim = get_attack_animation(was_on_floor)
-	last_attack_frame = 0
-	character.play_animation(active_attack_anim, 0)
-	
-	.fire(charge_level)
+	if active_attack_anim != "":
+		character.play_animation(active_attack_anim, 0)
+	if fire_frame <= 0 or active_attack_anim == "":
+		spawn_projectile()
 
 func finish_attack() -> void:
+	if not has_fired and character.has_health() and not character.is_executing_either(blocking_states):
+		spawn_projectile()
 	is_attacking = false
 	attack_timer = 0.0
 	active_attack_anim = ""
@@ -145,9 +181,8 @@ func finish_attack() -> void:
 	if character.is_on_floor():
 		character.play_animation("weak" if character.is_low_health() else "idle")
 	else:
-		var frames : SpriteFrames = character.animatedSprite.frames
-		var fall_count : int = frames.get_frame_count("fall")
-		var fall_frame : int = int(clamp(air_end_fall_frame, 0, max(0, fall_count - 1)))
+		var fall_count = character.animatedSprite.frames.get_frame_count("fall")
+		var fall_frame = int(clamp(air_end_fall_frame, 0, max(0, fall_count - 1)))
 		character.play_animation("fall", fall_frame)
 		var fall_ability = character.get_executing_ability("Fall")
 		if fall_ability:
@@ -157,13 +192,14 @@ func cancel_attack() -> void:
 	is_attacking = false
 	attack_timer = 0.0
 	active_attack_anim = ""
+	has_fired = true
 
 func _physics_process(delta: float) -> void:
 	if is_attacking:
 		if not character.has_health() or character.is_executing_either(blocking_states):
 			cancel_attack()
 			return
-		var on_floor : bool = character.is_on_floor()
+		var on_floor = character.is_on_floor()
 		if not was_on_floor and on_floor:
 			transition_to_ground_animation()
 			was_on_floor = true
@@ -171,12 +207,19 @@ func _physics_process(delta: float) -> void:
 			if character.get_animation() == active_attack_anim:
 				last_attack_frame = character.animatedSprite.frame
 			else:
-				var max_frame : int = int(max(0, character.animatedSprite.frames.get_frame_count(active_attack_anim) - 1))
+				var max_frame = max(0, character.animatedSprite.frames.get_frame_count(active_attack_anim) - 1)
 				last_attack_frame = int(clamp(last_attack_frame + 1, 0, max_frame))
 				character.play_animation(active_attack_anim, last_attack_frame)
+		if not has_fired:
+			var target_frame = fire_frame
+			if active_attack_anim != "":
+				var frames = character.animatedSprite.frames
+				if frames.has_animation(active_attack_anim):
+					target_frame = min(fire_frame, frames.get_frame_count(active_attack_anim) - 1)
+			if last_attack_frame >= target_frame:
+				spawn_projectile()
 		if freeze_movement:
-			character.set_vertical_speed(0, on_floor)
-			character.set_horizontal_speed(0)
+			update_freeze_movement(delta, on_floor)
 		attack_timer -= delta
 		if attack_timer <= 0.0:
 			finish_attack()

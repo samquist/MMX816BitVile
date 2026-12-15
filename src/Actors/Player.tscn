@@ -1,4 +1,4 @@
-[gd_scene load_steps=133 format=2]
+[gd_scene load_steps=135 format=2]
 
 [ext_resource path="res://src/Actors/Player/x_sprites/x.res" type="SpriteFrames" id=1]
 [ext_resource path="res://src/Actors/Player.gd" type="Script" id=2]
@@ -120,6 +120,8 @@
 [ext_resource path="res://src/Effects/Textures/elec_particles.png" type="Texture" id=118]
 [ext_resource path="res://src/Effects/Materials/xdrive_particles.tres" type="Material" id=119]
 [ext_resource path="res://src/Actors/Weapons/Projectiles/FrontRunner.tscn" type="PackedScene" id=120]
+[ext_resource path="res://src/Actors/Weapons/LegFire.gd" type="Script" id=121]
+[ext_resource path="res://src/Actors/Weapons/Leg Weapon.tscn" type="PackedScene" id=122]
 
 [sub_resource type="RectangleShape2D" id=32]
 extents = Vector2( 6.995, 7 )
@@ -279,8 +281,8 @@ material = ExtResource( 53 )
 position = Vector2( 0, -4 )
 z_index = 5
 frames = ExtResource( 1 )
-animation = "shot_strong_up"
-frame = 10
+animation = "shot_strong_down"
+frame = 6
 playing = true
 
 [node name="head_armor" type="AnimatedSprite" parent="animatedSprite"]
@@ -520,6 +522,12 @@ position = Vector2( 16, -11 )
 
 [node name="AltFireUp Position" type="Node2D" parent="."]
 position = Vector2( 9, -23 )
+
+[node name="AltFireDown Position" type="Node2D" parent="."]
+position = Vector2( 16, -6 )
+
+[node name="LegFire Position" type="Node2D" parent="."]
+position = Vector2( 10, 6 )
 
 [node name="WeaponChanger" type="Node2D" parent="."]
 script = ExtResource( 8 )
@@ -840,6 +848,15 @@ max_charged_shots_alive = 1
 active = false
 shots = [ ExtResource( 115 ) ]
 max_charged_shots_alive = 0
+
+[node name="LegFire" type="Node2D" parent="."]
+script = ExtResource( 121 )
+conflicting_moves = [ "Death", "WeaponStasis", "Damage", "Ride", "Nothing" ]
+actions = [ "leg_fire" ]
+normal_sprites = ExtResource( 1 )
+arm_pointing_sprites = ExtResource( 10 )
+
+[node name="BumpityBoom" parent="LegFire" instance=ExtResource( 122 )]
 
 [node name="DashWallJump" type="Node2D" parent="."]
 script = ExtResource( 20 )
