@@ -25,8 +25,13 @@ func _EndCondition() -> bool:
 		return true
 	return false
 
+func play_animation_on_initialize():
+	if character.is_alt_fire_attacking():
+		return
+	.play_animation_on_initialize()
+
 func recover() -> void:
-	if executing:
+	if executing and not character.is_alt_fire_attacking():
 		character.play_animation("recover")
 		character.animatedSprite.set_frame(0)
 	

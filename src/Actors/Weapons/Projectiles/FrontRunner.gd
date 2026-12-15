@@ -1,85 +1,75 @@
 extends Lemon
 class_name FrontRunner
 
-var character : Character
-var shot_angle := 0.0
-var shot_speed := 300.0
+export var up_aim_angle_degrees := 45.0
+export var down_aim_angle_degrees := 35.0
+export var spawn_forward_offset := 12.0
 
-onready var collision: CollisionShape2D = $collisionShape2D
+var aim_direction := 0
+var has_aim_direction := false
 
-func _ready() -> void:
-	._ready()
-	Event.listen("damage",self,"finish")
-	Event.listen("player_death",self,"finish")
-	if GameManager.is_player_in_scene():
-		character = GameManager.player
-		character.listen("cutscene_deactivate",self,"finish")
-	lock_angle_based_on_input()
-	set_velocity_based_on_angle()
-	_apply_visuals()
+func set_aim_direction(dir: int) -> void:
+	aim_direction = int(clamp(dir, -1, 1))
+	has_aim_direction = true
 
-func _physics_process(delta: float) -> void:
-	._physics_process(delta)
-	_apply_visuals()
+func references_setup(direction) -> void:
+	set_direction(direction)
+	update_facing_direction()
+	scale = Vector2.ONE
+	animatedSprite.scale = Vector2.ONE
+	$particles2D.scale = Vector2.ONE
+	animatedSprite.set_frame(0)
+	original_pitch = audio.pitch_scale
 
-func _apply_visuals() -> void:
-	var facing = get_facing_direction()
-	scale.x = abs(scale.x) * (1 if facing > 0 else -1)
-	if facing < 0:
-		rotation_degrees = -shot_angle
-	else:
-		rotation_degrees = shot_angle
+func update_facing_direction() -> void:
+	if direction.x < 0:
+		facing_right = false
+	elif direction.x >= 0:
+		facing_right = true
+
+func launch_setup(direction, _launcher_velocity := 0.0) -> void:
+	if not has_aim_direction:
+		aim_direction = get_vertical_aim_input()
 	
-func set_velocity_based_on_angle() -> void:
-	# Convert the angle from degrees to radians for trig functions
-	var angle_rad = deg2rad(shot_angle)
-	# Calculate horizontal velocity: cos(angle) * speed
-	# Positive = right, Negative = left
-	var h_speed = cos(angle_rad) * shot_speed
-	# Calculate vertical velocity: sin(angle) * speed
-	# Positive = down, Negative = up
-	var v_speed = sin(angle_rad) * shot_speed
+	var pitch_deg : float = 0.0
+	if aim_direction < 0:
+		pitch_deg = -up_aim_angle_degrees
+	elif aim_direction > 0:
+		pitch_deg = down_aim_angle_degrees
+	var pitch_rad : float = deg2rad(pitch_deg)
+	var dir_vec := Vector2(cos(pitch_rad) * direction, sin(pitch_rad))
 	
-	set_horizontal_speed(h_speed)
-	set_vertical_speed(v_speed)
+	position += dir_vec * spawn_forward_offset
+	set_horizontal_speed(dir_vec.x * horizontal_velocity)
+	set_vertical_speed(dir_vec.y * horizontal_velocity, false)
 	
-func lock_angle_based_on_input() -> void:
-	if GameManager.is_player_in_scene():
-		character = GameManager.player
-		
-		# Set projectile facing direction to match player
-		set_direction(character.get_facing_direction())
-		if character.get_facing_direction() > 0:
-			collision.position.x = 21
-		elif character.get_facing_direction() < 0:
-			collision.position.x = 21
-		# Mirror if facing left
-		collision.position.x = collision.position.x * character.get_facing_direction()
-		
-		# Check if the player input
-		var is_holding_up = Input.is_action_pressed("move_up") or Input.is_action_pressed("up_emulated")
-		var is_holding_down = Input.is_action_pressed("move_down") or Input.is_action_pressed("down_emulated")
-		
-		# Set angle; rotation will be negated in _physics_process when facing left
-		if get_facing_direction() > 0 and is_holding_up:
-			shot_angle = -45
-		elif get_facing_direction() > 0 and is_holding_down:
-			shot_angle = 45
-		elif get_facing_direction() < 0 and is_holding_up:
-			shot_angle = -45
-		elif get_facing_direction() < 0 and is_holding_down:
-			shot_angle = 45
-		else:
-			shot_angle = 0
+	scale = Vector2.ONE
+	rotation = dir_vec.angle()
+	animatedSprite.scale = Vector2.ONE
+	animatedSprite.flip_v = direction < 0
+
+func get_vertical_aim_input() -> int:
+	var holding_up : bool = Input.is_action_pressed("move_up") or Input.is_action_pressed("up_emulated")
+	var holding_down : bool = Input.is_action_pressed("move_down") or Input.is_action_pressed("down_emulated")
+	if holding_up and not holding_down:
+		return -1
+	elif holding_down and not holding_up:
+		return 1
+	return 0
+
+func emit_hit_particle():
+	if not emitted_hit_particle:
+		hit_particle.emit(1)
+		emitted_hit_particle = true
 
 func _on_visibilityNotifier2D_screen_exited() -> void:
 	countdown_to_destruction = 0.01
 
 func call_screenexit_event():
 	pass
-	
+
 func hit(target):
-	if target.damage(damage,self) > 0:
+	if target.damage(damage, self) > 0:
 		hit_time = 0.01
 		emit_hit_particle()
 		countdown_to_destruction = 0.01
@@ -91,4 +81,5 @@ func hit(target):
 
 func deflect(_body) -> void:
 	if is_in_group("Player Projectile"):
-		.deflect(_body)
+		disable_visual_and_mechanics()
+		$deflect_particle.emit(1)

@@ -22,13 +22,18 @@ func play_land_sound():
 		play_sound(null)
 
 func play_animation_on_initialize():
+	if character is Character and character.is_alt_fire_attacking():
+		return
 	if animation:
 		if character.get_animation() != animation:
 			character.play_animation(animation)
 
 func _Update(_delta: float) -> void:
+	if character is Character and character.is_alt_fire_freezing():
+		return
 	process_gravity(_delta)
-	change_animation_if_falling("fall")
+	if not (character is Character and character.is_alt_fire_attacking()):
+		change_animation_if_falling("fall")
 	zero_bonus_horizontal_speed()
 	if character.dashfall:
 		set_movement_and_direction(210, _delta)
@@ -37,7 +42,8 @@ func _Update(_delta: float) -> void:
 	#decay_bonus_horizontal_speed()
 
 func _Setup():
-	character.global_position.y += 1
+	if not (character is Character and character.is_alt_fire_freezing()):
+		character.global_position.y += 1
 
 func _Interrupt() -> void:
 	character.dashfall = false

@@ -84,6 +84,11 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://AirDash.gd"
 }, {
+"base": "Shot",
+"class": "AltFire",
+"language": "GDScript",
+"path": "res://src/Actors/Weapons/AltFire.gd"
+}, {
 "base": "AnimatedSprite",
 "class": "AnimatedMirror",
 "language": "GDScript",
@@ -860,6 +865,7 @@ _global_script_class_icons={
 "AddVectorCMD": "",
 "AffectedTargets": "",
 "AirDash": "",
+"AltFire": "",
 "AnimatedMirror": "",
 "AnimationController": "",
 "ArtificialIntelligence": "",

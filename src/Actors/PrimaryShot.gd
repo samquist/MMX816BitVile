@@ -20,6 +20,8 @@ func _ready() -> void:
 		Event.listen("add_to_ammo_reserve",self,"_on_add_to_ammo_reserve")
 
 func charged_shot_release(_charge_level):
+	if not current_weapon_can_charge():
+		return
 	if not character.has_control():
 		Log("Couldn't charged fire, character has no control")
 		return
@@ -43,12 +45,23 @@ func fire_charged(_charge_level) -> void:
 		EndAbility()
 	ExecuteOnce()
 
+func Should_Execute() -> bool:
+	if active and not conflicting_abilities():
+		if current_weapon_is_automatic():
+			if action_pressed():
+				input = get_action_value()
+				return true
+		elif check_all_actions_for_input():
+			input = get_action_value()
+			return true
+	return false
+
 func _StartCondition() -> bool:
 	if current_weapon and character.has_control():
 		if current_weapon.name == "XDrive":
 			return current_weapon.has_ammo()
 		if current_weapon_is_buster():
-			return current_weapon.has_ammo()
+			return not current_weapon.is_cooling_down() and current_weapon.has_ammo()
 		elif not current_weapon.is_cooling_down():
 			return has_infinite_regular_ammo() or current_weapon.has_ammo()
 		else:
@@ -56,6 +69,23 @@ func _StartCondition() -> bool:
 			Log("Weapon: " + current_weapon.name + ", cooldown: " + str(current_weapon.timer))
 			save_shot()
 	return false
+
+func _EndCondition() -> bool:
+	if current_weapon_is_automatic() and action_pressed() and character.has_control():
+		return false
+	return ._EndCondition()
+
+func _Update(_delta: float) -> void:
+	if got_hit():
+		return
+	
+	if not is_initial_frame():
+		if current_weapon_is_automatic():
+			if action_pressed() and _StartCondition():
+				fire(current_weapon)
+		elif action_just_pressed():
+			if _StartCondition():
+				fire(current_weapon)
 
 func save_shot() -> void:
 	if action_just_pressed() and current_weapon.can_buffer:
@@ -70,7 +100,8 @@ func manual_save_shot() -> void:
 func fire (weapon):
 	enable_animation_layer()
 	restart_animation()
-	weapon.fire(charge_level)
+	var level : int = charge_level if current_weapon_can_charge() else 0
+	weapon.fire(level)
 	timer = 0.0
 	charge_level = 0
 	#Log("Fired at " + str(OS.get_ticks_msec()))
@@ -117,6 +148,14 @@ func update_character_palette() -> void:
 
 func current_weapon_is_buster() -> bool:
 	return "Buster" in current_weapon.name
+
+func current_weapon_is_automatic() -> bool:
+	return current_weapon is Buster and current_weapon.automatic_fire
+
+func current_weapon_can_charge() -> bool:
+	if current_weapon is Buster:
+		return current_weapon.can_charge
+	return true
 
 func get_charged_level():
 	if charge.executing:
