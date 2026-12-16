@@ -281,8 +281,8 @@ material = ExtResource( 53 )
 position = Vector2( 0, -4 )
 z_index = 5
 frames = ExtResource( 1 )
-animation = "shot_strong_down"
-frame = 8
+animation = "shot_strong_air_down"
+frame = 1
 playing = true
 
 [node name="head_armor" type="AnimatedSprite" parent="animatedSprite"]

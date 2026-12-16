@@ -10,6 +10,8 @@ export var ground_animation := "shot_strong"
 export var ground_up_animation := "shot_strong_up"
 export var ground_down_animation := "shot_strong_down"
 export var air_animation := "shot_strong_air"
+export var air_up_animation := "shot_strong_air_up"
+export var air_down_animation := "shot_strong_air_down"
 export var air_end_fall_frame := 5
 export var uses_arm_pointing_layer := false
 export var collectible := ""
@@ -81,7 +83,12 @@ func connect_charged_shot_event(_shot):
 func get_attack_animation(on_floor: bool) -> String:
 	var anim = ground_animation
 	if not on_floor:
-		anim = air_animation
+		if current_aim_direction < 0:
+			anim = air_up_animation
+		elif current_aim_direction > 0:
+			anim = air_down_animation
+		else:
+			anim = air_animation
 	elif current_aim_direction < 0:
 		anim = ground_up_animation
 	elif current_aim_direction > 0:
@@ -89,6 +96,8 @@ func get_attack_animation(on_floor: bool) -> String:
 	var frames = character.animatedSprite.frames
 	if frames.has_animation(anim):
 		return anim
+	if not on_floor and frames.has_animation(air_animation):
+		return air_animation
 	if frames.has_animation(ground_animation):
 		return ground_animation
 	return ""
