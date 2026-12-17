@@ -4,11 +4,13 @@ class_name BossWeapon
 export var active := false
 export var debug_logs := false
 export var can_buffer := true
+export var max_shots := 0
 export var weapon : Resource
 export var current_ammo := 28.0
 const max_ammo := 28.0
 const chargeable_without_ammo := false
 var timer := 0.0
+var active_shots = []
 var cooldown : SceneTreeTween
 onready var character : Character = get_parent().get_parent()
 onready var buster := get_parent()
@@ -39,18 +41,29 @@ func start_cooldown() -> void:
 	cooldown.tween_callback(self,"buster_notify_cooldown_end") # warning-ignore:return_value_discarded
 
 func buster_notify_cooldown_end() -> void:
-	buster.weapon_cooldown_ended(self)
+	if not is_cooling_down():
+		buster.weapon_cooldown_ended(self)
 
 func is_cooling_down() -> bool:
+	if max_shots > 0 and active_shots.size() >= max_shots:
+		return true
 	return timer > 0
 
 func has_ammo() -> bool:
-	return current_ammo > 0
+	return true
 
 func fire_regular() -> void:
+	if max_shots > 0 and active_shots.size() >= max_shots:
+		return
 	play(weapon.sound)
 	var shot = instantiate_projectile(weapon.regular_shot)# warning-ignore:return_value_discarded
 	set_position_as_shot_position(shot)
+	if max_shots > 0:
+		active_shots.append(shot)
+		shot.connect("projectile_end",self,"on_shot_done")
+
+func on_shot_done(shot) -> void:
+	active_shots.erase(shot)
 
 func fire_charged() -> void:
 	play(weapon.charged_sound)
@@ -69,12 +82,10 @@ func set_position_as_character_position(shot) -> void:
 	
 
 func reduce_regular_ammo() -> void:
-	if not buster.has_infinite_regular_ammo():
-		reduce_ammo(weapon.regular_ammo_cost)
+	pass
 
 func reduce_charged_ammo() -> void:
-	if not buster.has_infinite_charged_ammo():
-		reduce_ammo(weapon.charged_ammo_cost)
+	pass
 
 func reduce_ammo(value) -> void:
 	Log("Reducing ammo by " + str(value))

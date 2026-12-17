@@ -19,7 +19,7 @@ func _OnDeflect() -> void:
 
 func _Setup() -> void:
 	animation.play("intro")
-	sound.play_rp(0.05,0.725)
+	sound.play_rp(0.05,1.0)
 	light.light(0.7,Vector2(5,3),Color.gold)
 
 func _Update(delta) -> void:
@@ -31,17 +31,13 @@ func _Update(delta) -> void:
 			damage_timer = 0.0
 	
 	if attack_stage == 0 and animation.has_finished_last():
-		animatedSprite.play("loop")
-		next_attack_stage()
-	
-	elif attack_stage == 1 and timer > 0.45:
 		animatedSprite.play("loop_end")
 		light.dim(0.85,0)
 		sound.fade_out(3)
 		disable_damage()
 		next_attack_stage()
 		
-	elif attack_stage == 2 and timer > 1:
+	elif attack_stage == 1 and timer > 1:
 		destroy()
 
 func flicker() -> void:

@@ -5,6 +5,7 @@ export var upgraded := false
 var current_weapon_index := 0
 var charge_level := 0
 var charged_shot := true
+var arm_weapon
 onready var damage: Node2D = $"../Damage"
 onready var charge: Node2D = $"../Charge"
 onready var chargesound: AudioStreamPlayer = $charge
@@ -20,8 +21,6 @@ func _ready() -> void:
 		Event.listen("add_to_ammo_reserve",self,"_on_add_to_ammo_reserve")
 
 func charged_shot_release(_charge_level):
-	if not current_weapon_can_charge():
-		return
 	if not character.has_control():
 		Log("Couldn't charged fire, character has no control")
 		return
@@ -100,39 +99,65 @@ func manual_save_shot() -> void:
 func fire (weapon):
 	enable_animation_layer()
 	restart_animation()
-	var level : int = charge_level if current_weapon_can_charge() else 0
-	weapon.fire(level)
+	weapon.fire(charge_level)
 	timer = 0.0
 	charge_level = 0
 	#Log("Fired at " + str(OS.get_ticks_msec()))
 
-func change_current_weapon_left():
-	Log("Changing weapon left")
-	var index = weapons.find(current_weapon)
-	if index -1 < 0:
-		set_current_weapon(weapons[weapons.size() - 1])
+func get_giga_cycle() -> Array:
+	var list = []
+	if arm_weapon and arm_weapon.active:
+		list.append(arm_weapon)
+	for weapon in weapons:
+		if weapon.name in ["GigaCrash", "XDrive"] and weapon.active:
+			list.append(weapon)
+	return list
+
+func set_buster_as_weapon() -> void:
+	if arm_weapon and arm_weapon.active:
+		set_current_weapon(arm_weapon)
 	else:
-		set_current_weapon(weapons[index - 1])
+		.set_buster_as_weapon()
+
+func equip_buster() -> void:
+	arm_weapon = null
+	.set_buster_as_weapon()
+
+func change_current_weapon_left():
+	var list = get_giga_cycle()
+	if list.size() <= 1:
+		return
+	Log("Changing weapon left")
+	var index = list.find(current_weapon)
+	if index - 1 < 0:
+		set_current_weapon(list[list.size() - 1])
+	else:
+		set_current_weapon(list[index - 1])
 	Log("New weapon: " + current_weapon.name)
 
 func change_current_weapon_right():
+	var list = get_giga_cycle()
+	if list.size() <= 1:
+		return
 	Log("Changing weapon right")
-	var index = weapons.find(current_weapon)
-	if index +1 > weapons.size() - 1:
-		set_current_weapon(weapons[0])
+	var index = list.find(current_weapon)
+	if index + 1 > list.size() - 1:
+		set_current_weapon(list[0])
 	else:
-		set_current_weapon(weapons[index + 1])
+		set_current_weapon(list[index + 1])
 	Log("New weapon: " + current_weapon.name)
 
 func set_current_weapon(weapon):
 	current_weapon = weapon
+	if weapon and not weapon.name in ["GigaCrash", "XDrive"]:
+		arm_weapon = weapon
 	update_character_palette()
 	Log("Changed Weapon to " + current_weapon.name)
 	Event.emit_signal("changed_weapon", current_weapon)
 	next_shot_ready = false
 
 func direct_weapon_select(weapon_resource):
-	for weapon in weapons:
+	for weapon in get_giga_cycle():
 		if "weapon" in weapon:
 			if weapon.weapon == weapon_resource:
 				set_current_weapon(weapon)
@@ -150,12 +175,7 @@ func current_weapon_is_buster() -> bool:
 	return "Buster" in current_weapon.name
 
 func current_weapon_is_automatic() -> bool:
-	return current_weapon is Buster and current_weapon.automatic_fire
-
-func current_weapon_can_charge() -> bool:
-	if current_weapon is Buster:
-		return current_weapon.can_charge
-	return true
+	return current_weapon is Buster
 
 func get_charged_level():
 	if charge.executing:
@@ -165,7 +185,7 @@ func get_charged_level():
 	return 0
 
 func weapon_cooldown_ended(_weapon) -> void:
-	if next_shot_ready and character.listening_to_inputs:
+	if next_shot_ready and character.listening_to_inputs and not current_weapon.is_cooling_down():
 		if has_infinite_regular_ammo() or current_weapon.has_ammo():
 			Log("Starting saved shot")
 			next_shot_ready = false

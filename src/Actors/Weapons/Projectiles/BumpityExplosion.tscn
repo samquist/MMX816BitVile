@@ -1,6 +1,6 @@
 [gd_scene load_steps=20 format=2]
 
-[ext_resource path="res://src/Sounds/FX - Explosion 2.wav" type="AudioStream" id=1]
+[ext_resource path="res://src/Sounds/Rooster - Explosion.ogg" type="AudioStream" id=1]
 [ext_resource path="res://src/Actors/NewStateMachine/audioplayer.gd" type="Script" id=2]
 [ext_resource path="res://src/Actors/Weapons/Projectiles/bumpity_boom_explosion.png" type="Texture" id=3]
 [ext_resource path="res://src/Actors/Weapons/Projectiles/BumpityExplosion.gd" type="Script" id=4]
@@ -64,11 +64,10 @@ z_index = 10
 collision_layer = 4
 collision_mask = 0
 script = ExtResource( 4 )
-damage = 11.0
-damage_to_bosses = 5.5
-damage_to_weakness = 15.0
+damage = 5.0
+damage_to_bosses = 10.0
+damage_to_weakness = 20.0
 time_off_screen = 1.0
-break_guards = true
 pop_in_time = 0.0
 
 [node name="animatedSprite" type="AnimatedSprite" parent="."]
@@ -85,7 +84,7 @@ shape = SubResource( 12 )
 
 [node name="sound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource( 1 )
-volume_db = -2.0
+volume_db = -5.0
 max_distance = 600.0
 bus = "SFX"
 script = ExtResource( 2 )

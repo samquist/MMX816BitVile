@@ -673,6 +673,7 @@ horizontal_speed = 1000.0
 
 [node name="BlastLauncher" type="Node" parent="Shot"]
 script = ExtResource( 73 )
+max_shots = 3
 weapon = ExtResource( 88 )
 
 [node name="CrystalBouncer" type="Node" parent="Shot"]

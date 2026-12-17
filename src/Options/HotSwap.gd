@@ -8,7 +8,7 @@ onready var tweeny := TweenController.new(self,false)
 var idle_time := 0.0
 onready var choice: AudioStreamPlayer2D = $choice
 
-var active := true
+var active := false
 
 signal weapon_selected(weapon)
 signal unselected_all()
@@ -63,6 +63,9 @@ func _ready() -> void:
 	Event.listen("weapon_select_right",self,"selected_buster")
 	Event.listen("weapon_select_left",self,"selected_buster")
 	Event.connect("player_death",self,"deactivate")
+	if not active:
+		visible = false
+		set_physics_process(false)
 
 func deactivate():
 	active = false

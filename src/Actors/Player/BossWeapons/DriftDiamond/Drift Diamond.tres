@@ -4,7 +4,7 @@
 [ext_resource path="res://src/Actors/Player/BossWeapons/WeaponResource.gd" type="Script" id=2]
 [ext_resource path="res://src/Options/selectable_weapon_07.png" type="Texture" id=3]
 [ext_resource path="res://src/Actors/Player/BossWeapons/driftdiamond_palette.png" type="Texture" id=4]
-[ext_resource path="res://src/Sounds/Yeti - Throw.ogg" type="AudioStream" id=5]
+[ext_resource path="res://src/Sounds/Antionion - Throw.wav" type="AudioStream" id=5]
 [ext_resource path="res://src/Actors/Player/BossWeapons/DriftDiamond/DriftShoryuken.tscn" type="PackedScene" id=6]
 [ext_resource path="res://src/Options/Hotswap/faded_weapon_07.png" type="Texture" id=7]
 [ext_resource path="res://src/WeaponGet/palettes/driftdiamond_i.png" type="Texture" id=8]
@@ -23,7 +23,7 @@ regular_shot = ExtResource( 1 )
 regular_ammo_cost = 1.0
 charged_shot = ExtResource( 6 )
 charged_ammo_cost = 4.0
-cooldown = 0.3
+cooldown = 0.12
 sound = ExtResource( 5 )
 charged_sound = ExtResource( 11 )
 input_sequence = ExtResource( 10 )

@@ -250,6 +250,10 @@ func is_weapon(collectible : String) -> bool:
 
 func equip_weapon(collectible : String) -> void:
 	get_node("Shot").unlock_weapon(collectible)
+	if altfire_ability:
+		altfire_ability.unlock_weapon(collectible)
+	if legfire_ability:
+		legfire_ability.unlock_weapon(collectible)
 	
 func get_current_weapon():
 	return get_node("Shot").current_weapon

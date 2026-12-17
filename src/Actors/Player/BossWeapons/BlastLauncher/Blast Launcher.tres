@@ -1,4 +1,4 @@
-[gd_resource type="Resource" load_steps=12 format=2]
+[gd_resource type="Resource" load_steps=11 format=2]
 
 [ext_resource path="res://src/Sounds/60 - MMX - Enemy Missile Fire.wav" type="AudioStream" id=1]
 [ext_resource path="res://src/Actors/Player/BossWeapons/WeaponResource.gd" type="Script" id=2]
@@ -6,7 +6,6 @@
 [ext_resource path="res://src/Options/selectable_weapon_05.png" type="Texture" id=4]
 [ext_resource path="res://src/Actors/Player/BossWeapons/BlastLauncher/BlastLaunch.tscn" type="PackedScene" id=5]
 [ext_resource path="res://src/Actors/Player/BossWeapons/BlastLauncher/BlastLaunchCharged.tscn" type="PackedScene" id=6]
-[ext_resource path="res://src/Sounds/BlastLaunch - Fire.ogg" type="AudioStream" id=7]
 [ext_resource path="res://src/Options/Hotswap/faded_weapon_05.png" type="Texture" id=8]
 [ext_resource path="res://src/WeaponGet/palettes/blastlauncher_h.png" type="Texture" id=9]
 [ext_resource path="res://src/WeaponGet/palettes/blastlauncher_i.png" type="Texture" id=10]
@@ -23,8 +22,8 @@ regular_shot = ExtResource( 5 )
 regular_ammo_cost = 3.0
 charged_shot = ExtResource( 6 )
 charged_ammo_cost = 4.0
-cooldown = 0.65
-sound = ExtResource( 7 )
+cooldown = 0.4
+sound = ExtResource( 1 )
 charged_sound = ExtResource( 1 )
 input_sequence = ExtResource( 11 )
 MainColor1 = Color( 0.384314, 0.847059, 0.384314, 1 )

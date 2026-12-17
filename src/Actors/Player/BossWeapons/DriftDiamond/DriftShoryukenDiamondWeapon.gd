@@ -1,53 +1,27 @@
-extends MultiShotWeapon
+extends BossWeapon
+
+var active_fist
 
 func _ready() -> void:
-	Event.listen("damage",self,"finish")
-	Event.listen("player_death",self,"finish")
-	character.listen("cutscene_deactivate",self,"finish")
-	weapon_stasis.connect("interrupted",self,"finish")
-	
-func fire_charged() -> void:
-	play(weapon.charged_sound)
-	var pos = character.global_position
-	var ss = instantiate_projectile(weapon.charged_shot) # warning-ignore:return_value_discarded
-	ss.global_position = pos
-	driftshoryuken = ss
-	var dir = define_direction(driftshoryuken)
-	executing = true
-	character.add_invulnerability("DriftShoryuken")
-	character.animatedSprite.modulate = Color(1,1,1,0.01)
-	weapon_stasis.ExecuteOnce()
-	weapon_stasis.play_animation_once("jump")
-	tween.create(Tween.EASE_OUT, Tween.TRANS_CUBIC)
-	tween.add_method("set_horizontal_speed",280.0 * dir,0.0,0.4,character)
-	tween.create(Tween.EASE_IN, Tween.TRANS_CUBIC)
-	tween.add_method("set_vertical_speed",-340.0,0.0,0.4,character)
-	tween.add_callback("finish")
+	can_buffer = false
 
-func define_direction(_driftshoryuken) -> int:
-	var dir = 0
-	if Input.is_action_pressed("move_left"):
-		dir = -1
-	elif Input.is_action_pressed("move_right"):
-		dir = 1
-	if dir != 0:
-		character.set_direction(dir)
-	else:
-		dir = character.get_facing_direction()
-	return dir
+func is_cooling_down() -> bool:
+	return is_instance_valid(active_fist) or .is_cooling_down()
 
-func finish() -> void:
-	if executing:
-		executing = false
-		if is_instance_valid(driftshoryuken):
-			driftshoryuken.finish()
-		weapon_stasis.EndAbility()
-		character.set_horizontal_speed(0)
-		character.set_vertical_speed(0)
-		tween.reset()
-		Tools.timer_p(0.25,"remove_invulnerability",character,"DriftShoryuken")
-		character.animatedSprite.modulate = Color(1,1,1,1)
+func buster_notify_cooldown_end() -> void:
+	if not is_cooling_down():
+		.buster_notify_cooldown_end()
+
+func fire_regular() -> void:
+	if is_instance_valid(active_fist):
+		return
+	play(weapon.sound)
+	active_fist = instantiate_projectile(weapon.regular_shot)
+	set_position_as_shot_position(active_fist)
+	active_fist.connect("projectile_end", self, "_on_fist_done")
+
+func _on_fist_done(_shot) -> void:
+	active_fist = null
 
 func _on_Forced_ability_start(_ability) -> void:
-	if executing:
-		finish()
+	pass

@@ -1,35 +1,14 @@
 extends Shot
 class_name AltFire
-
-export var default_weapon_path : NodePath
-
-var default_weapon
-
-signal alt_weapon_changed(new_weapon)
-
-func _ready() -> void:
-	if active and default_weapon == null:
-		default_weapon = find_default_weapon()
-		if default_weapon and current_weapon == null:
-			equip_weapon(default_weapon)
-
-func find_default_weapon():
-	if default_weapon_path != NodePath():
-		return get_node_or_null(default_weapon_path)
-	for weapon in weapons:
-		if weapon is ShoulderWeapon and weapon.active:
-			return weapon
-	var buster = get_node_or_null("Buster")
-	if buster:
-		return buster
-	return weapons[0] if weapons.size() > 0 else null
+onready var buster: Node2D = get_node_or_null("Buster")
+onready var icarus_buster: Node2D = get_node_or_null("Icarus Buster")
 
 func _StartCondition() -> bool:
-	if not current_weapon or not character.has_control():
+	if not current_weapon:
 		return false
-	if character.is_alt_fire_attacking():
+	if character.has_method("has_control") and not character.has_control():
 		return false
-	if current_weapon.is_cooling_down():
+	if character.is_alt_fire_attacking() or current_weapon.is_cooling_down():
 		return false
 	return has_infinite_regular_ammo() or current_weapon.has_ammo()
 
@@ -43,51 +22,41 @@ func _Interrupt() -> void:
 		current_weapon.cancel_attack()
 	._Interrupt()
 
-func uses_arm_layer() -> bool:
-	return current_weapon is ShoulderWeapon and current_weapon.uses_arm_pointing_layer
-
 func enable_animation_layer() -> void:
-	if uses_arm_layer():
-		.enable_animation_layer()
-	else:
+	if current_weapon is ShoulderWeapon:
 		if character.is_executing("Shot"):
 			character.stop_shot()
 		character.set_animation_layer(normal_sprites)
 		disabled_layer = true
+	else:
+		.enable_animation_layer()
 
 func disable_animation_layer() -> void:
-	if uses_arm_layer():
+	if not (current_weapon is ShoulderWeapon):
 		.disable_animation_layer()
 
 func set_buster_as_weapon() -> void:
 	equip_default_weapon()
 
 func equip_default_weapon() -> void:
-	if not default_weapon:
-		default_weapon = find_default_weapon()
-	if default_weapon:
-		equip_weapon(default_weapon)
+	if buster:
+		equip_weapon(buster)
+	elif weapons.size() > 0:
+		equip_weapon(weapons[0])
 
 func equip_weapon(weapon) -> void:
-	if not weapon:
-		return
 	if current_weapon is ShoulderWeapon and current_weapon != weapon:
 		current_weapon.cancel_attack()
 	set_current_weapon(weapon)
-	emit_signal("alt_weapon_changed", current_weapon)
 
-func unlock_weapon(collectible: String) -> void:
+func unlock_weapon(collectible : String) -> void:
 	for child in get_children():
 		if child.has_method("should_unlock") and child.should_unlock(collectible):
 			child.active = true
 	update_list_of_weapons()
 
-func weapon_cooldown_ended(_weapon) -> void:
+func switch_to_icarus():
 	pass
 
-func switch_to_icarus() -> void:
+func switch_to_hermes():
 	pass
-
-func switch_to_hermes() -> void:
-	pass
-

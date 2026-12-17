@@ -1,8 +1,8 @@
-[gd_scene load_steps=10 format=2]
+[gd_scene load_steps=12 format=2]
 
 [ext_resource path="res://Lemon.gd" type="Script" id=1]
 [ext_resource path="res://src/Sounds/01 - MMX - X Regular Shot.wav" type="AudioStream" id=2]
-[ext_resource path="res://src/Actors/Weapons/Projectiles/lemon.res" type="SpriteFrames" id=3]
+[ext_resource path="res://src/Actors/Weapons/Projectiles/cherry_blast.png" type="Texture" id=3]
 [ext_resource path="res://src/Effects/Basic Hit.tscn" type="PackedScene" id=4]
 [ext_resource path="res://SpriteEffect.gd" type="Script" id=5]
 [ext_resource path="res://src/Effects/Deflect/lemon_deflect.png" type="Texture" id=6]
@@ -12,18 +12,31 @@
 [sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 15, 11 )
 
+[sub_resource type="AtlasTexture" id=2]
+atlas = ExtResource( 3 )
+region = Rect2( 0, 0, 7, 3 )
+
+[sub_resource type="SpriteFrames" id=3]
+animations = [ {
+"frames": [ SubResource( 2 ) ],
+"loop": true,
+"name": "default",
+"speed": 5.0
+} ]
+
 [node name="Lemon" type="KinematicBody2D" groups=["Player Projectile"]]
 z_index = 6
 collision_layer = 4
 collision_mask = 0
 script = ExtResource( 1 )
+damage = 2.5
+damage_to_bosses = 5.0
+horizontal_velocity = 460.0
 time_outside_screen = 0.2
 fire_sound = ExtResource( 2 )
 
 [node name="animatedSprite" type="AnimatedSprite" parent="."]
-frames = ExtResource( 3 )
-animation = "Tag"
-frame = 3
+frames = SubResource( 3 )
 playing = true
 
 [node name="collisionShape2D" type="CollisionShape2D" parent="."]
