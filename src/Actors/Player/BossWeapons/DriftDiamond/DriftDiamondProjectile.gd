@@ -4,8 +4,8 @@ onready var sound: AudioStreamPlayer2D = $sound
 onready var return_sound: AudioStreamPlayer2D = $return_sound
 
 var speed := 330.0
-var return_speed := 410.0
-var max_distance := 180.0
+var return_speed := 290.0
+var max_distance := 160.0
 var start_x := 0.0
 var returning := false
 var hit_once := false
@@ -77,7 +77,6 @@ func finish() -> void:
 		active = false
 		visible = false
 		emit_signal("projectile_end", self)
-		yield(sound, "finished")
-		queue_free()
+		sound.connect("finished", self, "queue_free")
 	else:
 		destroy()

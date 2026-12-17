@@ -13,6 +13,8 @@ export var air_animation := "shot_strong_air"
 export var air_up_animation := "shot_strong_air_up"
 export var air_down_animation := "shot_strong_air_down"
 export var air_end_fall_frame := 5
+export var anim_speed_scale := 1.0
+export var weapon : Resource
 
 const interrupted_moves = ["Jump", "DashJump", "AirJump", "WallJump", "DashWallJump", "AirDash", "Dash", "Walk", "WallSlide"]
 const blocking_states = ["Damage", "Death", "Forced", "WeaponStasis", "Ride"]
@@ -34,6 +36,9 @@ func _ready() -> void:
 
 func has_ammo() -> bool:
 	return shots_currently_alive < max_shots_alive
+
+func should_unlock(collectible : String) -> bool:
+	return weapon != null and weapon.collectible == collectible
 
 func is_cooling_down() -> bool:
 	return is_attacking or cooldown_timer > 0.0
@@ -115,7 +120,7 @@ func fire(_charge_level := 0) -> void:
 	attack_timer = attack_duration
 	if wait_for_animation:
 		var frames = character.animatedSprite.frames
-		var anim_dur = float(frames.get_frame_count(active_anim)) / frames.get_animation_speed(active_anim)
+		var anim_dur = float(frames.get_frame_count(active_anim)) / (frames.get_animation_speed(active_anim) * anim_speed_scale)
 		attack_timer = max(attack_duration, anim_dur)
 	
 	is_attacking = true
@@ -127,6 +132,7 @@ func fire(_charge_level := 0) -> void:
 		character.set_horizontal_speed(0)
 		character.set_vertical_speed(0, was_on_floor)
 	
+	character.animatedSprite.speed_scale = anim_speed_scale
 	character.play_animation(active_anim, 0)
 	if fire_frame <= 0:
 		spawn_projectile()
@@ -137,6 +143,7 @@ func finish_attack() -> void:
 	is_attacking = false
 	attack_timer = 0.0
 	active_anim = ""
+	character.animatedSprite.speed_scale = 1.0
 	if not character.has_health() or character.is_executing_either(blocking_states):
 		return
 	if character.is_on_floor():
@@ -153,6 +160,7 @@ func cancel_attack() -> void:
 	attack_timer = 0.0
 	active_anim = ""
 	has_fired = true
+	character.animatedSprite.speed_scale = 1.0
 
 func _physics_process(delta : float) -> void:
 	if is_attacking:

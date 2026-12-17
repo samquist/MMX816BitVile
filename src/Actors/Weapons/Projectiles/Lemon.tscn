@@ -1,7 +1,7 @@
 [gd_scene load_steps=12 format=2]
 
 [ext_resource path="res://Lemon.gd" type="Script" id=1]
-[ext_resource path="res://src/Sounds/01 - MMX - X Regular Shot.wav" type="AudioStream" id=2]
+[ext_resource path="res://src/Sounds/CherryBlast.wav" type="AudioStream" id=2]
 [ext_resource path="res://src/Actors/Weapons/Projectiles/cherry_blast.png" type="Texture" id=3]
 [ext_resource path="res://src/Effects/Basic Hit.tscn" type="PackedScene" id=4]
 [ext_resource path="res://SpriteEffect.gd" type="Script" id=5]
@@ -56,7 +56,7 @@ process_material = ExtResource( 7 )
 
 [node name="audioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
 pause_mode = 2
-volume_db = -12.671
+volume_db = 5.0
 max_distance = 640.0
 bus = "SFX"
 

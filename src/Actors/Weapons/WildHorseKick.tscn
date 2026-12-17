@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://src/Actors/Weapons/WildHorseKick.gd" type="Script" id=1]
+[ext_resource path="res://src/Actors/Weapons/Projectiles/WildHorseKickFlame.tscn" type="PackedScene" id=2]
+[ext_resource path="res://src/Sounds/Rooster - RisingLava.ogg" type="AudioStream" id=3]
+
+[node name="WildHorseKick" type="Node2D"]
+script = ExtResource( 1 )
+shots = [ ExtResource( 2 ) ]
+max_shots_alive = 5
+max_charged_shots_alive = 0
+max_ammo = 3.0
+ammo_per_shot = 0.0
+attack_duration = 0.8
+cooldown_time = 0.15
+fire_frame = 2
+ground_animation = "shot_knee"
+air_animation = "shot_knee_air"
+
+[node name="fire_loop" type="AudioStreamPlayer" parent="."]
+stream = ExtResource( 3 )
+volume_db = -80.0
+autoplay = true
+bus = "SFX"

@@ -28,7 +28,7 @@ func add_projectile_to_scene(charge_level : int):
 	var offset = get_spawn_pos()
 	var facing = character.get_facing_direction()
 	shot.global_position = character.global_position + Vector2(offset.x * facing, offset.y)
-	if shot is BumpityBoom:
+	if "fired_from_air" in shot:
 		shot.fired_from_air = not was_on_floor
 	if not was_on_floor:
 		air_recoil = true

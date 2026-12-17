@@ -1,6 +1,6 @@
 [gd_resource type="Resource" load_steps=11 format=2]
 
-[ext_resource path="res://src/Sounds/60 - MMX - Enemy Missile Fire.wav" type="AudioStream" id=1]
+[ext_resource path="res://src/Sounds/HumerusCrush.wav" type="AudioStream" id=1]
 [ext_resource path="res://src/Actors/Player/BossWeapons/WeaponResource.gd" type="Script" id=2]
 [ext_resource path="res://src/Actors/Player/BossWeapons/blastlauncher_palette.png" type="Texture" id=3]
 [ext_resource path="res://src/Options/selectable_weapon_05.png" type="Texture" id=4]

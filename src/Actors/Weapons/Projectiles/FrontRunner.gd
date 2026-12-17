@@ -2,7 +2,7 @@ extends Lemon
 class_name FrontRunner
 
 export var up_angle := 45.0
-export var down_angle := 15.0
+export var down_angle := 30.0
 export var spawn_offset := 12.0
 
 var aim_direction := 0
@@ -33,6 +33,9 @@ func launch_setup(direction, _launcher_velocity := 0.0) -> void:
 	rotation = dir_vec.angle()
 	animatedSprite.flip_v = direction < 0
 
+func play_fire_sound(_pitch := true):
+	.play_fire_sound(false)
+
 func emit_hit_particle():
 	if not emitted_hit_particle:
 		hit_particle.emit(1)
@@ -42,11 +45,13 @@ func _on_visibilityNotifier2D_screen_exited() -> void:
 	countdown_to_destruction = 0.01
 
 func hit(target):
-	if target.damage(damage, self) > 0:
+	if active:
 		hit_time = 0.01
+		target.damage(damage, self)
 		emit_hit_particle()
 		countdown_to_destruction = 0.01
 		disable_projectile_visual()
+		call_deferred("disable_damage")
 		remove_from_group("Player Projectile")
 		if target.is_in_group("Enemies"):
 			Event.emit_signal("charge_hit_enemy")

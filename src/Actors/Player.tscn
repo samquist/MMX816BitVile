@@ -1,4 +1,4 @@
-[gd_scene load_steps=135 format=2]
+[gd_scene load_steps=140 format=2]
 
 [ext_resource path="res://src/Actors/Player/x_sprites/x.res" type="SpriteFrames" id=1]
 [ext_resource path="res://src/Actors/Player.gd" type="Script" id=2]
@@ -122,6 +122,11 @@
 [ext_resource path="res://src/Actors/Weapons/Projectiles/FrontRunner.tscn" type="PackedScene" id=120]
 [ext_resource path="res://src/Actors/Weapons/LegFire.gd" type="Script" id=121]
 [ext_resource path="res://src/Actors/Weapons/Leg Weapon.tscn" type="PackedScene" id=122]
+[ext_resource path="res://src/Actors/Weapons/Projectiles/NervousGhost.tscn" type="PackedScene" id=123]
+[ext_resource path="res://src/Actors/Weapons/Projectiles/PeaceOutRoller.tscn" type="PackedScene" id=124]
+[ext_resource path="res://src/Sounds/Antonion - BoxPrepare.wav" type="AudioStream" id=125]
+[ext_resource path="res://src/Actors/Weapons/Projectiles/MaroonedTomahawk.tscn" type="PackedScene" id=126]
+[ext_resource path="res://src/Actors/Weapons/WildHorseKick.tscn" type="PackedScene" id=127]
 
 [sub_resource type="RectangleShape2D" id=32]
 extents = Vector2( 6.995, 7 )
@@ -619,6 +624,7 @@ invulnerability_time = 1.75
 
 [node name="audioStreamPlayer" type="AudioStreamPlayer" parent="Damage"]
 pause_mode = 2
+volume_db = 10.0
 bus = "SFX"
 
 [node name="sparks" type="AnimatedSprite" parent="Damage"]
@@ -795,7 +801,7 @@ texture = ExtResource( 118 )
 
 [node name="audioStreamPlayer" type="AudioStreamPlayer" parent="Shot"]
 pause_mode = 2
-volume_db = -10.0
+volume_db = 2.0
 bus = "SFX"
 
 [node name="label" type="Label" parent="Shot"]
@@ -850,6 +856,20 @@ active = false
 shots = [ ExtResource( 115 ) ]
 max_charged_shots_alive = 0
 
+[node name="NervousGhost" parent="AltFire" instance=ExtResource( 21 )]
+active = false
+shots = [ ExtResource( 123 ) ]
+max_shots_alive = 1
+max_charged_shots_alive = 0
+weapon = ExtResource( 90 )
+
+[node name="MaroonedTomahawk" parent="AltFire" instance=ExtResource( 21 )]
+active = false
+shots = [ ExtResource( 126 ) ]
+max_shots_alive = 1
+max_charged_shots_alive = 0
+weapon = ExtResource( 74 )
+
 [node name="LegFire" type="Node2D" parent="."]
 script = ExtResource( 121 )
 conflicting_moves = [ "Death", "WeaponStasis", "Damage", "Ride", "Nothing" ]
@@ -858,6 +878,19 @@ normal_sprites = ExtResource( 1 )
 arm_pointing_sprites = ExtResource( 10 )
 
 [node name="BumpityBoom" parent="LegFire" instance=ExtResource( 122 )]
+
+[node name="PeaceOutRoller" parent="LegFire" instance=ExtResource( 122 )]
+active = false
+shots = [ ExtResource( 124 ) ]
+attack_duration = 0.0
+cooldown_time = 0.06
+anim_speed_scale = 1.25
+weapon = ExtResource( 99 )
+fire_sound = ExtResource( 125 )
+
+[node name="WildHorseKick" parent="LegFire" instance=ExtResource( 127 )]
+active = false
+weapon = ExtResource( 77 )
 
 [node name="DashWallJump" type="Node2D" parent="."]
 script = ExtResource( 20 )

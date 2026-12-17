@@ -12,6 +12,8 @@ var raycast_down : RayCast2D
 var colliding := true
 var using_upgrades := false
 var grabbed := false
+var has_frozen_castle := false
+var has_speed_devil := false
 onready var lowjumpcast: Label = $lowjumpcast
 
 signal walljump                  
@@ -146,10 +148,10 @@ func equip_hermes_head_parts():
 
 func equip_hermes_body_parts():
 	var dmg = get_node("Damage")
-	dmg.damage_reduction = 33 #used to be 25
 	dmg.prevent_knockbacks = false
 	dmg.conflicting_moves = ["Death", "WallSlide", "Ride"]
 	get_node("LifeSteal").activate()
+	update_defense()
 
 func equip_hermes_arms_parts(): #triple shot
 	var cannon = get_node("Shot")
@@ -184,10 +186,10 @@ func equip_icarus_head_parts():
 
 func equip_icarus_body_parts():
 	var dmg = get_node("Damage")
-	dmg.damage_reduction = 50 #used to be 40
 	dmg.prevent_knockbacks = true
 	dmg.conflicting_moves = ["Death", "Nothing"]
 	get_node("LifeSteal").deactivate()
+	update_defense()
 
 func equip_icarus_arms_parts(): #laser shot
 	var cannon = get_node("Shot")
@@ -248,12 +250,29 @@ func equip_parts(collectible : String):
 func is_weapon(collectible : String) -> bool:
 	return "weapon" in collectible
 
+func update_defense() -> void:
+	var base = 0
+	if "hermes_body" in current_armor:
+		base = 33
+	elif "icarus_body" in current_armor:
+		base = 50
+	if has_frozen_castle:
+		get_node("Damage").damage_reduction = base + (20 if base > 0 else 25)
+	else:
+		get_node("Damage").damage_reduction = base
+
 func equip_weapon(collectible : String) -> void:
 	get_node("Shot").unlock_weapon(collectible)
 	if altfire_ability:
 		altfire_ability.unlock_weapon(collectible)
 	if legfire_ability:
 		legfire_ability.unlock_weapon(collectible)
+	if collectible == "trilobyte_weapon":
+		has_frozen_castle = true
+		update_defense()
+	elif collectible == "manowar_weapon" and not has_speed_devil:
+		has_speed_devil = true
+		get_node("Walk").horizontal_velocity *= 1.2
 	
 func get_current_weapon():
 	return get_node("Shot").current_weapon

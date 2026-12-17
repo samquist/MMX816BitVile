@@ -1,7 +1,6 @@
 extends Shot
 class_name AltFire
 onready var buster: Node2D = get_node_or_null("Buster")
-onready var icarus_buster: Node2D = get_node_or_null("Icarus Buster")
 
 func _StartCondition() -> bool:
 	if not current_weapon:

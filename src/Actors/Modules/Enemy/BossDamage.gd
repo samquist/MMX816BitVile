@@ -68,8 +68,8 @@ func reduce_health(_damage, inflicter) -> void:
 		dmg_value = handle_weakness(inflicter) 
 	else:
 		character.reduce_health(dmg_value)
-		max_flash_time = normal_flash_time
-		invulnerability_time = 0.3 if inflicter is Lemon and not inflicter is FrontRunner else normal_invulnerability_time
+		invulnerability_time = 0.55 if inflicter is Lemon and not inflicter is FrontRunner else normal_invulnerability_time
+		max_flash_time = max(normal_flash_time, invulnerability_time)
 	emit_signal("took_damage")
 	emit_signal("got_hit",inflicter)
 	increment_pds(dmg_value)

@@ -28,6 +28,12 @@ signal dps (value)
 signal got_hit(inflicter)
 
 func _ready() -> void:
+	var sfx = get_node_or_null("audioStreamPlayer2D")
+	if sfx and sfx.stream:
+		if sfx.stream.resource_path.ends_with("/HIT.wav"):
+			sfx.volume_db += 7.0
+		elif sfx.stream.resource_path.ends_with("/HIT_BOSS.wav"):
+			sfx.volume_db += 5.5
 	if active:
 		if not is_in_group("Enemies"):
 			add_to_group("Enemies", true)

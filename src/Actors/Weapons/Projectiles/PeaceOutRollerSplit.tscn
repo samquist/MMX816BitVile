@@ -1,0 +1,54 @@
+[gd_scene load_steps=9 format=2]
+
+[ext_resource path="res://src/Actors/Weapons/Projectiles/PeaceOutRollerSplit.gd" type="Script" id=1]
+[ext_resource path="res://src/Actors/Weapons/Projectiles/peaceout_roller.png" type="Texture" id=2]
+[ext_resource path="res://src/Levels/Primrose/rotation_disabler.gd" type="Script" id=3]
+
+[sub_resource type="AtlasTexture" id=2]
+atlas = ExtResource( 2 )
+region = Rect2( 48, 0, 24, 24 )
+
+[sub_resource type="AtlasTexture" id=3]
+atlas = ExtResource( 2 )
+region = Rect2( 72, 0, 24, 24 )
+
+[sub_resource type="AtlasTexture" id=4]
+atlas = ExtResource( 2 )
+region = Rect2( 96, 0, 24, 24 )
+
+[sub_resource type="SpriteFrames" id=5]
+animations = [ {
+"frames": [ SubResource( 2 ), SubResource( 3 ), SubResource( 4 ) ],
+"loop": true,
+"name": "default",
+"speed": 36.0
+} ]
+
+[sub_resource type="CircleShape2D" id=1]
+radius = 9.0
+
+[node name="SqueezeBombSplit" type="KinematicBody2D" groups=["Player Projectile"]]
+z_index = 8
+collision_layer = 4
+collision_mask = 0
+script = ExtResource( 1 )
+damage = 2.5
+damage_to_bosses = 5.0
+damage_to_weakness = 15.0
+time_off_screen = 0.2
+pop_in_time = 0.0
+
+[node name="animatedSprite" type="AnimatedSprite" parent="."]
+frames = SubResource( 5 )
+playing = true
+
+[node name="visibilityNotifier2D" type="VisibilityNotifier2D" parent="."]
+
+[node name="collisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource( 1 )
+
+[node name="disabler" type="Node" parent="."]
+script = ExtResource( 3 )
+fade_out = true
+delete_after_fade = true
+undo_on_rotation_end = false

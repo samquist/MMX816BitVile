@@ -301,7 +301,7 @@ duration_time = 0.048
 invulnerability_time = 0.75
 
 [node name="audioStreamPlayer" type="AudioStreamPlayer2D" parent="Damage"]
-volume_db = -6.568
+volume_db = 3.5
 max_distance = 400.0
 bus = "SFX"
 
