@@ -30,7 +30,7 @@ func _Update(_delta) -> void:
 		for body in target_list.duplicate():
 			if not is_instance_valid(body):
 				target_list.erase(body)
-			elif body.should_be_damaged(self):
+			elif not body.has_method("should_be_damaged") or body.should_be_damaged(self):
 				body.damage(damage, self)
 				hit_targets.append(body)
 				target_list.erase(body)

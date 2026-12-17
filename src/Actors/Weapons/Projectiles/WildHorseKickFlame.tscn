@@ -1,9 +1,11 @@
-[gd_scene load_steps=14 format=2]
+[gd_scene load_steps=16 format=2]
 
 [ext_resource path="res://src/Actors/Weapons/Projectiles/WildHorseKickFlame.gd" type="Script" id=1]
 [ext_resource path="res://src/Effects/Fire/fire2.png" type="Texture" id=2]
 [ext_resource path="res://src/Effects/Fire/fire3.png" type="Texture" id=3]
 [ext_resource path="res://src/Levels/Primrose/rotation_disabler.gd" type="Script" id=4]
+[ext_resource path="res://src/Levels/PitchBlack/X_Lightsource.gd" type="Script" id=5]
+[ext_resource path="res://src/Levels/PitchBlack/light.png" type="Texture" id=6]
 
 [sub_resource type="AtlasTexture" id=1]
 atlas = ExtResource( 2 )
@@ -64,6 +66,15 @@ speed_scale = 0.95
 
 [node name="collisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource( 9 )
+
+[node name="light" type="Light2D" parent="."]
+scale = Vector2( 1.5, 1 )
+z_index = 277
+texture = ExtResource( 6 )
+energy = 0.28
+range_layer_min = -2
+range_layer_max = -1
+script = ExtResource( 5 )
 
 [node name="disabler" type="Node" parent="."]
 script = ExtResource( 4 )

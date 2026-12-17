@@ -42,3 +42,7 @@ func _OnDeflect() -> void:
 
 func _OnScreenExit() -> void:
 	destroy()
+
+func _on_lamp_entered(body) -> void:
+	if active and not ending and body.has_method("energize"):
+		body.energize()

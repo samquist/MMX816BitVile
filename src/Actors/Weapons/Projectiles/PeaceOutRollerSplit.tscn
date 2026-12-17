@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=2]
+[gd_scene load_steps=10 format=2]
 
 [ext_resource path="res://src/Actors/Weapons/Projectiles/PeaceOutRollerSplit.gd" type="Script" id=1]
 [ext_resource path="res://src/Actors/Weapons/Projectiles/peaceout_roller.png" type="Texture" id=2]
@@ -27,6 +27,9 @@ animations = [ {
 [sub_resource type="CircleShape2D" id=1]
 radius = 9.0
 
+[sub_resource type="CircleShape2D" id=6]
+radius = 14.0
+
 [node name="SqueezeBombSplit" type="KinematicBody2D" groups=["Player Projectile"]]
 z_index = 8
 collision_layer = 4
@@ -52,3 +55,12 @@ script = ExtResource( 3 )
 fade_out = true
 delete_after_fade = true
 undo_on_rotation_end = false
+
+[node name="lamp_detector" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2097152
+
+[node name="collisionShape2D" type="CollisionShape2D" parent="lamp_detector"]
+shape = SubResource( 6 )
+
+[connection signal="body_entered" from="lamp_detector" to="." method="_on_lamp_entered"]

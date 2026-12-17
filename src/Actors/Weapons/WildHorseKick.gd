@@ -48,11 +48,11 @@ func spawn_flame() -> void:
 	var p = shots[0].instance()
 	var offset = get_spawn_pos()
 	var facing = character.get_facing_direction()
-	var rad = deg2rad(10.0) if was_on_floor else deg2rad(70.0)
+	var rad = deg2rad(7.5) if was_on_floor else deg2rad(70.0)
 	var dir = Vector2(cos(rad) * facing, sin(rad))
 	var perp = dir.tangent()
 	var v_mult = lerp(-0.25, 0.2, abs(sin(fire_timer / 2.0)))
-	p.start_vel = dir * 200.0 + perp * (50.0 * v_mult)
+	p.start_vel = dir * 245.0 + perp * (50.0 * v_mult)
 	get_tree().current_scene.get_node("Objects").add_child(p, true)
 	p.global_position = character.global_position + Vector2(offset.x * facing, offset.y) + perp * (sin(fire_timer * 4.0) * 0.6)
 	p.set_creator(character)
@@ -101,7 +101,20 @@ func finish_attack() -> void:
 	.finish_attack()
 
 func cancel_attack() -> void:
+	if not is_attacking:
+		return
 	winding_down = false
-	stop_fireloop()
+	if loop_tween:
+		loop_tween.kill()
+	fire_loop.volume_db = -80.0
 	character.animatedSprite.playing = true
 	.cancel_attack()
+	if arm_cannon.executing:
+		arm_cannon.EndAbility()
+	var dmg = character.get_node_or_null("Damage")
+	if dmg and dmg.prevent_knockbacks and character.has_health():
+		if character.is_on_floor():
+			character.play_animation("weak" if character.is_low_health() else "idle")
+		else:
+			var fall_count = character.animatedSprite.frames.get_frame_count("fall")
+			character.play_animation("fall", int(clamp(air_end_fall_frame, 0, fall_count - 1)))

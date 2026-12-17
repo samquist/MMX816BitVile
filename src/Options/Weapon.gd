@@ -47,20 +47,28 @@ func equip_on_player() -> void:
 		var alt_fire = GameManager.player.get_node("AltFire")
 		if name == "Front Runner" or not weapon:
 			alt_fire.equip_default_weapon()
+			GlobalVariables.set("equipped_shoulder", "")
 		else:
 			alt_fire.equip_weapon(weapon)
+			GlobalVariables.set("equipped_shoulder", weapon.name)
 	elif parent.name == "LegWeapons":
 		var leg_fire = GameManager.player.get_node("LegFire")
 		if name == "Bumpity Boom" or not weapon:
 			leg_fire.equip_default_weapon()
+			GlobalVariables.set("equipped_leg", "")
 		else:
 			leg_fire.equip_weapon(weapon)
+			GlobalVariables.set("equipped_leg", weapon.name)
 	else:
 		var shot = GameManager.player.get_node("Shot")
 		if name == "X Buster" or not weapon:
 			shot.equip_buster()
+			GlobalVariables.set("equipped_arm", "")
 		else:
 			shot.set_current_weapon(weapon)
+			if parent.name == "ArmWeapons":
+				GlobalVariables.set("equipped_arm", weapon.name)
+	Savefile.save()
 
 func _on_focus_entered() -> void:
 	play_sound()

@@ -91,7 +91,7 @@ func deal_hit(target) -> void:
 	var count = hits.get(target, 0)
 	if count >= 3:
 		return
-	if target.should_be_damaged(self):
+	if not target.has_method("should_be_damaged") or target.should_be_damaged(self):
 		target.damage(damage, self)
 		hits[target] = count + 1
 

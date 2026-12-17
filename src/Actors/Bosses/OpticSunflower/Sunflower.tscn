@@ -216,7 +216,8 @@ visible = false
 script = ExtResource( 3 )
 invulnerability_time = 0.1
 max_flash_time = 0.35
-weakenesses = [ "BlastLaunch" ]
+weakenesses = [ "BlastLaunch", "BumpityExplosion" ]
+resistances = [ "OpticShield" ]
 
 [node name="audioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Damage"]
 pause_mode = 2

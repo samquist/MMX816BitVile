@@ -40,7 +40,7 @@ collision_layer = 4
 script = ExtResource( 1 )
 damage = 6.25
 damage_to_bosses = 12.5
-damage_to_weakness = 25.0
+damage_to_weakness = 17.5
 pop_in_time = 0.0
 
 [node name="animatedSprite" type="AnimatedSprite" parent="."]

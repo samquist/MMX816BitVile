@@ -34,8 +34,9 @@ collision_layer = 4
 script = ExtResource( 1 )
 damage = 5.0
 damage_to_bosses = 10.0
-damage_to_weakness = 20.0
+damage_to_weakness = 15.0
 time_off_screen = 2.0
+break_guards = true
 pop_in_time = 0.0
 explosion = ExtResource( 3 )
 

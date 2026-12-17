@@ -251,15 +251,13 @@ func is_weapon(collectible : String) -> bool:
 	return "weapon" in collectible
 
 func update_defense() -> void:
-	var base = 0
-	if "hermes_body" in current_armor:
-		base = 33
-	elif "icarus_body" in current_armor:
-		base = 50
-	if has_frozen_castle:
-		get_node("Damage").damage_reduction = base + (20 if base > 0 else 25)
+	var dmg = get_node("Damage")
+	if "icarus_body" in current_armor:
+		dmg.damage_reduction = 60 if has_frozen_castle else 50
+	elif "hermes_body" in current_armor:
+		dmg.damage_reduction = 50 if has_frozen_castle else 33
 	else:
-		get_node("Damage").damage_reduction = base
+		dmg.damage_reduction = 33 if has_frozen_castle else 0
 
 func equip_weapon(collectible : String) -> void:
 	get_node("Shot").unlock_weapon(collectible)
@@ -272,7 +270,7 @@ func equip_weapon(collectible : String) -> void:
 		update_defense()
 	elif collectible == "manowar_weapon" and not has_speed_devil:
 		has_speed_devil = true
-		get_node("Walk").horizontal_velocity *= 1.2
+		get_node("Walk").horizontal_velocity *= 1.15
 	
 func get_current_weapon():
 	return get_node("Shot").current_weapon
@@ -316,7 +314,23 @@ func is_armor_part(collectible : String) -> bool:
 	return "icarus" in collectible or "hermes" in collectible
 
 func finished_equipping() -> void:
-	get_node("Shot").update_list_of_weapons()
+	var shot = get_node("Shot")
+	shot.update_list_of_weapons()
+	var saved_arm = GlobalVariables.get("equipped_arm")
+	if saved_arm:
+		var w = shot.get_node_or_null(saved_arm)
+		if w and w.active:
+			shot.set_current_weapon(w)
+	var saved_shoulder = GlobalVariables.get("equipped_shoulder")
+	if saved_shoulder and altfire_ability:
+		var w = altfire_ability.get_node_or_null(saved_shoulder)
+		if w and w.active:
+			altfire_ability.equip_weapon(w)
+	var saved_leg = GlobalVariables.get("equipped_leg")
+	if saved_leg and legfire_ability:
+		var w = legfire_ability.get_node_or_null(saved_leg)
+		if w and w.active:
+			legfire_ability.equip_weapon(w)
 
 func has_any_upgrades() -> bool:
 	return true
