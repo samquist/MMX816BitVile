@@ -68,7 +68,6 @@ func equip_on_player() -> void:
 			shot.set_current_weapon(weapon)
 			if parent.name == "ArmWeapons":
 				GlobalVariables.set("equipped_arm", weapon.name)
-	Savefile.save()
 
 func _on_focus_entered() -> void:
 	play_sound()

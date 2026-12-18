@@ -52,7 +52,7 @@ func _physics_process(delta : float) -> void:
 		sound_timer = 0.0
 		audio.play()
 	tick_timer += delta
-	if tick_timer >= 0.45:
+	if tick_timer >= 0.34:
 		tick_timer = 0.0
 		tick_hits()
 	sprite.rotation += 22.0 * delta * facing_direction
@@ -89,7 +89,7 @@ func tick_hits() -> void:
 
 func deal_hit(target) -> void:
 	var count = hits.get(target, 0)
-	if count >= 3:
+	if count >= 4:
 		return
 	if not target.has_method("should_be_damaged") or target.should_be_damaged(self):
 		target.damage(damage, self)

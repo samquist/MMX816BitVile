@@ -48,7 +48,7 @@ func spawn_flame() -> void:
 	var p = shots[0].instance()
 	var offset = get_spawn_pos()
 	var facing = character.get_facing_direction()
-	var rad = deg2rad(7.5) if was_on_floor else deg2rad(70.0)
+	var rad = deg2rad(9.0) if was_on_floor else deg2rad(70.0)
 	var dir = Vector2(cos(rad) * facing, sin(rad))
 	var perp = dir.tangent()
 	var v_mult = lerp(-0.25, 0.2, abs(sin(fire_timer / 2.0)))

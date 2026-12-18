@@ -33,6 +33,8 @@ func _ready() -> void:
 	Event.listen("cutscene_start",self,"start_fade_out")
 	Event.listen("end_cutscene_start",self,"start_fade_out")
 	Event.listen("boss_door_open",self,"start_fade_out")
+	Event.listen("vile_door_open",self,"start_fade_out")
+	Event.listen("vile_door_exploded",self,"start_fade_out")
 	Event.listen("capsule_open",self,"capsule_fade_out_and_song")
 	Event.listen("capsule_dialogue_end",self,"start_fade_in")
 	Event.listen("player_death",self,"start_slow_fade_out")

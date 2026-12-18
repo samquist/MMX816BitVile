@@ -650,7 +650,7 @@ margin_left = 35.0
 margin_top = 16.0
 margin_right = 59.0
 margin_bottom = 40.0
-texture = ExtResource( 46 )
+texture = ExtResource( 45 )
 script = ExtResource( 47 )
 fullset_signal = "full_hermes"
 
@@ -684,7 +684,7 @@ margin_left = 35.0
 margin_top = 16.0
 margin_right = 59.0
 margin_bottom = 40.0
-texture = ExtResource( 45 )
+texture = ExtResource( 46 )
 script = ExtResource( 47 )
 fullset_signal = "full_icarus"
 
