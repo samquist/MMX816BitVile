@@ -8,9 +8,9 @@ var configurable = {
 	"move_right" : "RIGHT_ACT",
 	"move_up" : "UP_ACT",
 	"move_down" : "DOWN_ACT",
-	"fire" : "arm weapon",
-	"alt_fire" : "shoulder weapon",
-	"leg_fire" : "leg weapon",
+	"fire" : "arm wpn",
+	"alt_fire" : "shoulder wpn",
+	"leg_fire" : "leg wpn",
 	"jump" : "JUMP_ACT",
 	"dash" : "DASH_ACT",
 	"select_special" : "ARMORABILITY_ACT",
@@ -19,10 +19,6 @@ var configurable = {
 	"pause" : "PAUSE_ACT",
 	#"select" : "Options Menu",
 	"ui_accept" : "CONFIRM_ACT",
-	"analog_left" : "WPNLEFT_ACT",
-	"analog_right" : "WPNRIGHT_ACT",
-	"analog_up" : "WPNUP_ACT",
-	"analog_down" : "WPNDOWN_ACT",
 	"reset_weapon" : "WPNRESET_ACT"
 }
 

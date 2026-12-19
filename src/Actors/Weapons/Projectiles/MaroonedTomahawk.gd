@@ -52,7 +52,7 @@ func _physics_process(delta : float) -> void:
 		sound_timer = 0.0
 		audio.play()
 	tick_timer += delta
-	if tick_timer >= 0.34:
+	if tick_timer >= 0.19:
 		tick_timer = 0.0
 		tick_hits()
 	sprite.rotation += 22.0 * delta * facing_direction
@@ -64,10 +64,10 @@ func _physics_process(delta : float) -> void:
 	else:
 		position = target_pos
 		var hover = timer - 0.32
-		if hover >= 1.5:
+		if hover >= 0.71:
 			destroy()
-		elif hover >= 1.38:
-			scale = Vector2.ONE * lerp(1.0, 0.0, (hover - 1.38) / 0.12)
+		elif hover >= 0.59:
+			scale = Vector2.ONE * lerp(1.0, 0.0, (hover - 0.59) / 0.12)
 		else:
 			scale = Vector2.ONE
 
@@ -89,7 +89,7 @@ func tick_hits() -> void:
 
 func deal_hit(target) -> void:
 	var count = hits.get(target, 0)
-	if count >= 4:
+	if count >= 5:
 		return
 	if not target.has_method("should_be_damaged") or target.should_be_damaged(self):
 		target.damage(damage, self)

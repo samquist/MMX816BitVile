@@ -1,4 +1,4 @@
-[gd_scene load_steps=140 format=2]
+[gd_scene load_steps=141 format=2]
 
 [ext_resource path="res://src/Actors/Player/x_sprites/x.res" type="SpriteFrames" id=1]
 [ext_resource path="res://src/Actors/Player.gd" type="Script" id=2]
@@ -22,7 +22,6 @@
 [ext_resource path="res://DashWallJump.gd" type="Script" id=20]
 [ext_resource path="res://src/Actors/Weapons/Shoulder Weapon.tscn" type="PackedScene" id=21]
 [ext_resource path="res://src/Actors/PrimaryShot.gd" type="Script" id=22]
-[ext_resource path="res://src/Effects/Materials/mat_x_armor.tres" type="Material" id=23]
 [ext_resource path="res://Charge.gd" type="Script" id=24]
 [ext_resource path="res://src/Actors/Weapons/AltFire.gd" type="Script" id=25]
 [ext_resource path="res://src/Actors/x_collision_box.tres" type="Shape2D" id=26]
@@ -45,15 +44,9 @@
 [ext_resource path="res://src/Actors/Weapons/Icarus Buster.tscn" type="PackedScene" id=43]
 [ext_resource path="res://src/Actors/Player/Subtank.tscn" type="PackedScene" id=44]
 [ext_resource path="res://src/Actors/Modules/ExtraDashJump.gd" type="Script" id=45]
-[ext_resource path="res://src/Actors/Player/x_sprites/arms.res" type="SpriteFrames" id=46]
 [ext_resource path="res://src/Actors/Player/Armor.gd" type="Script" id=47]
-[ext_resource path="res://src/Actors/Player/x_sprites/head.res" type="SpriteFrames" id=48]
-[ext_resource path="res://src/Actors/Player/x_sprites/body.res" type="SpriteFrames" id=49]
-[ext_resource path="res://src/Actors/Player/x_sprites/legs.res" type="SpriteFrames" id=50]
-[ext_resource path="res://src/Actors/Player/x_sprites/arms_point.res" type="SpriteFrames" id=51]
 [ext_resource path="res://src/Effects/Materials/mat_x_death.tres" type="Material" id=52]
 [ext_resource path="res://src/Effects/Materials/Player_Material_Shader.tres" type="Material" id=53]
-[ext_resource path="res://src/Actors/Player/ArmorPart.gd" type="Script" id=54]
 [ext_resource path="res://src/Actors/Player/Modules/JumpDamage.tscn" type="PackedScene" id=55]
 [ext_resource path="res://src/Actors/Modules/Intro.gd" type="Script" id=56]
 [ext_resource path="res://src/Sounds/17 - MMX - X Fade In.wav" type="AudioStream" id=57]
@@ -110,10 +103,6 @@
 [ext_resource path="res://src/Effects/Textures/hit_vfx.png" type="Texture" id=108]
 [ext_resource path="res://src/Actors/Bosses/Lumine/afterImages.gd" type="Script" id=109]
 [ext_resource path="res://src/Effects/Materials/mat_smokeparticle.tres" type="Material" id=110]
-[ext_resource path="res://src/Effects/Materials/mat_x_armor_5.tres" type="Material" id=111]
-[ext_resource path="res://src/Effects/Materials/mat_x_armor_2.tres" type="Material" id=112]
-[ext_resource path="res://src/Effects/Materials/mat_x_armor_3.tres" type="Material" id=113]
-[ext_resource path="res://src/Effects/Materials/mat_x_armor_4.tres" type="Material" id=114]
 [ext_resource path="res://src/Actors/Weapons/Projectiles/Icarus Lemon.tscn" type="PackedScene" id=115]
 [ext_resource path="res://src/Levels/PitchBlack/light.png" type="Texture" id=116]
 [ext_resource path="res://src/Actors/Bosses/SatanSigma/flash.gd" type="Script" id=117]
@@ -127,6 +116,18 @@
 [ext_resource path="res://src/Sounds/Antonion - BoxPrepare.wav" type="AudioStream" id=125]
 [ext_resource path="res://src/Actors/Weapons/Projectiles/MaroonedTomahawk.tscn" type="PackedScene" id=126]
 [ext_resource path="res://src/Actors/Weapons/WildHorseKick.tscn" type="PackedScene" id=127]
+[ext_resource path="res://src/Actors/Player/x_sprites/x_nogun.png" type="Texture" id=128]
+[ext_resource path="res://src/Actors/Player/x_sprites/x_gun.png" type="Texture" id=129]
+[ext_resource path="res://src/Actors/Player/x_sprites/x_v_gun.png" type="Texture" id=130]
+[ext_resource path="res://src/Actors/Player/x_sprites/x_mkii_gun.png" type="Texture" id=131]
+[ext_resource path="res://src/Actors/Player/x_sprites/x_v_head.png" type="Texture" id=132]
+[ext_resource path="res://src/Actors/Player/x_sprites/x_mkii_head.png" type="Texture" id=133]
+[ext_resource path="res://src/Actors/Player/x_sprites/x_v_body.png" type="Texture" id=134]
+[ext_resource path="res://src/Actors/Player/x_sprites/x_mkii_body.png" type="Texture" id=135]
+[ext_resource path="res://src/Actors/Player/x_sprites/x_v_arms.png" type="Texture" id=136]
+[ext_resource path="res://src/Actors/Player/x_sprites/x_mkii_arms.png" type="Texture" id=137]
+[ext_resource path="res://src/Actors/Player/x_sprites/x_v_foot.png" type="Texture" id=138]
+[ext_resource path="res://src/Actors/Player/x_sprites/x_mkii_foot.png" type="Texture" id=139]
 
 [sub_resource type="RectangleShape2D" id=32]
 extents = Vector2( 6.995, 7 )
@@ -197,17 +198,18 @@ max_health = 16.0
 [node name="Armor" type="Node2D" parent="."]
 pause_mode = 2
 script = ExtResource( 47 )
-NeutralColor1 = Color( 0.596078, 0.376471, 0.909804, 1 )
-NeutralColor2 = Color( 0.396078, 0.239216, 0.760784, 1 )
-NeutralColor3 = Color( 0.152941, 0.235294, 0.486275, 1 )
-HermesColor1 = Color( 0.501961, 0.690196, 0.0627451, 1 )
-HermesColor2 = Color( 0.345098, 0.501961, 0, 1 )
-HermesColor3 = Color( 0.219608, 0.345098, 0, 1 )
-IcarusColor1 = Color( 0.273, 0.4082, 0.78, 1 )
-IcarusColor2 = Color( 0.21, 0.314, 0.6, 1 )
-IcarusColor3 = Color( 0.188235, 0.219608, 0.407843, 1 )
-BodyColor1 = Color( 0.52549, 0.345098, 0.458824, 1 )
-BodyColor2 = Color( 0.34902, 0.211765, 0.298039, 1 )
+nogun_texture = ExtResource( 128 )
+gun_texture = ExtResource( 129 )
+hermes_gun_texture = ExtResource( 130 )
+icarus_gun_texture = ExtResource( 131 )
+hermes_head_texture = ExtResource( 132 )
+icarus_head_texture = ExtResource( 133 )
+hermes_body_texture = ExtResource( 134 )
+icarus_body_texture = ExtResource( 135 )
+hermes_arms_texture = ExtResource( 136 )
+icarus_arms_texture = ExtResource( 137 )
+hermes_legs_texture = ExtResource( 138 )
+icarus_legs_texture = ExtResource( 139 )
 
 [node name="CrushCheck" type="Node2D" parent="."]
 script = ExtResource( 87 )
@@ -290,43 +292,34 @@ animation = "shot_strong_air_down"
 frame = 1
 playing = true
 
-[node name="head_armor" type="AnimatedSprite" parent="animatedSprite"]
+[node name="legs" type="AnimatedSprite" parent="animatedSprite"]
 visible = false
-material = ExtResource( 23 )
-frames = ExtResource( 48 )
+material = ExtResource( 53 )
+frames = ExtResource( 1 )
 animation = "idle"
-script = ExtResource( 54 )
 
-[node name="body_armor" type="AnimatedSprite" parent="animatedSprite"]
+[node name="body" type="AnimatedSprite" parent="animatedSprite"]
 visible = false
-material = ExtResource( 112 )
-frames = ExtResource( 49 )
+material = ExtResource( 53 )
+frames = ExtResource( 1 )
 animation = "idle"
-script = ExtResource( 54 )
-__meta__ = {
-"_editor_description_": ""
-}
 
-[node name="arms_armor" type="AnimatedSprite" parent="animatedSprite"]
+[node name="head" type="AnimatedSprite" parent="animatedSprite"]
 visible = false
-material = ExtResource( 113 )
-frames = ExtResource( 46 )
+material = ExtResource( 53 )
+frames = ExtResource( 1 )
 animation = "idle"
-script = ExtResource( 54 )
 
-[node name="cannon_armor" type="AnimatedSprite" parent="animatedSprite"]
+[node name="arms" type="AnimatedSprite" parent="animatedSprite"]
 visible = false
-material = ExtResource( 114 )
-frames = ExtResource( 51 )
-animation = "shot"
-script = ExtResource( 54 )
-
-[node name="legs_armor" type="AnimatedSprite" parent="animatedSprite"]
-visible = false
-material = ExtResource( 111 )
-frames = ExtResource( 50 )
+material = ExtResource( 53 )
+frames = ExtResource( 1 )
 animation = "idle"
-script = ExtResource( 54 )
+
+[node name="gun" type="AnimatedSprite" parent="animatedSprite"]
+material = ExtResource( 53 )
+frames = ExtResource( 1 )
+animation = "idle"
 
 [node name="visibilityNotifier2D" type="VisibilityNotifier2D" parent="animatedSprite"]
 visible = false
