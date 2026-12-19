@@ -22,7 +22,7 @@ func _Update(delta) -> void:
 		process_gravity(delta, 900.0)
 		if has_hit_scenery() and get_slide_count() > 0:
 			var col = get_slide_collision(0)
-			if col.collider and col.collider.has_method("energize"):
+			if col.collider.has_method("energize"):
 				col.collider.energize()
 			split(col.normal, null)
 	elif timer > 0.5:

@@ -111,10 +111,8 @@ func cancel_attack() -> void:
 	.cancel_attack()
 	if arm_cannon.executing:
 		arm_cannon.EndAbility()
-	var dmg = character.get_node_or_null("Damage")
-	if dmg and dmg.prevent_knockbacks and character.has_health():
+	if character.get_node("Damage").prevent_knockbacks and character.has_health():
 		if character.is_on_floor():
 			character.play_animation("weak" if character.is_low_health() else "idle")
 		else:
-			var fall_count = character.animatedSprite.frames.get_frame_count("fall")
-			character.play_animation("fall", int(clamp(air_end_fall_frame, 0, fall_count - 1)))
+			character.play_animation("fall", air_end_fall_frame)
