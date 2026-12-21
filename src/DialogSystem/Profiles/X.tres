@@ -1,12 +1,16 @@
-[gd_resource type="Resource" load_steps=4 format=2]
+[gd_resource type="Resource" load_steps=6 format=2]
 
 [ext_resource path="res://src/DialogSystem/Profiles/Profile.gd" type="Script" id=1]
 [ext_resource path="res://src/DialogSystem/font_colors/X.png" type="Texture" id=2]
 [ext_resource path="res://src/DialogSystem/portraits/x_dialogue.res" type="SpriteFrames" id=3]
+[ext_resource path="res://src/DialogSystem/portraits/x_v_dialogue.tres" type="SpriteFrames" id=4]
+[ext_resource path="res://src/DialogSystem/portraits/x_mkii_dialogue.tres" type="SpriteFrames" id=5]
 
 [resource]
 script = ExtResource( 1 )
 name = "Vile"
 portrait_animations = ExtResource( 3 )
+hermes_animations = ExtResource( 4 )
+icarus_animations = ExtResource( 5 )
 text_palette = ExtResource( 2 )
 audio_pitch = 0.925

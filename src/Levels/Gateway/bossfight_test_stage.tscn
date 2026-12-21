@@ -14,7 +14,7 @@
 [ext_resource path="res://src/Sounds/38 - MMX - Boss Alert.wav" type="AudioStream" id=12]
 [ext_resource path="res://src/Sounds/OST - boss.ogg" type="AudioStream" id=13]
 [ext_resource path="res://src/Sounds/OST - boss - Intro.ogg" type="AudioStream" id=14]
-[ext_resource path="res://src/Sounds/OST - Stage Clear.ogg" type="AudioStream" id=15]
+[ext_resource path="res://src/Sounds/Stage Clear - Vile.ogg" type="AudioStream" id=15]
 [ext_resource path="res://src/System/CameraLimits.gd" type="Script" id=16]
 [ext_resource path="res://src/Actors/Bosses/BambooPandamonium/Panda.tscn" type="PackedScene" id=17]
 [ext_resource path="res://src/Actors/Bosses/Yeti.tscn" type="PackedScene" id=18]

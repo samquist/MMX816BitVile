@@ -4,7 +4,7 @@ class_name Walk
 var minimum_time := 0.02
 var starting_from_stop := false
 
-export var shot_pos_adjust := Vector2 (6,-2)
+export var shot_pos_adjust := Vector2 (2,0)
 func get_shot_adust_position() -> Vector2:
 	return shot_pos_adjust
 

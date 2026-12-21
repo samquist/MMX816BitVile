@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=2]
+[gd_scene load_steps=18 format=2]
 
 [ext_resource path="res://src/Actors/NewStateMachine/audioplayer.gd" type="Script" id=1]
 [ext_resource path="res://src/Levels/PitchBlack/X_Lightsource.gd" type="Script" id=2]
@@ -27,6 +27,17 @@ particles_anim_loop = true
 
 [sub_resource type="RectangleShape2D" id=21]
 extents = Vector2( 199, 112 )
+
+[sub_resource type="Shader" id=22]
+code = "shader_type canvas_item;
+void fragment() {
+	vec4 c = texture(TEXTURE, UV);
+	COLOR = vec4(c.g, c.r, c.b, c.a) * COLOR;
+}
+"
+
+[sub_resource type="ShaderMaterial" id=23]
+shader = SubResource( 22 )
 
 [node name="GigaCrashCharged" type="KinematicBody2D" groups=["Player Projectile"]]
 z_index = 8
@@ -94,6 +105,7 @@ z_index = -1000
 texture = ExtResource( 10 )
 
 [node name="red_bg" type="AnimatedSprite" parent="."]
+material = SubResource( 23 )
 z_index = 10
 frames = ExtResource( 11 )
 animation = " tag"

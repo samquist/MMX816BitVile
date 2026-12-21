@@ -4,7 +4,7 @@
 [ext_resource path="res://src/Actors/Weapons/Projectiles/peaceout_roller.png" type="Texture" id=2]
 [ext_resource path="res://src/Actors/Weapons/Projectiles/PeaceOutRollerSplit.tscn" type="PackedScene" id=3]
 [ext_resource path="res://src/Actors/NewStateMachine/audioplayer.gd" type="Script" id=4]
-[ext_resource path="res://src/Sounds/FX - Electric Spark.ogg" type="AudioStream" id=5]
+[ext_resource path="res://src/Sounds/Electric Spark.wav" type="AudioStream" id=5]
 [ext_resource path="res://src/Levels/Primrose/rotation_disabler.gd" type="Script" id=6]
 
 [sub_resource type="AtlasTexture" id=3]
@@ -49,7 +49,7 @@ shape = SubResource( 1 )
 
 [node name="sound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource( 5 )
-volume_db = -8.0
+volume_db = -2.0
 max_distance = 600.0
 bus = "SFX"
 script = ExtResource( 4 )

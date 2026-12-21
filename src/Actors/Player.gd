@@ -2,6 +2,8 @@ extends Character
 
 export var skip_intro := false
 
+const muzzle_flash = preload("res://src/Actors/Weapons/Projectiles/MuzzleFlash.tscn")
+
 var current_armor = ["no_head", "no_body", "no_arms", "no_legs"]
 var armor_sprites = []
 var flash_timer := 0.0
@@ -435,3 +437,8 @@ func stop_forced_movement(forcer = null):
 	if not is_executing("Ride"):
 		emit_signal("stop_forced_movement", forcer)
 		grabbed = false
+
+func spawn_muzzle_flash(color_idx : int, offset_pos : Vector2, angle_rad := 0.0) -> void:
+	var flash_fx = muzzle_flash.instance()
+	add_child(flash_fx)
+	flash_fx.setup(color_idx, offset_pos, get_facing_direction(), angle_rad)

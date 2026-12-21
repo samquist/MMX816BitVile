@@ -36,14 +36,11 @@ func _OnHit(_remaining_hp) -> void:
 func explode() -> void:
 	if ending:
 		return
-	set_vertical_speed(0)
-	set_horizontal_speed(0)
 	var exp_node = instantiate(explosion)
 	if hit_target and "hit_targets" in exp_node:
 		exp_node.hit_targets.append(hit_target)
 	disable_visuals()
 	particles_2d.emitting = false
-	ending = true
 
 func instantiate(scene : PackedScene) -> Node2D:
 	var instance = scene.instance()

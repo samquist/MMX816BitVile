@@ -437,7 +437,7 @@ invulnerability_time = 0.1
 ignore_nearby_hits = false
 max_flash_time = 0.35
 weakenesses = [ "DriftDiamond", "RideArmor" ]
-resistances = [ "BlastLaunch", "BumpityExplosion" ]
+resistances = [ "BlastLaunch", "HumerusExplosion" ]
 
 [node name="audioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Damage"]
 pause_mode = 2

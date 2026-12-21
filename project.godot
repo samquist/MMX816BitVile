@@ -219,11 +219,6 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://src/Actors/Weapons/Projectiles/BumpityBoom.gd"
 }, {
-"base": "SimplePlayerProjectile",
-"class": "BumpityExplosion",
-"language": "GDScript",
-"path": "res://src/Actors/Weapons/Projectiles/BumpityExplosion.gd"
-}, {
 "base": "Weapon",
 "class": "Buster",
 "language": "GDScript",
@@ -449,6 +444,11 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://src/Actors/Enemies/HitDetector.gd"
 }, {
+"base": "SimplePlayerProjectile",
+"class": "HumerusExplosion",
+"language": "GDScript",
+"path": "res://src/Actors/Weapons/Projectiles/HumerusExplosion.gd"
+}, {
 "base": "BikeMovement",
 "class": "HyperDash",
 "language": "GDScript",
@@ -523,11 +523,6 @@ _global_script_classes=[ {
 "class": "LaserBuster",
 "language": "GDScript",
 "path": "res://src/Actors/Weapons/Projectiles/Laser Buster.gd"
-}, {
-"base": "AltFire",
-"class": "LegFire",
-"language": "GDScript",
-"path": "res://src/Actors/Weapons/LegFire.gd"
 }, {
 "base": "ShoulderWeapon",
 "class": "LegWeapon",
@@ -912,7 +907,6 @@ _global_script_class_icons={
 "BossWeapon": "",
 "Break": "",
 "BumpityBoom": "",
-"BumpityExplosion": "",
 "Buster": "",
 "CallbackButton": "",
 "CameraLimits": "",
@@ -958,6 +952,7 @@ _global_script_class_icons={
 "GenericProjectile": "",
 "GrabAttack": "",
 "HitDetector": "",
+"HumerusExplosion": "",
 "HyperDash": "",
 "IceDash": "",
 "IceJump": "",
@@ -973,7 +968,6 @@ _global_script_class_icons={
 "KingCrabStun": "",
 "KingCrabWalk": "",
 "LaserBuster": "",
-"LegFire": "",
 "LegWeapon": "",
 "Lemon": "",
 "LifeUp": "",

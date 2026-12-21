@@ -105,6 +105,12 @@ func increase_step() -> void:
 
 func setup_character(step) -> void:
 	portrait_1.frames = step.portrait_animations
+	if GameManager.is_player_in_scene():
+		var armor = GameManager.player.is_full_armor()
+		if armor == "hermes" and step.hermes_animations:
+			portrait_1.frames = step.hermes_animations
+		elif armor == "icarus" and step.icarus_animations:
+			portrait_1.frames = step.icarus_animations
 	material.set_shader_param("palette", step.text_palette)
 	letter_sound.pitch_scale = step.audio_pitch
 	if step.name == "MegaMan X":

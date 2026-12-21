@@ -3,7 +3,7 @@
 [ext_resource path="res://src/Sounds/Rooster - Explosion.ogg" type="AudioStream" id=1]
 [ext_resource path="res://src/Actors/NewStateMachine/audioplayer.gd" type="Script" id=2]
 [ext_resource path="res://src/Actors/Weapons/Projectiles/bumpity_boom_explosion.png" type="Texture" id=3]
-[ext_resource path="res://src/Actors/Weapons/Projectiles/BumpityExplosion.gd" type="Script" id=4]
+[ext_resource path="res://src/Actors/Weapons/Projectiles/HumerusExplosion.gd" type="Script" id=4]
 [ext_resource path="res://src/Levels/PitchBlack/X_Lightsource.gd" type="Script" id=5]
 [ext_resource path="res://src/Levels/PitchBlack/light.png" type="Texture" id=6]
 [ext_resource path="res://src/Levels/Primrose/rotation_disabler.gd" type="Script" id=7]
@@ -59,7 +59,7 @@ animations = [ {
 [sub_resource type="CircleShape2D" id=12]
 radius = 20.0
 
-[node name="BumpityExplosion" type="KinematicBody2D" groups=["Player Projectile"]]
+[node name="HumerusExplosion" type="KinematicBody2D" groups=["Player Projectile"]]
 z_index = 10
 collision_layer = 4
 collision_mask = 0
@@ -72,14 +72,12 @@ break_guards = true
 pop_in_time = 0.0
 
 [node name="animatedSprite" type="AnimatedSprite" parent="."]
-position = Vector2( 0, -6 )
 frames = SubResource( 11 )
 animation = "default"
 
 [node name="visibilityNotifier2D" type="VisibilityNotifier2D" parent="."]
 
 [node name="collisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2( 0, -6 )
 z_index = -1
 shape = SubResource( 12 )
 

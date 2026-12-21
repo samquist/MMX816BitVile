@@ -9,7 +9,7 @@
 [ext_resource path="res://src/HUD/intro.res" type="SpriteFrames" id=7]
 [ext_resource path="res://src/Sounds/OST - boss.ogg" type="AudioStream" id=8]
 [ext_resource path="res://src/Sounds/OST - Capsule.ogg" type="AudioStream" id=9]
-[ext_resource path="res://src/Sounds/OST - Stage Clear.ogg" type="AudioStream" id=10]
+[ext_resource path="res://src/Sounds/Stage Clear - Vile.ogg" type="AudioStream" id=10]
 [ext_resource path="res://src/Sounds/OST - boss - Intro.ogg" type="AudioStream" id=11]
 [ext_resource path="res://src/Sounds/38 - MMX - Boss Alert.wav" type="AudioStream" id=12]
 [ext_resource path="res://src/HUD/Hud.tscn" type="PackedScene" id=13]

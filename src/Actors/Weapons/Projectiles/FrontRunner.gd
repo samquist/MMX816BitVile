@@ -41,18 +41,9 @@ func emit_hit_particle():
 		hit_particle.emit(1)
 		emitted_hit_particle = true
 
-func _on_visibilityNotifier2D_screen_exited() -> void:
-	countdown_to_destruction = 0.01
-
 func hit(target):
 	if active:
-		hit_time = 0.01
-		target.damage(damage, self)
-		emit_hit_particle()
-		countdown_to_destruction = 0.01
-		disable_projectile_visual()
-		call_deferred("disable_damage")
-		remove_from_group("Player Projectile")
+		.hit(target)
 		if target.is_in_group("Enemies"):
 			Event.emit_signal("charge_hit_enemy")
 

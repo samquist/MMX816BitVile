@@ -2,7 +2,7 @@
 
 [ext_resource path="res://src/Actors/Player/BossWeapons/BlastLauncher/BlastLaunchProjectile.gd" type="Script" id=1]
 [ext_resource path="res://src/Actors/Weapons/Projectiles/humerus_crush.png" type="Texture" id=2]
-[ext_resource path="res://src/Actors/Weapons/Projectiles/BumpityExplosion.tscn" type="PackedScene" id=3]
+[ext_resource path="res://src/Actors/Weapons/Projectiles/HumerusExplosion.tscn" type="PackedScene" id=3]
 [ext_resource path="res://src/Effects/Materials/SmallMissileTrail.tres" type="Material" id=6]
 [ext_resource path="res://src/Effects/Textures/small_smoke.png" type="Texture" id=7]
 [ext_resource path="res://src/Levels/Primrose/rotation_disabler.gd" type="Script" id=9]

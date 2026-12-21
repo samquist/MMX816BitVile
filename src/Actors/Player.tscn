@@ -1,4 +1,4 @@
-[gd_scene load_steps=141 format=2]
+[gd_scene load_steps=140 format=2]
 
 [ext_resource path="res://src/Actors/Player/x_sprites/x.res" type="SpriteFrames" id=1]
 [ext_resource path="res://src/Actors/Player.gd" type="Script" id=2]
@@ -109,11 +109,10 @@
 [ext_resource path="res://src/Effects/Textures/elec_particles.png" type="Texture" id=118]
 [ext_resource path="res://src/Effects/Materials/xdrive_particles.tres" type="Material" id=119]
 [ext_resource path="res://src/Actors/Weapons/Projectiles/FrontRunner.tscn" type="PackedScene" id=120]
-[ext_resource path="res://src/Actors/Weapons/LegFire.gd" type="Script" id=121]
 [ext_resource path="res://src/Actors/Weapons/Leg Weapon.tscn" type="PackedScene" id=122]
 [ext_resource path="res://src/Actors/Weapons/Projectiles/NervousGhost.tscn" type="PackedScene" id=123]
 [ext_resource path="res://src/Actors/Weapons/Projectiles/PeaceOutRoller.tscn" type="PackedScene" id=124]
-[ext_resource path="res://src/Sounds/Antonion - BoxPrepare.wav" type="AudioStream" id=125]
+[ext_resource path="res://src/Sounds/FX - Electric Spark.ogg" type="AudioStream" id=125]
 [ext_resource path="res://src/Actors/Weapons/Projectiles/MaroonedTomahawk.tscn" type="PackedScene" id=126]
 [ext_resource path="res://src/Actors/Weapons/WildHorseKick.tscn" type="PackedScene" id=127]
 [ext_resource path="res://src/Actors/Player/x_sprites/x_nogun.png" type="Texture" id=128]
@@ -519,13 +518,13 @@ position = Vector2( 19, -5 )
 position = Vector2( 16, -11 )
 
 [node name="AltFireUp Position" type="Node2D" parent="."]
-position = Vector2( 9, -23 )
+position = Vector2( 12, -22 )
 
 [node name="AltFireDown Position" type="Node2D" parent="."]
 position = Vector2( 16, -6 )
 
 [node name="LegFire Position" type="Node2D" parent="."]
-position = Vector2( 10, 6 )
+position = Vector2( 8, 6 )
 
 [node name="WeaponChanger" type="Node2D" parent="."]
 script = ExtResource( 8 )
@@ -673,6 +672,7 @@ horizontal_speed = 1000.0
 [node name="BlastLauncher" type="Node" parent="Shot"]
 script = ExtResource( 73 )
 max_shots = 3
+muzzle_color = 2
 weapon = ExtResource( 88 )
 
 [node name="CrystalBouncer" type="Node" parent="Shot"]
@@ -687,6 +687,7 @@ script = ExtResource( 12 )
 __meta__ = {
 "_editor_description_": ""
 }
+muzzle_color = 1
 weapon = ExtResource( 71 )
 
 [node name="FireDash" type="Node" parent="Shot"]
@@ -843,6 +844,7 @@ arm_pointing_sprites = ExtResource( 10 )
 [node name="Buster" parent="AltFire" instance=ExtResource( 21 )]
 shots = [ ExtResource( 120 ) ]
 max_charged_shots_alive = 1
+muzzle_color = 0
 
 [node name="Icarus Buster" parent="AltFire" instance=ExtResource( 43 )]
 active = false
@@ -861,16 +863,18 @@ active = false
 shots = [ ExtResource( 126 ) ]
 max_shots_alive = 1
 max_charged_shots_alive = 0
+muzzle_color = 3
 weapon = ExtResource( 74 )
 
 [node name="LegFire" type="Node2D" parent="."]
-script = ExtResource( 121 )
+script = ExtResource( 25 )
 conflicting_moves = [ "Death", "WeaponStasis", "Damage", "Ride", "Nothing" ]
 actions = [ "leg_fire" ]
 normal_sprites = ExtResource( 1 )
 arm_pointing_sprites = ExtResource( 10 )
 
 [node name="BumpityBoom" parent="LegFire" instance=ExtResource( 122 )]
+muzzle_color = 0
 
 [node name="PeaceOutRoller" parent="LegFire" instance=ExtResource( 122 )]
 active = false
@@ -878,6 +882,7 @@ shots = [ ExtResource( 124 ) ]
 attack_duration = 0.0
 cooldown_time = 0.06
 anim_speed_scale = 1.25
+muzzle_color = 4
 weapon = ExtResource( 99 )
 fire_sound = ExtResource( 125 )
 
@@ -928,7 +933,7 @@ sound = ExtResource( 6 )
 horizontal_velocity = 210.0
 dash_duration = 0.475
 leeway = 0.0
-shot_pos_adjust = Vector2( 14, 4 )
+shot_pos_adjust = Vector2( 6, 4 )
 
 [node name="audioStreamPlayer" type="AudioStreamPlayer" parent="AirDash"]
 pause_mode = 2

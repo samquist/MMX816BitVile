@@ -1,4 +1,4 @@
-[gd_scene load_steps=63 format=2]
+[gd_scene load_steps=95 format=2]
 
 [ext_resource path="res://src/WeaponGet/Armor_BackBShoulder.png" type="Texture" id=1]
 [ext_resource path="res://src/WeaponGet/Armor_BackFoot.png" type="Texture" id=2]
@@ -17,7 +17,7 @@
 [ext_resource path="res://src/WeaponGet/Armor_Protector.png" type="Texture" id=15]
 [ext_resource path="res://src/WeaponGet/Armor_Chest.png" type="Texture" id=16]
 [ext_resource path="res://src/WeaponGet/WpnGetImage.gd" type="Script" id=17]
-[ext_resource path="res://src/Sounds/OST - Weapon Get.ogg" type="AudioStream" id=18]
+[ext_resource path="res://src/Sounds/OST - Stage Clear.ogg" type="AudioStream" id=18]
 [ext_resource path="res://src/Effects/Materials/TextColorSwap.tres" type="Material" id=19]
 [ext_resource path="res://src/Fonts/X8bitmapfont.fnt" type="BitmapFont" id=20]
 [ext_resource path="res://src/DialogSystem/font_colors/Neutral.png" type="Texture" id=21]
@@ -46,6 +46,38 @@
 [ext_resource path="res://src/WeaponGet/flash.png" type="Texture" id=45]
 [ext_resource path="res://src/WeaponGet/flash.gd" type="Script" id=46]
 [ext_resource path="res://src/WeaponGet/green_bg.gd" type="Script" id=47]
+[ext_resource path="res://src/WeaponGet/ArmorV_Cannon.png" type="Texture" id=48]
+[ext_resource path="res://src/WeaponGet/ArmorMKII_Cannon.png" type="Texture" id=49]
+[ext_resource path="res://src/WeaponGet/ArmorV_FrontBShoulder.png" type="Texture" id=50]
+[ext_resource path="res://src/WeaponGet/ArmorMKII_FrontBShoulder.png" type="Texture" id=51]
+[ext_resource path="res://src/WeaponGet/ArmorV_FrontShoulder.png" type="Texture" id=52]
+[ext_resource path="res://src/WeaponGet/ArmorMKII_FrontShoulder.png" type="Texture" id=53]
+[ext_resource path="res://src/WeaponGet/ArmorV_FrontArm.png" type="Texture" id=54]
+[ext_resource path="res://src/WeaponGet/ArmorMKII_FrontArm.png" type="Texture" id=55]
+[ext_resource path="res://src/WeaponGet/ArmorV_Protector.png" type="Texture" id=56]
+[ext_resource path="res://src/WeaponGet/ArmorMKII_Protector.png" type="Texture" id=57]
+[ext_resource path="res://src/WeaponGet/ArmorV_Head.png" type="Texture" id=58]
+[ext_resource path="res://src/WeaponGet/ArmorMKII_Head.png" type="Texture" id=59]
+[ext_resource path="res://src/WeaponGet/ArmorV_FrontShoulderBack.png" type="Texture" id=60]
+[ext_resource path="res://src/WeaponGet/ArmorMKII_FrontShoulderBack.png" type="Texture" id=61]
+[ext_resource path="res://src/WeaponGet/ArmorV_Chest.png" type="Texture" id=62]
+[ext_resource path="res://src/WeaponGet/ArmorMKII_Chest.png" type="Texture" id=63]
+[ext_resource path="res://src/WeaponGet/ArmorV_Hand.png" type="Texture" id=64]
+[ext_resource path="res://src/WeaponGet/ArmorMKII_Hand.png" type="Texture" id=65]
+[ext_resource path="res://src/WeaponGet/ArmorV_BackBShoulder.png" type="Texture" id=66]
+[ext_resource path="res://src/WeaponGet/ArmorMKII_BackBShoulder.png" type="Texture" id=67]
+[ext_resource path="res://src/WeaponGet/ArmorV_BackShoulder.png" type="Texture" id=68]
+[ext_resource path="res://src/WeaponGet/ArmorMKII_BackShoulder.png" type="Texture" id=69]
+[ext_resource path="res://src/WeaponGet/ArmorV_BackArm.png" type="Texture" id=70]
+[ext_resource path="res://src/WeaponGet/ArmorMKII_BackArm.png" type="Texture" id=71]
+[ext_resource path="res://src/WeaponGet/ArmorV_FrontFoot.png" type="Texture" id=72]
+[ext_resource path="res://src/WeaponGet/ArmorMKII_FrontFoot.png" type="Texture" id=73]
+[ext_resource path="res://src/WeaponGet/ArmorV_FrontLeg.png" type="Texture" id=74]
+[ext_resource path="res://src/WeaponGet/ArmorMKII_FrontLeg.png" type="Texture" id=75]
+[ext_resource path="res://src/WeaponGet/ArmorV_BackFoot.png" type="Texture" id=76]
+[ext_resource path="res://src/WeaponGet/ArmorMKII_BackFoot.png" type="Texture" id=77]
+[ext_resource path="res://src/WeaponGet/ArmorV_BackLeg.png" type="Texture" id=78]
+[ext_resource path="res://src/WeaponGet/ArmorMKII_BackLeg.png" type="Texture" id=79]
 
 [sub_resource type="ShaderMaterial" id=1]
 shader = ExtResource( 41 )
@@ -189,6 +221,8 @@ script = ExtResource( 23 )
 animation_z = -5.0
 armor_piece = "arms"
 armorless = ExtResource( 28 )
+hermes_texture = ExtResource( 48 )
+icarus_texture = ExtResource( 49 )
 
 [node name="FrontBShoulder" type="Sprite" parent="Armor"]
 material = SubResource( 2 )
@@ -197,6 +231,8 @@ texture = ExtResource( 13 )
 script = ExtResource( 23 )
 animation_z = -4.0
 armor_piece = "arms"
+hermes_texture = ExtResource( 50 )
+icarus_texture = ExtResource( 51 )
 
 [node name="FrontShoulder" type="Sprite" parent="Armor"]
 material = SubResource( 3 )
@@ -206,6 +242,8 @@ script = ExtResource( 23 )
 animation_z = -4.0
 armor_piece = "body"
 armorless = ExtResource( 29 )
+hermes_texture = ExtResource( 52 )
+icarus_texture = ExtResource( 53 )
 
 [node name="FrontArm" type="Sprite" parent="Armor"]
 material = SubResource( 4 )
@@ -213,7 +251,10 @@ z_index = 17
 texture = ExtResource( 8 )
 script = ExtResource( 23 )
 animation_z = -5.0
+armor_piece = "arms"
 shared = true
+hermes_texture = ExtResource( 54 )
+icarus_texture = ExtResource( 55 )
 
 [node name="Protector" type="Sprite" parent="Armor"]
 material = SubResource( 5 )
@@ -221,6 +262,8 @@ z_index = 16
 texture = ExtResource( 15 )
 script = ExtResource( 23 )
 armor_piece = "body"
+hermes_texture = ExtResource( 56 )
+icarus_texture = ExtResource( 57 )
 
 [node name="Head" type="Sprite" parent="Armor"]
 material = SubResource( 6 )
@@ -229,6 +272,8 @@ texture = ExtResource( 14 )
 script = ExtResource( 23 )
 armor_piece = "head"
 armorless = ExtResource( 30 )
+hermes_texture = ExtResource( 58 )
+icarus_texture = ExtResource( 59 )
 
 [node name="FrontShoulderBack" type="Sprite" parent="Armor"]
 material = SubResource( 7 )
@@ -236,7 +281,10 @@ z_index = 14
 texture = ExtResource( 7 )
 script = ExtResource( 23 )
 animation_z = -4.0
+armor_piece = "body"
 shared = true
+hermes_texture = ExtResource( 60 )
+icarus_texture = ExtResource( 61 )
 
 [node name="Chest" type="Sprite" parent="Armor"]
 material = SubResource( 8 )
@@ -245,6 +293,8 @@ texture = ExtResource( 16 )
 script = ExtResource( 23 )
 armor_piece = "body"
 armorless = ExtResource( 24 )
+hermes_texture = ExtResource( 62 )
+icarus_texture = ExtResource( 63 )
 
 [node name="Hand" type="Sprite" parent="Armor"]
 material = SubResource( 9 )
@@ -254,6 +304,8 @@ script = ExtResource( 23 )
 animation_z = 5.0
 armor_piece = "arms"
 armorless = ExtResource( 26 )
+hermes_texture = ExtResource( 64 )
+icarus_texture = ExtResource( 65 )
 
 [node name="BackBShoulder" type="Sprite" parent="Armor"]
 material = SubResource( 10 )
@@ -262,6 +314,8 @@ texture = ExtResource( 1 )
 script = ExtResource( 23 )
 animation_z = 4.0
 armor_piece = "arms"
+hermes_texture = ExtResource( 66 )
+icarus_texture = ExtResource( 67 )
 
 [node name="BackShoulder" type="Sprite" parent="Armor"]
 material = SubResource( 11 )
@@ -271,6 +325,8 @@ script = ExtResource( 23 )
 animation_z = 4.0
 armor_piece = "body"
 armorless = ExtResource( 27 )
+hermes_texture = ExtResource( 68 )
+icarus_texture = ExtResource( 69 )
 
 [node name="BackArm" type="Sprite" parent="Armor"]
 material = SubResource( 12 )
@@ -278,7 +334,10 @@ z_index = 9
 texture = ExtResource( 11 )
 script = ExtResource( 23 )
 animation_z = 5.0
+armor_piece = "arms"
 shared = true
+hermes_texture = ExtResource( 70 )
+icarus_texture = ExtResource( 71 )
 
 [node name="FrontFoot" type="Sprite" parent="Armor"]
 material = SubResource( 13 )
@@ -288,6 +347,8 @@ script = ExtResource( 23 )
 animation_z = -4.0
 armor_piece = "legs"
 armorless = ExtResource( 32 )
+hermes_texture = ExtResource( 72 )
+icarus_texture = ExtResource( 73 )
 
 [node name="FrontLeg" type="Sprite" parent="Armor"]
 material = SubResource( 14 )
@@ -295,7 +356,10 @@ z_index = 7
 texture = ExtResource( 6 )
 script = ExtResource( 23 )
 animation_z = -1.0
+armor_piece = "legs"
 shared = true
+hermes_texture = ExtResource( 74 )
+icarus_texture = ExtResource( 75 )
 
 [node name="BackFoot" type="Sprite" parent="Armor"]
 material = SubResource( 15 )
@@ -305,6 +369,8 @@ script = ExtResource( 23 )
 animation_z = 4.0
 armor_piece = "legs"
 armorless = ExtResource( 31 )
+hermes_texture = ExtResource( 76 )
+icarus_texture = ExtResource( 77 )
 
 [node name="BackLeg" type="Sprite" parent="Armor"]
 material = SubResource( 16 )
@@ -312,7 +378,10 @@ z_index = 5
 texture = ExtResource( 4 )
 script = ExtResource( 23 )
 animation_z = 1.0
+armor_piece = "legs"
 shared = true
+hermes_texture = ExtResource( 78 )
+icarus_texture = ExtResource( 79 )
 
 [node name="text" type="Node2D" parent="."]
 z_index = 444
@@ -341,7 +410,7 @@ margin_right = 394.4
 margin_bottom = 84.0
 size_flags_vertical = 1
 custom_fonts/font = ExtResource( 20 )
-text = "Sonic Slicer"
+text = "Wild Horse Kick"
 autowrap = true
 __meta__ = {
 "_editor_description_": ""
@@ -371,7 +440,7 @@ margin_right = 393.4
 margin_bottom = 83.0
 size_flags_vertical = 1
 custom_fonts/font = ExtResource( 20 )
-text = "Sonic Slicer"
+text = "Wild Horse Kick"
 autowrap = true
 __meta__ = {
 "_editor_description_": ""
@@ -425,8 +494,6 @@ z_index = -5
 texture = ExtResource( 45 )
 script = ExtResource( 46 )
 
-[connection signal="flash" from="." to="lines" method="disappear"]
-[connection signal="flash" from="." to="lines2" method="disappear"]
 [connection signal="flash" from="." to="white_flash" method="start"]
 [connection signal="reset" from="." to="lines" method="appear"]
 [connection signal="reset" from="." to="lines2" method="appear"]

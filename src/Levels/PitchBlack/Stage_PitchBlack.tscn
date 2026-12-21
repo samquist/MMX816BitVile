@@ -23,7 +23,7 @@
 [ext_resource path="res://src/Levels/PitchBlack/StageLights.gd" type="Script" id=21]
 [ext_resource path="res://src/Sounds/OST - PitchBlack - AlarmIntro.ogg" type="AudioStream" id=22]
 [ext_resource path="res://src/Sounds/OST - boss.ogg" type="AudioStream" id=23]
-[ext_resource path="res://src/Sounds/OST - Stage Clear.ogg" type="AudioStream" id=24]
+[ext_resource path="res://src/Sounds/Stage Clear - Vile.ogg" type="AudioStream" id=24]
 [ext_resource path="res://src/Sounds/OST - PitchBlack - Intro.ogg" type="AudioStream" id=25]
 [ext_resource path="res://src/DialogSystem/Dialogs/Capsules/HermesBody.tres" type="Resource" id=26]
 [ext_resource path="res://src/Actors/Enemies/WallEnemy/WallEnemy.tscn" type="PackedScene" id=27]

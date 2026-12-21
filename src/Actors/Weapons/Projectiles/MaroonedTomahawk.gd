@@ -57,8 +57,7 @@ func _physics_process(delta : float) -> void:
 		tick_hits()
 	sprite.rotation += 22.0 * delta * facing_direction
 	if timer < 0.32:
-		var t = timer / 0.32
-		t = t * (2.0 - t)
+		var t = ease(timer / 0.32, 0.5)
 		position = start_pos.linear_interpolate(target_pos, t)
 		scale = Vector2.ONE * lerp(0.35, 1.0, t)
 	else:

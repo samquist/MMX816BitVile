@@ -25,6 +25,7 @@ func fire(_charge_level := 0) -> void:
 
 func add_projectile_to_scene(charge_level) -> void:
 	var shot = .add_projectile_to_scene(charge_level)
+	character.spawn_muzzle_flash(0, character.shot_position.position)
 	if shot_lifetime > 0.0:
 		shot.max_lifetime = shot_lifetime
 	shot.get_node("particles2D").emitting = false

@@ -5,6 +5,7 @@ export var active := false
 export var debug_logs := false
 export var can_buffer := true
 export var max_shots := 0
+export var muzzle_color := -1
 export var weapon : Resource
 export var current_ammo := 28.0
 const max_ammo := 28.0
@@ -56,6 +57,8 @@ func fire_regular() -> void:
 	if max_shots > 0 and active_shots.size() >= max_shots:
 		return
 	play(weapon.sound)
+	if muzzle_color >= 0:
+		character.spawn_muzzle_flash(muzzle_color, shot_position.position)
 	var shot = instantiate_projectile(weapon.regular_shot)# warning-ignore:return_value_discarded
 	set_position_as_shot_position(shot)
 	if max_shots > 0:

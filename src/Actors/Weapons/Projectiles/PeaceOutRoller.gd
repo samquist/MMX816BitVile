@@ -25,31 +25,21 @@ func _Update(delta) -> void:
 			if col.collider.has_method("energize"):
 				col.collider.energize()
 			split(col.normal, null)
-	elif timer > 0.5:
-		destroy()
+	elif not sound.playing or timer > 1.5:
+		queue_free()
 
 func hit(target) -> void:
 	if active and not ending:
 		target.damage(damage, self)
-		split(get_enemy_normal(target), target)
+		var diff = global_position - target.global_position
+		if abs(diff.x) >= abs(diff.y):
+			split(Vector2(1 if diff.x >= 0 else -1, 0), target)
+		else:
+			split(Vector2(0, 1 if diff.y >= 0 else -1), target)
 
 func _OnDeflect() -> void:
 	if not ending:
 		split(Vector2(-facing_direction, 0), null)
-
-func get_enemy_normal(target) -> Vector2:
-	var shape_node = target.get_parent().get_node_or_null("area2D/collisionShape2D")
-	if "custom_hitbox" in target and target.custom_hitbox:
-		shape_node = target.custom_hitbox.get_node_or_null("collisionShape2D")
-	var diff = global_position - (shape_node.global_position if shape_node else target.global_position)
-	var nx = abs(diff.x)
-	var ny = abs(diff.y)
-	if shape_node and shape_node.shape is RectangleShape2D:
-		nx /= max(shape_node.shape.extents.x, 1.0)
-		ny /= max(shape_node.shape.extents.y, 1.0)
-	if nx >= ny:
-		return Vector2(-facing_direction if diff.x == 0 else sign(diff.x), 0)
-	return Vector2(0, -1 if diff.y == 0 else sign(diff.y))
 
 func split(normal : Vector2, ignored_target) -> void:
 	if ending:
@@ -57,9 +47,10 @@ func split(normal : Vector2, ignored_target) -> void:
 	disable_visuals()
 	remove_from_group("Player Projectile")
 	sound.play_rp()
-	var tangent = normal.tangent().normalized()
+	emit_signal("projectile_end", self)
+	var perp = Vector2(-normal.y, normal.x)
 	var spawn_pos = global_position + normal * 4.0
-	for dir in [tangent, -tangent]:
+	for dir in [perp, -perp]:
 		var orb = split_projectile.instance()
 		orb.move_dir = dir
 		orb.ignored_target = ignored_target

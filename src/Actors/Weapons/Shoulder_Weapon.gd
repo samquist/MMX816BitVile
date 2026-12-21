@@ -14,6 +14,7 @@ export var air_up_animation := "shot_strong_air_up"
 export var air_down_animation := "shot_strong_air_down"
 export var air_end_fall_frame := 5
 export var anim_speed_scale := 1.0
+export var muzzle_color := -1
 export var weapon : Resource
 
 const interrupted_moves = ["Jump", "DashJump", "AirJump", "WallJump", "DashWallJump", "AirDash", "Dash", "Walk", "WallSlide"]
@@ -84,28 +85,33 @@ func get_attack_anim(on_floor : bool) -> String:
 	return air_animation if not on_floor else ground_animation
 
 func land_animation() -> void:
-	var ground_anim = get_attack_anim(true)
-	var frames = character.animatedSprite.frames
-	var cur = character.animatedSprite.frame if character.get_animation() == active_anim else last_frame
-	var air_count = frames.get_frame_count(active_anim)
-	var ground_count = frames.get_frame_count(ground_anim)
-	var next_frame = cur + 1
-	if air_count != ground_count:
-		next_frame = round(float(cur + 1) / float(air_count) * float(ground_count))
-	next_frame = int(clamp(next_frame, 0, ground_count - 1))
-	active_anim = ground_anim
-	last_frame = next_frame
-	character.play_animation(ground_anim, next_frame)
+	active_anim = get_attack_anim(true)
+	var max_f = character.animatedSprite.frames.get_frame_count(active_anim) - 1
+	if last_frame > max_f:
+		last_frame = max_f
+	character.play_animation(active_anim, last_frame)
 
 func update_freeze(_delta : float, on_floor : bool) -> void:
 	character.set_vertical_speed(0, on_floor)
 	character.set_horizontal_speed(0)
+
+func get_muzzle_angle() -> float:
+	if aim_dir < 0:
+		return deg2rad(-45.0)
+	elif aim_dir > 0:
+		return deg2rad(30.0)
+	return 0.0
+
+func get_muzzle_pos() -> Vector2:
+	return get_spawn_pos()
 
 func spawn_projectile() -> void:
 	if has_fired:
 		return
 	has_fired = true
 	add_projectile_to_scene(0)
+	if muzzle_color >= 0:
+		character.spawn_muzzle_flash(muzzle_color, get_muzzle_pos(), get_muzzle_angle())
 	Event.emit_signal("shot", self)
 
 func fire(_charge_level := 0) -> void:
@@ -149,8 +155,7 @@ func finish_attack() -> void:
 	if character.is_on_floor():
 		character.play_animation("weak" if character.is_low_health() else "idle")
 	else:
-		var fall_count = character.animatedSprite.frames.get_frame_count("fall")
-		character.play_animation("fall", int(clamp(air_end_fall_frame, 0, fall_count - 1)))
+		character.play_animation("fall", air_end_fall_frame)
 		var fall = character.get_executing_ability("Fall")
 		if fall:
 			fall.changed_animation = true
@@ -175,7 +180,7 @@ func _physics_process(delta : float) -> void:
 			last_frame = character.animatedSprite.frame
 		else:
 			var max_f = character.animatedSprite.frames.get_frame_count(active_anim) - 1
-			last_frame = int(clamp(last_frame + 1, 0, max_f))
+			last_frame = min(last_frame + 1, max_f)
 			character.play_animation(active_anim, last_frame)
 		if not has_fired and last_frame >= fire_frame:
 			spawn_projectile()

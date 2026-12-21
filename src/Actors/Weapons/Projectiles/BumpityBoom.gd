@@ -34,7 +34,7 @@ func _Update(delta) -> void:
 		distance += global_position.distance_to(last_pos)
 		last_pos = global_position
 		process_gravity(delta, 900.0)
-		if is_on_floor() or is_on_wall() or is_on_ceiling():
+		if has_hit_scenery():
 			if fired_from_air or (is_on_floor() and is_on_wall()):
 				explode()
 				return
@@ -72,12 +72,9 @@ func _OnHit(_remaining_hp) -> void:
 func explode() -> void:
 	if ending:
 		return
-	set_vertical_speed(0)
-	set_horizontal_speed(0)
 	instantiate(explosion)
 	disable_visuals()
 	particles_2d.emitting = false
-	ending = true
 
 func instantiate(scene : PackedScene) -> Node2D:
 	var instance = scene.instance()

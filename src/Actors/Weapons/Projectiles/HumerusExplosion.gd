@@ -1,5 +1,5 @@
 extends SimplePlayerProjectile
-class_name BumpityExplosion
+class_name HumerusExplosion
 
 var target_list : Array
 var hit_targets : Array

@@ -12,6 +12,13 @@ onready var audio: AudioStreamPlayer = $audioStreamPlayer
 func get_aim() -> int:
 	return 0
 
+func get_muzzle_angle() -> float:
+	return 0.0 if was_on_floor else deg2rad(70.0)
+
+func get_muzzle_pos() -> Vector2:
+	var angle = get_muzzle_angle()
+	return get_spawn_pos() + Vector2(cos(angle), sin(angle))
+
 func get_spawn_pos() -> Vector2:
 	var pos = character.legfire_position.position
 	if character.is_on_floor():

@@ -14,7 +14,7 @@ var emitted_dash  := false
 var left_ground_timer := 0.0
 var can_dash := true
 
-export var shot_pos_adjust := Vector2 (18,4)
+export var shot_pos_adjust := Vector2 (6,4)
 func get_shot_adust_position() -> Vector2:
 	return shot_pos_adjust
 

@@ -3,6 +3,17 @@ extends Node2D
 export var weapons : Array
 export var text_palette : Texture
 
+var weapon_names = {
+	"yeti_weapon": "Go-Getter Right",
+	"panda_weapon": "Humerus Crush",
+	"sunflower_weapon": "Nervous Ghost",
+	"mantis_weapon": "Marooned Tomahawk",
+	"rooster_weapon": "Wild Horse Kick",
+	"antonion_weapon": "Peace Out Roller",
+	"trilobyte_weapon": "Frozen Castle",
+	"manowar_weapon": "Speed Devil"
+}
+
 var current_weapon : WeaponResource
 
 onready var parts : Array = get_children()
@@ -41,38 +52,34 @@ func _input(event: InputEvent) -> void:
 		if event.is_action_pressed("pause"):
 			tween.reset()
 			fadeout(.5)
-			GameManager.pause("weaponget")
 			ending = true
-	
+
 func _ready() -> void:
-	get_parent().connect("initialize",self,"delayed_initialize")
+	get_parent().connect("initialize",self,"initialize")
 	reset()
 	Tools.timer(2.0,"start_loop",lines_2)
 	you_get.material.set_shader_param("palette",text_palette)
-	
-func delayed_initialize():
-	Tools.timer(1.0,"initialize",self)
-	
+
 func initialize() -> void:
 	if ending:
 		return
 	music.play()
 	bars_expand()
-	Tools.timer(5.5,"start",self,null,true)
-	Tools.timer(7.2,"flash",self,null,true)
-	Tools.timer(11.0,"move_things_away",self,null,true)
-	Tools.timer(11.0,"fadeout",self,null,true)
+	start()
+	Tools.timer(1.2,"flash",self,null,true)
+	Tools.timer(6.0,"move_things_away",self,null,true)
+	Tools.timer(6.0,"fadeout",self,null,true)
 
 func define_weapon_gotten() -> void:
 	var weapon_gotten = GameManager.weapon_got
 	if not weapon_gotten or weapon_gotten == "none":
-		push_error("No Weapon defined, defining it as rooster_weapon for debug purposes")
 		weapon_gotten = "rooster_weapon"
 	for weapon in weapons:
-		if weapon.collectible == weapon_gotten: #changed for debug GameManager.weapon_got
+		if weapon.collectible == weapon_gotten:
 			current_weapon = weapon
-	weapon_name.text = tr(current_weapon.collectible.to_upper())
-	name_shadow.text = tr(current_weapon.collectible.to_upper())
+	var display_name = weapon_names.get(current_weapon.collectible, tr(current_weapon.collectible.to_upper()))
+	weapon_name.text = display_name
+	name_shadow.text = display_name
 	emit_signal("defined_weapon",current_weapon)
 
 func reset():
@@ -95,11 +102,10 @@ func start() -> void:
 	if ending:
 		return
 	visible = true
-	tween.reset()
 	tween.create(Tween.EASE_OUT,Tween.TRANS_CUBIC,true)
 	for part in parts:
 		part.position.x = 280 + part.animation_z * 2
-		tween.add_attribute("position:x",0,1.5,part)
+		tween.add_attribute("position:x",0,1.0,part)
 	emit_signal("move_in")
 
 func flash() -> void:
@@ -125,14 +131,12 @@ func bars_expand() -> void:
 var fading_out := false
 
 func fadeout(duration := 1.0):
-	print("called fadeout")
 	if not fading_out:
-		print("starting fadeout")
 		tween.create(Tween.EASE_OUT,Tween.TRANS_LINEAR,true)
 		tween.set_ignore_pause_mode()
 		tween.add_attribute("modulate:a",1.0,duration,fullblack)
 		tween.add_attribute("volume_db",-40,duration,audio)
-		tween.add_callback("end",self,[duration + .5])
+		tween.add_callback("end",self,[duration + .2])
 		fading_out = true
 
 func move_things_away():
@@ -145,7 +149,6 @@ func move_things_away():
 	tween.add_attribute("position:y",green_bg.position.y -256,0.8,green_bg)
 	tween.add_attribute("position:x",position.x -256,0.75,self)
 	tween.add_attribute("position:x",text.position.x +156,0.5,text)
-	#tween.add_attribute("rect_position:x",weapon_name.rect_position.x +156,0.5,weapon_name)
 
 func end(wait_time := 1.0):
 	Tools.timer(wait_time,"go_to_stage_select",GameManager)

@@ -9,7 +9,7 @@
 [ext_resource path="res://src/Sounds/OST - boss - Intro.ogg" type="AudioStream" id=7]
 [ext_resource path="res://src/Sounds/OST - boss.ogg" type="AudioStream" id=8]
 [ext_resource path="res://src/Sounds/OST - Capsule.ogg" type="AudioStream" id=9]
-[ext_resource path="res://src/Sounds/OST - Stage Clear.ogg" type="AudioStream" id=10]
+[ext_resource path="res://src/Sounds/Stage Clear - Vile.ogg" type="AudioStream" id=10]
 [ext_resource path="res://src/Levels/Test/test_tileset.tres" type="TileSet" id=11]
 [ext_resource path="res://src/Actors/Spawners/BikeSpawner.tscn" type="PackedScene" id=12]
 [ext_resource path="res://src/Objects/LifeUp.tscn" type="PackedScene" id=13]
