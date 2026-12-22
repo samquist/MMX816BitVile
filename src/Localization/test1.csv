@@ -135,11 +135,11 @@ ROOSTER_NAME,Burn Rooster,Burn Rooster,Burn Rooster,Frango de Padaria
 ,,,,
 ,,,,
 HERMESHEAD_NAME,Head Parts V,Head Parts H,Parte de Cabeza V,Par de Chifres H
-HERMESHEAD_DISC,Charges faster.,Carregamento de tiro mais rápido.,Carga más rápido.,Carregamento de tiro mais rápido.
+HERMESHEAD_DISC,Fire rate increase.,Carregamento de tiro mais rápido.,Carga más rápido.,Carregamento de tiro mais rápido.
 HERMESBODY_NAME,Body Parts V,Body Parts H,Parte de Cuerpo V,Petcholas H
-HERMESBODY_DISC,Buster hits heal damage taken.,Acertar Buster cura dano tomado.,Los golpes del Buster curan el daño recibido.,Acertar Buster cura dano tomado.
+HERMESBODY_DISC,Attacks heal damage taken.,Acertar Buster cura dano tomado.,Los golpes del Buster curan el daño recibido.,Acertar Buster cura dano tomado.
 HERMESARMS_NAME,Arm Parts V,Buster Parts H,Partes de Buster V,Berro H
-HERMESARMS_DISC,Weapon shots consume no ammo.,Tiros de Arma não gastam munição.,Los disparos de armas especiales no consumen munición.,Tiros de Arma não gastam munição.
+HERMESARMS_DISC,Shoulder weapons paralyze.,Tiros de Arma não gastam munição.,Los disparos de armas especiales no consumen munición.,Tiros de Arma não gastam munição.
 HERMESLEGS_NAME,Foot Parts V,Foot Parts H,Parte de Botas V,Saltos H
 HERMESLEGS_DISC,Can double jump and air dash.,Dash no chão é imune a dano.,Permite un doble salto y dash aéreo,Dash no chão é imune a dano.
 ,,,,
@@ -155,7 +155,7 @@ DEFAULTLEGS_DISC,Default part. Can air dash.,Parte padrão. Dash aéreo.,Parte E
 ICARUSHEAD_NAME,Head Parts MK2,,Parte de Cabeza I,Par de Chifres I
 ICARUSHEAD_DISC,Creates damaging area during jump,Pulo causa dano em inimigos.,Crea un área dañina durante el salto.,Pulo causa dano em inimigos.
 ICARUSARMS_NAME,Arm Parts MK2,,Partes de Buster I,Berro I
-ICARUSARMS_DISC,Charged shots consume no ammo.,Carregados não gastam munição.,Disparos cargados no consumen munición especial,Carregados não gastam munição.
+ICARUSARMS_DISC,Dash becomes an attack.,Carregados não gastam munição.,Disparos cargados no consumen munición especial,Carregados não gastam munição.
 ICARUSLEGS_NAME,Foot Parts MK2,,Parte de Botas I,Saltos I
 ICARUSLEGS_DISC,Ground dash is immune to damage.,Pulo duplo e Dash aéreo.,Dash en el suelo otroga inmunidad al daño,Pulo duplo e Dash aéreo.
 ICARUSBODY_NAME,Body Parts MK2,,Parte de Cuerpo I,Petcholas I
@@ -168,8 +168,8 @@ HERMESBODY4,Enter the capsule to receive the upgrade. Then go show the world wha
 ,,,,
 HERMESARMS1,"Hello, Vile. I am Gate, a scientist who values powerful Reploids such as yourself.","X... Imaginei que algo assim poderia acontecer, então preparei partes para você.","Hola, Vile. Mi nombre es Gate, un científico que valora a los reploids poderosos como tú","X... Eu acho que exagerei, no tanto de cápsulas que escondi desta vez."
 HERMESARMS2,"Here, try these new Arm Parts V.",Teste esse canhão... Buster Parts H.,Toma... Prueba este nuevo Buster V,Pegue na minha parte... Berro H.
-HERMESARMS3,Equipping this part will grant you a Spread Shot Charge Attack.,Equipar esta parte lhe dará acesso a um poderoso Tiro Carregado que se propaga em três direções.,"Al equipar esta parte, obtendrás un Ataque Cargado de Disparo Amplio.",Equipar esta parte lhe dará acesso a um poderoso Tiro Carregado que se propaga em três direções.
-HERMESARMS4,"Your weapons will also not consume energy when fired, except when you perform a Charge Shot.","Além disso, suas Armas não consomem energia quando disparadas, exceto quando você usar um Tiro Carregado.","Tus armas tampoco consumirán energía al disparar, excepto cuando realices un Disparo Cargado.","Além disso, suas Armas não consomem energia quando disparadas, exceto quando você usar um Tiro Carregado."
+HERMESARMS3,"Equipping this part will grant you a paralysis effect.",Equipar esta parte lhe dará acesso a um poderoso Tiro Carregado que se propaga em três direções.,"Al equipar esta parte, obtendrás un Ataque Cargado de Disparo Amplio.",Equipar esta parte lhe dará acesso a um poderoso Tiro Carregado que se propaga em três direções.
+HERMESARMS4,"Just use any shoulder weapon to briefly freeze enemies, like the old days.","Além disso, suas Armas não consomem energia quando disparadas, exceto quando você usar um Tiro Carregado.","Tus armas tampoco consumirán energía al disparar, excepto cuando realices un Disparo Cargado.","Além disso, suas Armas não consomem energia quando disparadas, exceto quando você usar um Tiro Carregado."
 HERMESARMS5,Enter the capsule to receive the upgrade. Then go show the world what you're made of!,"Entre na cápsula para equipar esta nova habilidade, X.",Entra a la cápsula para equipar esta mejora ¡Y ve a salir al mundo a demostrar de que estás hecho!,Vô lá que a chuva vêm aí e minhas roupas tão no varal.
 ,,,,
 HERMESLEGS1,"Hello, Vile. I am Gate, a scientist who values powerful Reploids such as yourself.","X... Imaginei que algo assim poderia acontecer, então preparei partes para você.","Hola, Vile. Mi nombre es Gate, un científico que valora a los reploids poderosos como tú","X... Eu acho que exagerei, no tanto de cápsulas que escondi desta vez."
@@ -179,7 +179,7 @@ HERMESLEGS4,Enter the capsule to receive the upgrade. Then go show the world wha
 ,,,,
 HERMESHEAD1,"Hello, Vile. I am Gate, a scientist who values powerful Reploids such as yourself.","X... Imaginei que algo assim poderia acontecer, então preparei partes para você.","Hola, Vile. Mi nombre es Gate, un científico que valora a los reploids poderosos como tú","X... Eu acho que exagerei, no tanto de cápsulas que escondi desta vez."
 HERMESHEAD2,"Now, I want you to try these new Head Parts V.","Desta vez, quero que teste este capacete... Head Parts H.","Esta vez, quiero que pruebes la Parte de Cabeza V.",Desta vez fiz algo que dá certin... Par de Chifres H.
-HERMESHEAD3,This part will increase your weapons' charge speed when equipped.,Este capacete irá acelerar o tempo de carregamento da sua Buster.,Esta casco aumentará la velocidad de carga de tu Buster cuando esté equipado.,Este capacete irá acelerar o tempo de carregamento da sua Buster.
+HERMESHEAD3,This part will increase all of your weapons' fire rates.,Este capacete irá acelerar o tempo de carregamento da sua Buster.,Esta casco aumentará la velocidad de carga de tu Buster cuando esté equipado.,Este capacete irá acelerar o tempo de carregamento da sua Buster.
 HERMESHEAD4,Enter the capsule to receive the upgrade. Then go show the world what you're made of!,"Entre na cápsula para equipar esta nova habilidade, X.",Entra a la cápsula para equipar esta mejora ¡Y ve a salir al mundo a demostrar de que estás hecho!,Vô lá que a chuva vêm aí e minhas roupas tão no varal.
 ,,,,
 ICARUSBODY1,"Hello, Vile. I am Gate, a scientist who values powerful Reploids such as yourself.","X... Imaginei que algo assim poderia acontecer, então preparei partes para você.","Hola, Vile. Mi nombre es Gate, un científico que valora a los reploids poderosos como tú","X... Eu acho que exagerei, no tanto de cápsulas que escondi desta vez."
@@ -189,8 +189,8 @@ ICARUSBODY4,Enter the capsule to receive the upgrade. Then go show the world wha
 ,,,,
 ICARUSARMS1,"Hello, Vile. I am Gate, a scientist who values powerful Reploids such as yourself.","X... Imaginei que algo assim poderia acontecer, então preparei partes para você.","Hola, Vile. Mi nombre es Gate, un científico que valora a los reploids poderosos como tú","X... Eu acho que exagerei, no tanto de cápsulas que escondi desta vez."
 ICARUSARMS2,I have revised some parts for you... The Arm Parts MK-II.,Tenho um novo canhão para você... Buster Parts I.,He rediseñado algunas partes para ti... las Partes de Buster MK-2,Arranjei esse berro I pra você com um desconto outro dia.
-ICARUSARMS3,"Equip this part, and you'll gain the ability to fire a powerful Laser Charge Shot.",Equipando esta parte você ganhará a habilidade de atirar um poderoso Tiro Carregado em forma de laser.,Equipa esta parte y obtendrás la habilidad de disparar un potente Disparo Cargado de Láser.,Equipando esta parte você ganhará a habilidade de atirar um poderoso Tiro Carregado em forma de laser.
-ICARUSARMS4,"Also, your weapons' Charge Shot will not consume any energy.","Além disso, seus Tiros Carregados não irão consumir energia.","Además, el Disparo Cargado de tus armas no consumirá energía.","Além disso, seus Tiros Carregados não irão consumir energia."
+ICARUSARMS3,"Equip this part, and your dash will become an attack that pummels targets.",Equipando esta parte você ganhará a habilidade de atirar um poderoso Tiro Carregado em forma de laser.,Equipa esta parte y obtendrás la habilidad de disparar un potente Disparo Cargado de Láser.,Equipando esta parte você ganhará a habilidade de atirar um poderoso Tiro Carregado em forma de laser.
+ICARUSARMS4,"Hopefully you enjoy being a bit more physical with your enemies.","Além disso, seus Tiros Carregados não irão consumir energia.","Además, el Disparo Cargado de tus armas no consumirá energía.","Além disso, seus Tiros Carregados não irão consumir energia."
 ICARUSARMS5,Enter the capsule to receive the upgrade. Then go show the world what you're made of!,"Entre na cápsula para equipar esta nova habilidade, X.",Entra a la cápsula para equipar esta mejora ¡Y ve a salir al mundo a demostrar de que estás hecho!,Vô lá que a chuva vêm aí e minhas roupas tão no varal.
 ,,,,
 ICARUSLEGS1,"Hello, Vile. I am Gate, a scientist who values powerful Reploids such as yourself.","X... Imaginei que algo assim poderia acontecer, então preparei partes para você.","Hola, Vile. Mi nombre es Gate, un científico que valora a los reploids poderosos como tú","X... Eu acho que exagerei, no tanto de cápsulas que escondi desta vez."
@@ -368,10 +368,10 @@ INTRO2-8,"We new generation Reploids are totally immune to viruses, so doing so 
 INTRO2-9,Heh. Your special power is copying better Reploids?,Quem é você?,Ja ¿Tu habilidad especial es copiar mejores Reploids?,Quem é você?
 INTRO2-10,"...You look like Vile. Forgive me, but aren't you supposed to be dead?",Me chamo Lumine...,... Te pareces mucho a Vile. Disculpa ¿Pero no se supone que estabas muerto?,Como assim quem é você? Que falta de educação.
 INTRO2-11,I got better. Where are the Hunters? They should be here by now.,Me chamo Lumine...,Me mejoré ¿Dónde están todos los Hunters? Ya deberían estar por aquí.,Como assim quem é você? Que falta de educação.
-INTRO2-12,You must mean X and Zero... Those two haven't seen action in years.,Sou responsável pelo elevador e pelo Projeto Jakob.,Debes referirte a X y Zero... Esos dos no han visto acción ya en años.,Se apresenta primeiro antes de sair perguntando o nome dozoto.
+INTRO2-12,You mean X and Zero? Those two haven't seen action in years...,Sou responsável pelo elevador e pelo Projeto Jakob.,Debes referirte a X y Zero... Esos dos no han visto acción ya en años.,Se apresenta primeiro antes de sair perguntando o nome dozoto.
 INTRO2-13,What!?,"Entendo. Aguentem firme, vou sinalizar minha equipe para que-",¿¡Qué!?,"Entendo. Aguentem firme, vou sinalizar minha equipe para que-"
 INTRO2-14,"Zero is involved in anti-virus research, while X has retired to diplomacy.",,Zero se encuentra involucrado en investigación antiviral. X se ha retirado a la diplomacia.,
-INTRO2-15,"And you were gone too. That is, until-",,"Y tú también te habías ido. Eso es, hasta que-",
+INTRO2-15,"We thought you were gone too, until...",,"Y tú también te habías ido. Eso es, hasta que-",
 ,,,,
 INTRO3-1,"Well well, look who crawled out of the scrapyard.","É muito bom te ver de novo, X!","Vaya vaya, mira quien se ha arrastrado del chatarrero.","Óia o cabra aí rapaz, num morre mais!"
 INTRO3-2,Hey! You must be one of those new gen copycats!,Vile?!,¡Oye! ¡Tú debes ser una de esas copias baratas de nueva generación!,Vile?!

@@ -14,12 +14,10 @@ var emitted_dash  := false
 var left_ground_timer := 0.0
 var can_dash := true
 const ram_sfx = preload("res://src/Sounds/Ridearmor - Punch.ogg")
-const ram_vfx_frames = preload("res://src/Effects/Textures/area_shield.tres")
 var recoil_timer := 0.0
 var recoil_speed := 0.0
 var recoil_tween : SceneTreeTween
 var ram_sound : AudioStreamPlayer
-var ram_vfx : AnimatedSprite
 
 export var shot_pos_adjust := Vector2 (6,4)
 func get_shot_adust_position() -> Vector2:
@@ -33,13 +31,6 @@ func _ready() -> void:
 	ram_sound.volume_db = -8.0
 	ram_sound.bus = "SFX"
 	add_child(ram_sound)
-	ram_vfx = AnimatedSprite.new()
-	ram_vfx.frames = ram_vfx_frames
-	ram_vfx.animation = "New Anim"
-	ram_vfx.scale = Vector2(0.8, 0.8)
-	ram_vfx.visible = false
-	ram_vfx.playing = true
-	add_child(ram_vfx)
 	
 func get_activation_leeway_time() -> float:
 	return leeway
@@ -129,7 +120,6 @@ func _Interrupt():
 	recoil_timer = 0.0
 	if recoil_tween:
 		recoil_tween.kill()
-	ram_vfx.visible = false
 	character.animatedSprite.playing = true
 	if not changed_animation:
 		character.call_deferred("increase_hitbox")
@@ -139,10 +129,7 @@ func _Interrupt():
 
 func check_dash_ram() -> bool:
 	if not ("has_mkii_arms" in character and character.has_mkii_arms):
-		ram_vfx.visible = false
 		return false
-	ram_vfx.visible = true
-	ram_vfx.rotation_degrees = 90.0 * character.get_facing_direction()
 	character.set_invulnerability(0.05)
 	for enemy in get_tree().get_nodes_in_group("Enemies"):
 		if is_instance_valid(enemy) and enemy is EnemyDamage and enemy.active and enemy.character.has_health():
@@ -157,7 +144,6 @@ func check_dash_ram() -> bool:
 
 func start_recoil() -> void:
 	can_dash = false
-	ram_vfx.visible = false
 	recoil_timer = 0.22
 	recoil_speed = -character.get_facing_direction() * (horizontal_velocity / 4.0)
 	character.set_horizontal_speed(recoil_speed)

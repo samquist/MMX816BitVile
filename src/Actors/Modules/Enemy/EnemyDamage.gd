@@ -98,6 +98,8 @@ func reduce_health(damage, inflicter) -> void:
 	emit_signal("got_hit",inflicter)
 	character.reduce_health(dmg_value)
 	increment_pds(dmg_value)
+	if inflicter is Lemon and not inflicter is FrontRunner:
+		character.set_invulnerability(0.12)
 	if character.has_health() and GameManager.is_player_in_scene() and GameManager.player.has_v_arms:
 		if inflicter is FrontRunner or "OpticShield" in inflicter.name or "DarkArrow" in inflicter.name:
 			stun_enemy(0.5)
