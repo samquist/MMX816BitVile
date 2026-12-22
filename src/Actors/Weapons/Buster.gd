@@ -20,7 +20,7 @@ func on_lemon_shot_created(emitter, shot):
 func fire(_charge_level := 0) -> void:
 	if is_cooling_down():
 		return
-	fire_cooldown = auto_fire_interval
+	fire_cooldown = auto_fire_interval * (0.9 if character.has_v_head else 1.0)
 	.fire(0)
 
 func add_projectile_to_scene(charge_level) -> void:

@@ -34,7 +34,7 @@ animations = [ {
 [sub_resource type="RectangleShape2D" id=11]
 extents = Vector2( 10, 6 )
 
-[node name="DriftDiamond" type="KinematicBody2D" groups=["Player Projectile"]]
+[node name="GoGetterRight" type="KinematicBody2D" groups=["Player Projectile"]]
 z_index = 8
 collision_layer = 4
 script = ExtResource( 1 )

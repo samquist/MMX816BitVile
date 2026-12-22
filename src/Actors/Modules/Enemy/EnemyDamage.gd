@@ -17,6 +17,9 @@ var damage_reduction := 1.0
 
 export var max_flash_time := 0.035
 var i_timer := 0.0 #independent timer
+const stun_spark_frames = preload("res://src/Effects/Textures/boss_intro_sparks.res")
+var stun_timer := 0.0
+var stun_vfx : AnimatedSprite
 
 
 var dps_timer := 0.0 #dps for debug
@@ -95,6 +98,28 @@ func reduce_health(damage, inflicter) -> void:
 	emit_signal("got_hit",inflicter)
 	character.reduce_health(dmg_value)
 	increment_pds(dmg_value)
+	if character.has_health() and GameManager.is_player_in_scene() and GameManager.player.has_v_arms:
+		if inflicter is FrontRunner or "OpticShield" in inflicter.name or "DarkArrow" in inflicter.name:
+			stun_enemy(0.5)
+
+func stun_enemy(duration : float) -> void:
+	stun_timer = duration
+	character.set_physics_process(false)
+	animatedSprite.playing = false
+	if not stun_vfx:
+		stun_vfx = AnimatedSprite.new()
+		stun_vfx.frames = stun_spark_frames
+		stun_vfx.z_index = 10
+		add_child(stun_vfx)
+	stun_vfx.visible = true
+	stun_vfx.playing = true
+
+func end_stun() -> void:
+	stun_timer = 0.0
+	character.set_physics_process(true)
+	animatedSprite.playing = true
+	if stun_vfx:
+		stun_vfx.visible = false
 
 func should_call_hit(inflicter) -> bool:
 	return should_be_damaged(inflicter)
@@ -125,6 +150,11 @@ func should_ignore_damage (inflicter) -> bool:
 
 func _physics_process(delta: float) -> void:
 	calculate_dps(delta)
+	if stun_timer > 0.0:
+		stun_timer -= delta
+		i_timer = 0.01
+		if stun_timer <= 0.0 or not character.has_health():
+			end_stun()
 	if i_timer != 0:
 		i_timer = i_timer + delta
 	if should_stop_blinking():
@@ -181,6 +211,8 @@ func visible() -> void:
 
 func deactivate():
 	#can_get_hit = false
+	if stun_timer > 0.0:
+		end_stun()
 	active = false
 	$"../area2D/collisionShape2D".call_deferred("set_disabled",true)
 

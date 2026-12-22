@@ -16,6 +16,9 @@ var using_upgrades := false
 var grabbed := false
 var has_frozen_castle := false
 var has_speed_devil := false
+var has_v_head := false
+var has_v_arms := false
+var has_mkii_arms := false
 onready var lowjumpcast: Label = $lowjumpcast
 
 signal walljump                  
@@ -147,6 +150,7 @@ func process_flash(delta):
 func equip_hermes_head_parts():
 	get_node("Charge").charge_time_reduction = 0.47
 	get_node("JumpDamage").deactivate()
+	has_v_head = true
 
 func equip_hermes_body_parts():
 	var dmg = get_node("Damage")
@@ -155,21 +159,9 @@ func equip_hermes_body_parts():
 	get_node("LifeSteal").activate()
 	update_defense()
 
-func equip_hermes_arms_parts(): #triple shot
-	var cannon = get_node("Shot")
-	var hermes_Buster = cannon.get_node("Hermes Buster")
-	var icarus_Buster = cannon.get_node("Icarus Buster")
-	var altfire = get_node("AltFire")
-	
-	hermes_Buster.active = true
-	icarus_Buster.active = false
-	cannon.upgraded = true
-	cannon.infinite_charged_ammo = false
-	cannon.infinite_regular_ammo = true
-	cannon.update_list_of_weapons()
-	cannon.set_current_weapon(hermes_Buster)
-	altfire.switch_to_hermes()
-	#get_node("Charge").level_4_charge = 2.8
+func equip_hermes_arms_parts():
+	has_v_arms = true
+	has_mkii_arms = false
 
 func equip_hermes_legs_parts(): #ghost dash
 	var dash = get_node("Dash")
@@ -185,6 +177,7 @@ func equip_hermes_legs_parts(): #ghost dash
 func equip_icarus_head_parts():
 	get_node("Charge").charge_time_reduction = 0.2
 	get_node("JumpDamage").activate()
+	has_v_head = false
 
 func equip_icarus_body_parts():
 	var dmg = get_node("Damage")
@@ -193,23 +186,13 @@ func equip_icarus_body_parts():
 	get_node("LifeSteal").deactivate()
 	update_defense()
 
-func equip_icarus_arms_parts(): #laser shot
-	var cannon = get_node("Shot")
-	var icarus_Buster = cannon.get_node("Icarus Buster")
-	var hermes_Buster = cannon.get_node("Hermes Buster")
-	var altfire = get_node("AltFire")
-	icarus_Buster.active = true
-	hermes_Buster.active = false
-	cannon.upgraded = true
-	cannon.infinite_charged_ammo = true
-	cannon.infinite_regular_ammo = false
-	cannon.update_list_of_weapons()
-	cannon.set_current_weapon(icarus_Buster)
-	altfire.switch_to_icarus()
-	#get_node("Charge").level_4_charge = 3.25
+func equip_icarus_arms_parts():
+	has_mkii_arms = true
+	has_v_arms = false
 
 func equip_icarus_legs_parts(): #double jump
 	get_node("Dash").upgraded = true
+	get_node("Dash").dash_duration = 0.35
 	get_node("Dash").invulnerability_duration = 0.475
 	get_node("AirJump").set_max_air_jumps(0)
 	get_node("AirDash").max_airdashes = 1

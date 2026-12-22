@@ -35,10 +35,13 @@ func fire(charge_level) -> void:
 func start_cooldown() -> void:
 	if cooldown:
 		cooldown.kill()
-	timer = weapon.cooldown
-	Log("Setting cooldown to " + str(weapon.cooldown))
+	var cd = weapon.cooldown
+	if character.has_v_head:
+		cd = max(0.05, cd - 0.1)
+	timer = cd
+	Log("Setting cooldown to " + str(cd))
 	cooldown = create_tween()
-	cooldown.tween_property(self,"timer",0,weapon.cooldown) # warning-ignore:return_value_discarded
+	cooldown.tween_property(self,"timer",0,cd) # warning-ignore:return_value_discarded
 	cooldown.tween_callback(self,"buster_notify_cooldown_end") # warning-ignore:return_value_discarded
 
 func buster_notify_cooldown_end() -> void:

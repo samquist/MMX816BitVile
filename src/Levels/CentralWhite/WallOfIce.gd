@@ -1,7 +1,7 @@
 extends Node2D
 
 export var minimum_speed_for_explosion := 320.0
-var weapons : = ["OpticShieldCharged","FireDashCharged","CrystalBouncerCharged"]
+var weapons : = ["OpticShieldCharged","FireDashCharged","CrystalBouncerCharged","FireDash"]
 var exploded := false
 
 var current_bikes : Array
@@ -39,7 +39,7 @@ func is_bike_over_minimum_speed(bike: Node) -> bool:
 
 func is_charged_required_weapon(body: Node) -> bool:
 	for n in weapons:
-		if body.name == n:
+		if n in body.name:
 			return true
 	return false
 

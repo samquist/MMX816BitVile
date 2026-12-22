@@ -15,11 +15,12 @@ func unblink() -> void:
 	sprite.material.set_shader_param("Flash",0)
 
 func _on_ArrowDetector_body_entered(body: Node) -> void:
-	if active and body.has_method("_OnHit"):
-		if "DarkArrowCharged" in body.name:
+	if active and "DarkArrow" in body.name:
+		if "DarkArrowCharged" in body.name or not body.has_method("_OnHit"):
 			on_darkarrow_hit(3)
-			body._OnHit(0)
-		elif "DarkArrow" in body.name:
+			if body.has_method("_OnHit"):
+				body._OnHit(0)
+		else:
 			on_darkarrow_hit(1)
 			body._OnHit(100)
 

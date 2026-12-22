@@ -9,7 +9,7 @@ func _ready() -> void:
 	get_parent().connect("open_doors",self,"queue_free")
 
 func _on_DoorDestroyer_body_entered(body: Node) -> void:
-	if ("ThunderDancerCharged" in body.name or "SqueezeBomb" in body.name) and is_instance_valid(reward_door):
+	if ("ThunderDancerCharged" in body.name or "OpticShield" in body.name) and is_instance_valid(reward_door):
 		monitoring = false
 		reward_door.queue_free()
 		reward_door_2.queue_free()
