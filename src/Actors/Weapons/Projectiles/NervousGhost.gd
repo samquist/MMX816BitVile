@@ -28,11 +28,11 @@ func _ready() -> void:
 
 func projectile_setup(direction : int, spawn_point : Vector2, _launcher_velocity := 0.0) -> void:
 	facing_direction = direction
-	var angle = 0.0
+	var angle = deg2rad(-45.0)
 	if aim_direction < 0:
-		angle = deg2rad(-45.0)
+		angle = deg2rad(-70.0)
 	elif aim_direction > 0:
-		angle = deg2rad(30.0)
+		angle = 0.0
 	var dir_vec = Vector2(cos(angle) * direction, sin(angle))
 	position += Vector2(spawn_point.x * direction, spawn_point.y)
 	rotation = dir_vec.angle()

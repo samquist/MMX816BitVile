@@ -20,11 +20,11 @@ func update_facing_direction() -> void:
 	facing_right = direction.x >= 0
 
 func launch_setup(direction, _launcher_velocity := 0.0) -> void:
-	var angle = 0.0
+	var angle = deg2rad(-45.0)
 	if aim_direction < 0:
-		angle = deg2rad(-up_angle)
+		angle = deg2rad(-70.0)
 	elif aim_direction > 0:
-		angle = deg2rad(down_angle)
+		angle = 0.0
 	var dir_vec = Vector2(cos(angle) * direction, sin(angle))
 	
 	position += dir_vec * spawn_offset

@@ -144,10 +144,10 @@ func check_dash_ram() -> bool:
 
 func start_recoil() -> void:
 	can_dash = false
-	recoil_timer = 0.22
+	recoil_timer = 0.25
 	recoil_speed = -character.get_facing_direction() * (horizontal_velocity / 4.0)
 	character.set_horizontal_speed(recoil_speed)
-	character.set_vertical_speed(-210.0, false)
+	character.set_vertical_speed(-280.0, false)
 	if character.animatedSprite.frames.has_animation("damage_resist"):
 		character.animatedSprite.animation = "damage_resist"
 		character.animatedSprite.frame = 2
@@ -155,7 +155,7 @@ func start_recoil() -> void:
 	if recoil_tween:
 		recoil_tween.kill()
 	recoil_tween = create_tween()
-	recoil_tween.tween_method(character, "set_vertical_speed", -210.0, 0.0, 0.22)
+	recoil_tween.tween_method(character, "set_vertical_speed", -280.0, 0.0, 0.25)
 	emit_particles(particles, false)
 	invulnerable(false)
 

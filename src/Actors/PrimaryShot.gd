@@ -70,6 +70,8 @@ func _StartCondition() -> bool:
 	return false
 
 func _EndCondition() -> bool:
+	if current_weapon and current_weapon.name == "DriftDiamond" and current_weapon.active_shots.size() > 0:
+		return false
 	if current_weapon_is_automatic() and action_pressed() and character.has_control():
 		return false
 	return ._EndCondition()

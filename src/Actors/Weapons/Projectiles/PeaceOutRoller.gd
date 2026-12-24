@@ -6,12 +6,12 @@ onready var sound: AudioStreamPlayer2D = $sound
 
 func _Setup() -> void:
 	if fired_from_air:
-		var rad = deg2rad(70.0)
+		var rad = deg2rad(55.0)
 		set_horizontal_speed(cos(rad) * 260.0 * get_facing_direction())
 		set_vertical_speed(sin(rad) * 260.0)
 	else:
-		set_horizontal_speed(210.0 * get_facing_direction())
-		set_vertical_speed(-15.0)
+		set_horizontal_speed(285.0 * get_facing_direction())
+		set_vertical_speed(-30.0)
 	enable_visuals()
 
 func set_direction(new_direction) -> void:

@@ -650,7 +650,7 @@ bus = "SFX"
 script = ExtResource( 6 )
 invulnerability_time = 0.1
 max_flash_time = 0.35
-weakenesses = [ "FireDash" ]
+weakenesses = [ "SqueezeBomb" ]
 resistances = [ "GoGetterRight" ]
 
 [node name="audioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Damage"]

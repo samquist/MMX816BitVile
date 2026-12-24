@@ -6,6 +6,7 @@ export var debug_logs := false
 export var can_buffer := true
 export var max_shots := 0
 export var muzzle_color := -1
+export var muzzle_offset_x := 0.0
 export var weapon : Resource
 export var current_ammo := 28.0
 const max_ammo := 28.0
@@ -37,7 +38,7 @@ func start_cooldown() -> void:
 		cooldown.kill()
 	var cd = weapon.cooldown
 	if character.has_v_head:
-		cd = max(0.05, cd - 0.1)
+		cd = max(0.05, cd - 0.06)
 	timer = cd
 	Log("Setting cooldown to " + str(cd))
 	cooldown = create_tween()
@@ -61,7 +62,7 @@ func fire_regular() -> void:
 		return
 	play(weapon.sound)
 	if muzzle_color >= 0:
-		character.spawn_muzzle_flash(muzzle_color, shot_position.position)
+		character.spawn_muzzle_flash(muzzle_color, shot_position.position + Vector2(muzzle_offset_x, 0))
 	var shot = instantiate_projectile(weapon.regular_shot)# warning-ignore:return_value_discarded
 	set_position_as_shot_position(shot)
 	if max_shots > 0:

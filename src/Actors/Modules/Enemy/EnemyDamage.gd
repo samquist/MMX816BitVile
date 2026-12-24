@@ -19,6 +19,7 @@ export var max_flash_time := 0.035
 var i_timer := 0.0 #independent timer
 const stun_spark_frames = preload("res://src/Effects/Textures/boss_intro_sparks.res")
 var stun_timer := 0.0
+var stun_cooldown := 0.0
 var stun_vfx : AnimatedSprite
 
 
@@ -99,12 +100,14 @@ func reduce_health(damage, inflicter) -> void:
 	character.reduce_health(dmg_value)
 	increment_pds(dmg_value)
 	if inflicter is Lemon and not inflicter is FrontRunner:
-		character.set_invulnerability(0.12)
+		character.set_invulnerability(0.11)
 	if character.has_health() and GameManager.is_player_in_scene() and GameManager.player.has_v_arms:
 		if inflicter is FrontRunner or "OpticShield" in inflicter.name or "DarkArrow" in inflicter.name:
-			stun_enemy(0.5)
+			stun_enemy(0.35)
 
 func stun_enemy(duration : float) -> void:
+	if stun_timer > 0.0 or stun_cooldown > 0.0:
+		return
 	stun_timer = duration
 	character.set_physics_process(false)
 	animatedSprite.playing = false
@@ -118,6 +121,7 @@ func stun_enemy(duration : float) -> void:
 
 func end_stun() -> void:
 	stun_timer = 0.0
+	stun_cooldown = 0.4
 	character.set_physics_process(true)
 	animatedSprite.playing = true
 	if stun_vfx:
@@ -157,6 +161,8 @@ func _physics_process(delta: float) -> void:
 		i_timer = 0.01
 		if stun_timer <= 0.0 or not character.has_health():
 			end_stun()
+	elif stun_cooldown > 0.0:
+		stun_cooldown -= delta
 	if i_timer != 0:
 		i_timer = i_timer + delta
 	if should_stop_blinking():

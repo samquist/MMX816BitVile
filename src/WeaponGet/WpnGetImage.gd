@@ -4,14 +4,14 @@ export var weapons : Array
 export var text_palette : Texture
 
 var weapon_names = {
-	"yeti_weapon": "Go-Getter Right",
-	"panda_weapon": "Humerus Crush",
-	"sunflower_weapon": "Nervous Ghost",
-	"mantis_weapon": "Marooned Tomahawk",
-	"rooster_weapon": "Wild Horse Kick",
-	"antonion_weapon": "Peace Out Roller",
-	"trilobyte_weapon": "Frozen Castle",
-	"manowar_weapon": "Speed Devil"
+	"yeti_weapon": "GO-GETTER RIGHT",
+	"panda_weapon": "HUMERUS CRUSH",
+	"sunflower_weapon": "NERVOUS GHOST",
+	"mantis_weapon": "MAROONED TOMAHAWK",
+	"rooster_weapon": "WILD HORSE KICK",
+	"antonion_weapon": "PEACE OUT ROLLER",
+	"trilobyte_weapon": "FROZEN CASTLE",
+	"manowar_weapon": "SPEED DEVIL"
 }
 
 var current_weapon : WeaponResource

@@ -381,7 +381,7 @@ margin_right = 394.4
 margin_bottom = 70.0
 size_flags_vertical = 1
 custom_fonts/font = ExtResource( 20 )
-text = "You get"
+text = "YOU GET"
 autowrap = true
 __meta__ = {
 "_editor_description_": ""
@@ -396,7 +396,7 @@ margin_right = 394.4
 margin_bottom = 84.0
 size_flags_vertical = 1
 custom_fonts/font = ExtResource( 20 )
-text = "Wild Horse Kick"
+text = "WILD HORSE KICK"
 autowrap = true
 __meta__ = {
 "_editor_description_": ""
@@ -411,7 +411,7 @@ margin_right = 393.4
 margin_bottom = 69.0
 size_flags_vertical = 1
 custom_fonts/font = ExtResource( 20 )
-text = "You get"
+text = "YOU GET"
 autowrap = true
 __meta__ = {
 "_editor_description_": ""
@@ -426,7 +426,7 @@ margin_right = 393.4
 margin_bottom = 83.0
 size_flags_vertical = 1
 custom_fonts/font = ExtResource( 20 )
-text = "Wild Horse Kick"
+text = "WILD HORSE KICK"
 autowrap = true
 __meta__ = {
 "_editor_description_": ""

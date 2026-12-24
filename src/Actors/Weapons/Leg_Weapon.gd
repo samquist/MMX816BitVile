@@ -12,6 +12,9 @@ onready var audio: AudioStreamPlayer = $audioStreamPlayer
 func get_aim() -> int:
 	return 0
 
+func get_attack_anim(on_floor : bool) -> String:
+	return air_animation if not on_floor else ground_animation
+
 func get_muzzle_angle() -> float:
 	return 0.0 if was_on_floor else deg2rad(70.0)
 

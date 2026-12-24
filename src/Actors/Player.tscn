@@ -316,6 +316,7 @@ frames = ExtResource( 1 )
 animation = "idle"
 
 [node name="gun" type="AnimatedSprite" parent="animatedSprite"]
+show_behind_parent = true
 material = ExtResource( 53 )
 frames = ExtResource( 1 )
 animation = "idle"
@@ -521,7 +522,7 @@ position = Vector2( 16, -11 )
 position = Vector2( 12, -22 )
 
 [node name="AltFireDown Position" type="Node2D" parent="."]
-position = Vector2( 16, -6 )
+position = Vector2( 1, -27 )
 
 [node name="LegFire Position" type="Node2D" parent="."]
 position = Vector2( 8, 6 )
@@ -673,6 +674,7 @@ horizontal_speed = 1000.0
 script = ExtResource( 73 )
 max_shots = 3
 muzzle_color = 2
+muzzle_offset_x = -6.0
 weapon = ExtResource( 88 )
 
 [node name="CrystalBouncer" type="Node" parent="Shot"]
@@ -688,6 +690,7 @@ __meta__ = {
 "_editor_description_": ""
 }
 muzzle_color = 1
+muzzle_offset_x = -11.0
 weapon = ExtResource( 71 )
 
 [node name="FireDash" type="Node" parent="Shot"]

@@ -3,7 +3,7 @@ class_name ShoulderWeapon
 
 export var attack_duration := 0.45
 export var freeze_movement := true
-export var cooldown_time := 0.08
+export var cooldown_time := 0.11
 export var fire_frame := 0
 export var wait_for_animation := false
 export var ground_animation := "shot_strong"
@@ -54,10 +54,12 @@ func get_aim() -> int:
 	return 0
 
 func get_spawn_pos() -> Vector2:
-	if aim_dir < 0 and character.altfireup_position:
-		return character.altfireup_position.position
-	if aim_dir > 0 and character.altfiredown_position:
+	if aim_dir > 0:
+		return character.altfire_position.position
+	if aim_dir < 0 and character.altfiredown_position:
 		return character.altfiredown_position.position
+	if character.altfireup_position:
+		return character.altfireup_position.position
 	return character.altfire_position.position
 
 func position_shot(shot) -> void:
@@ -67,18 +69,18 @@ func position_shot(shot) -> void:
 	shot.projectile_setup(character.get_facing_direction(), get_spawn_pos())
 
 func get_attack_anim(on_floor : bool) -> String:
-	var anim = ground_animation
+	var anim = ground_up_animation
 	if not on_floor:
 		if aim_dir < 0:
-			anim = air_up_animation
-		elif aim_dir > 0:
 			anim = air_down_animation
-		else:
+		elif aim_dir > 0:
 			anim = air_animation
+		else:
+			anim = air_up_animation
 	elif aim_dir < 0:
-		anim = ground_up_animation
-	elif aim_dir > 0:
 		anim = ground_down_animation
+	elif aim_dir > 0:
+		anim = ground_animation
 	var frames = character.animatedSprite.frames
 	if frames.has_animation(anim):
 		return anim
@@ -97,10 +99,10 @@ func update_freeze(_delta : float, on_floor : bool) -> void:
 
 func get_muzzle_angle() -> float:
 	if aim_dir < 0:
-		return deg2rad(-45.0)
+		return deg2rad(-70.0)
 	elif aim_dir > 0:
-		return deg2rad(30.0)
-	return 0.0
+		return 0.0
+	return deg2rad(-45.0)
 
 func get_muzzle_pos() -> Vector2:
 	return get_spawn_pos()
@@ -123,17 +125,17 @@ func fire(_charge_level := 0) -> void:
 	last_frame = 0
 	has_fired = false
 	
-	var speed = anim_speed_scale * (1.1 if character.has_v_head else 1.0)
+	var speed = anim_speed_scale * (1.05 if character.has_v_head else 1.0)
 	attack_timer = attack_duration
 	if wait_for_animation:
 		var frames = character.animatedSprite.frames
 		var anim_dur = float(frames.get_frame_count(active_anim)) / (frames.get_animation_speed(active_anim) * speed)
 		attack_timer = max(attack_duration, anim_dur)
 	if character.has_v_head:
-		attack_timer = max(0.1, attack_timer - 0.1)
+		attack_timer = max(0.1, attack_timer - 0.05)
 	
 	is_attacking = true
-	cooldown_timer = max(0.0, cooldown_time - (0.1 if character.has_v_head else 0.0))
+	cooldown_timer = max(0.0, cooldown_time - (0.04 if character.has_v_head else 0.0))
 	if freeze_movement:
 		for move_name in interrupted_moves:
 			if character.is_executing(move_name):

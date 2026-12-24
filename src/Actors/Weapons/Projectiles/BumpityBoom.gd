@@ -8,7 +8,6 @@ var last_speed := Vector2.ZERO
 var last_pos := Vector2.ZERO
 var distance := 0.0
 var last_bounce := -1.0
-const destroyer := true
 
 onready var sound: AudioStreamPlayer2D = $sound
 onready var particles_2d: Particles2D = $particles2D

@@ -23,12 +23,19 @@ func equip(choice : X8TextureButton) -> bool:
 		if equipped_weapons["ArmWeapons"]:
 			equipped_weapons["ArmWeapons"].equip_on_player()
 		return false
+	if equipped_weapons[group.name] != choice:
+		clear_player_projectiles()
 	equipped_weapons[group.name] = choice
 	choice.equip_on_player()
 	for option in group.get_children():
 		if option != choice:
 			option.dim()
 	return true
+
+func clear_player_projectiles() -> void:
+	for p in get_tree().get_nodes_in_group("Player Projectile"):
+		if is_instance_valid(p) and p.has_method("destroy"):
+			p.destroy()
 
 func on_unlock_buttons() -> void:
 	call_deferred("give_focus_to_first_weapon")

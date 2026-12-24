@@ -23,22 +23,5 @@ func set_armor_texture(path : String) -> void:
 	if not tex:
 		visible = false
 		return
-	var new_frames = SpriteFrames.new()
-	new_frames.remove_animation("default")
-	for anim in base_pilot_frames.get_animation_names():
-		new_frames.add_animation(anim)
-		new_frames.set_animation_speed(anim, base_pilot_frames.get_animation_speed(anim))
-		new_frames.set_animation_loop(anim, base_pilot_frames.get_animation_loop(anim))
-		for i in range(base_pilot_frames.get_frame_count(anim)):
-			var frame_tex = base_pilot_frames.get_frame(anim, i)
-			if frame_tex is AtlasTexture:
-				var at = AtlasTexture.new()
-				at.atlas = tex
-				at.region = frame_tex.region
-				at.margin = frame_tex.margin
-				at.filter_clip = frame_tex.filter_clip
-				new_frames.add_frame(anim, at)
-			else:
-				new_frames.add_frame(anim, frame_tex)
-	frames = new_frames
+	frames = GameManager.player.get_node("Armor").make_frames(base_pilot_frames, tex)
 	visible = true

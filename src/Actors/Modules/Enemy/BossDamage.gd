@@ -81,7 +81,7 @@ func reduce_health(_damage, inflicter) -> void:
 	increment_pds(dmg_value)
 	if character.has_health() and GameManager.is_player_in_scene() and GameManager.player.has_v_arms:
 		if inflicter is FrontRunner or "OpticShield" in inflicter.name or "DarkArrow" in inflicter.name:
-			stun_enemy(0.1)
+			stun_enemy(0.25)
 
 func is_weakness(inflicter) -> bool:
 	for word in weakenesses:

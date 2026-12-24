@@ -10,6 +10,9 @@ onready var fire_loop: AudioStreamPlayer = $fire_loop
 func get_aim() -> int:
 	return 0
 
+func get_attack_anim(on_floor : bool) -> String:
+	return air_animation if not on_floor else ground_animation
+
 func get_spawn_pos() -> Vector2:
 	var pos = character.legfire_position.position
 	pos.x -= 4.0
