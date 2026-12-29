@@ -2,7 +2,7 @@ extends SimplePlayerProjectile
 
 export var explosion : PackedScene
 
-var speed := 280.0
+var speed := 255.0
 var max_distance := 230.0
 var start_x := 0.0
 var hit_target

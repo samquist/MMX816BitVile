@@ -20,7 +20,7 @@ script = ExtResource( 2 )
 damage = 5.0
 damage_to_bosses = 10.0
 damage_to_weakness = 15.0
-horizontal_velocity = 380.0
+horizontal_velocity = 408.0
 time_outside_screen = 0.3
 fire_sound = ExtResource( 3 )
 

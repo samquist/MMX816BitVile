@@ -116,7 +116,7 @@ func is_player(body) -> bool:
 	return body.is_in_group("Player") and not body.is_in_group("Props")
 
 func is_able_to_open_door(body) -> bool:
-	return not body.get_character().is_executing("Ride") and not body.get_character().is_executing("WeaponStasis") and\
+	return body.get_character().has_control() and not body.get_character().is_executing("Ride") and not body.get_character().is_executing("WeaponStasis") and\
 		   abs(body.global_position.x - global_position.x) <= 26 and state == "able to open"
 
 func explode(body):

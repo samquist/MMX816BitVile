@@ -18,7 +18,7 @@ conflicting_moves = [ "Death", "Nothing" ]
 actions = [ "Event" ]
 start_event = "jump"
 force_start = true
-damage_value = 5
+damage_value = 3
 
 [node name="shield_effect" type="AnimatedSprite" parent="."]
 visible = false

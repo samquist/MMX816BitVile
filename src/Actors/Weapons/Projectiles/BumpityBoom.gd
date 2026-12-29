@@ -16,7 +16,7 @@ func _Setup() -> void:
 		set_horizontal_speed(cos(rad) * 260.0 * get_facing_direction())
 		set_vertical_speed(sin(rad) * 260.0)
 	else:
-		set_horizontal_speed(210.0 * get_facing_direction())
+		set_horizontal_speed(204.0 * get_facing_direction())
 		set_vertical_speed(-15.0)
 	last_speed = Vector2(get_horizontal_speed(), get_vertical_speed())
 	set_rotation(last_speed.angle())
