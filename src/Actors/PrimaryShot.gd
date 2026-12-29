@@ -202,18 +202,10 @@ func unlock_weapon(collectible : String) -> void:
 				child.active = true
 
 func _on_add_to_ammo_reserve(amount) -> void:
-	var lowest_ammo_weapon
-
 	for weapon in weapons:
-		if weapon is BossWeapon:
-			if lowest_ammo_weapon:
-				if weapon.current_ammo < lowest_ammo_weapon.current_ammo:
-					lowest_ammo_weapon = weapon
-			else:
-				if weapon.current_ammo < 28:
-					lowest_ammo_weapon = weapon
-	
-	if lowest_ammo_weapon:
-		lowest_ammo_weapon.increase_ammo(amount)
-		if lowest_ammo_weapon != current_weapon:
+		if weapon.name in ["GigaCrash", "XDrive"] and weapon.active and weapon.current_ammo < weapon.max_ammo:
+			if "buffed" in weapon and weapon.buffed:
+				continue
+			weapon.current_ammo = clamp(weapon.current_ammo + amount, 0.0, weapon.max_ammo)
 			chargesound.play()
+			return

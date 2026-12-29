@@ -5,7 +5,7 @@ onready var return_sound: AudioStreamPlayer2D = $return_sound
 
 var speed := 330.0
 var return_speed := 290.0
-var max_distance := 160.0
+var max_distance := 130.0
 var start_x := 0.0
 var returning := false
 var hit_once := false
@@ -19,7 +19,8 @@ func _Setup() -> void:
 
 func _Update(delta) -> void:
 	if not returning:
-		if abs(global_position.x - start_x) >= max_distance or has_hit_scenery():
+		var origin_x = creator.global_position.x if is_instance_valid(creator) else start_x
+		if abs(global_position.x - origin_x) >= max_distance or has_hit_scenery():
 			return_sound.play()
 			return_to_player()
 		return

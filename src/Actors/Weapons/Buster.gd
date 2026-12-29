@@ -2,7 +2,7 @@ extends Weapon
 class_name Buster
 
 export var auto_fire_interval := 0.11
-export var shot_lifetime := 0.26
+export var shot_range := 100.0
 var fire_cooldown := 0.0
 
 func _ready() -> void:
@@ -20,14 +20,15 @@ func on_lemon_shot_created(emitter, shot):
 func fire(_charge_level := 0) -> void:
 	if is_cooling_down():
 		return
-	fire_cooldown = auto_fire_interval * (0.93 if character.has_v_head else 1.0)
+	fire_cooldown = auto_fire_interval * (0.95 if character.has_v_head else 1.0)
 	.fire(0)
 
 func add_projectile_to_scene(charge_level) -> void:
 	var shot = .add_projectile_to_scene(charge_level)
 	character.spawn_muzzle_flash(0, character.shot_position.position)
-	if shot_lifetime > 0.0:
-		shot.max_lifetime = shot_lifetime
+	if shot_range > 0.0:
+		shot.max_range = shot_range
+		shot.owner_node = character
 	shot.get_node("particles2D").emitting = false
 	shot.get_node("particles2D").visible = false
 	if charge_level < 1:

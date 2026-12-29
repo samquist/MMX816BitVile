@@ -158,7 +158,6 @@ func _physics_process(delta: float) -> void:
 	calculate_dps(delta)
 	if stun_timer > 0.0:
 		stun_timer -= delta
-		i_timer = 0.01
 		if stun_timer <= 0.0 or not character.has_health():
 			end_stun()
 	elif stun_cooldown > 0.0:

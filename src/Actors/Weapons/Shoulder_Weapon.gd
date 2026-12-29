@@ -3,7 +3,7 @@ class_name ShoulderWeapon
 
 export var attack_duration := 0.45
 export var freeze_movement := true
-export var cooldown_time := 0.11
+export var cooldown_time := 0.14
 export var fire_frame := 0
 export var wait_for_animation := false
 export var ground_animation := "shot_strong"
@@ -125,17 +125,17 @@ func fire(_charge_level := 0) -> void:
 	last_frame = 0
 	has_fired = false
 	
-	var speed = anim_speed_scale * (1.05 if character.has_v_head else 1.0)
+	var speed = anim_speed_scale * (1.03 if character.has_v_head else 1.0)
 	attack_timer = attack_duration
 	if wait_for_animation:
 		var frames = character.animatedSprite.frames
 		var anim_dur = float(frames.get_frame_count(active_anim)) / (frames.get_animation_speed(active_anim) * speed)
 		attack_timer = max(attack_duration, anim_dur)
 	if character.has_v_head:
-		attack_timer = max(0.1, attack_timer - 0.05)
+		attack_timer = max(0.1, attack_timer - 0.03)
 	
 	is_attacking = true
-	cooldown_timer = max(0.0, cooldown_time - (0.04 if character.has_v_head else 0.0))
+	cooldown_timer = max(0.0, cooldown_time - (0.02 if character.has_v_head else 0.0))
 	if freeze_movement:
 		for move_name in interrupted_moves:
 			if character.is_executing(move_name):

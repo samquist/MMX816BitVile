@@ -134,7 +134,7 @@ func check_dash_ram() -> bool:
 	for enemy in get_tree().get_nodes_in_group("Enemies"):
 		if is_instance_valid(enemy) and enemy is EnemyDamage and enemy.active and enemy.character.has_health():
 			if abs(enemy.global_position.x - character.global_position.x) < 18.0 and abs(enemy.global_position.y - character.global_position.y) < 20.0:
-				enemy.damage(3.0, character)
+				enemy.damage(5.0, character)
 				ram_sound.play()
 				character.set_invulnerability(0.25)
 				if enemy.character.has_health():

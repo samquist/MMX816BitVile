@@ -139,7 +139,7 @@ HERMESHEAD_DISC,Fire rate increase.,Carregamento de tiro mais rápido.,Carga má
 HERMESBODY_NAME,Body Parts V,Body Parts H,Parte de Cuerpo V,Petcholas H
 HERMESBODY_DISC,Attacks heal damage taken.,Acertar Buster cura dano tomado.,Los golpes del Buster curan el daño recibido.,Acertar Buster cura dano tomado.
 HERMESARMS_NAME,Arm Parts V,Buster Parts H,Partes de Buster V,Berro H
-HERMESARMS_DISC,Shoulder weapons paralyze.,Tiros de Arma não gastam munição.,Los disparos de armas especiales no consumen munición.,Tiros de Arma não gastam munição.
+HERMESARMS_DISC,Shoulder wpns paralyze.,Tiros de Arma não gastam munição.,Los disparos de armas especiales no consumen munición.,Tiros de Arma não gastam munição.
 HERMESLEGS_NAME,Foot Parts V,Foot Parts H,Parte de Botas V,Saltos H
 HERMESLEGS_DISC,Can double jump and air dash.,Dash no chão é imune a dano.,Permite un doble salto y dash aéreo,Dash no chão é imune a dano.
 ,,,,
@@ -268,7 +268,7 @@ SUNFLOWER5,Aren't you at least curious what we're up to?,"Talvez nós não sejam
 SUNFLOWER6,Not in the slightest. I just want to crush you!,Ninguém tem o direito de deter os nossos planos!,Ni en lo más mínimo. ¡Solamente quiero destruirte!,"Mas se funciona, né? Fazer o quê. Segue o baile..."
 SUNFLOWER7,Ah ha ha! You're as crazy as they say. Let's dance!,,¡Jajaja! Estás tan loco como dicen... ¡Empecemos!,
 ,,,,
-TRILOBYTE1,"Vile...? No, you're not green. Who the hell are you?",Você está ciente que o minério que extraimos aqui é usado no desenvolvimento espacial?,"Vile..? No, no eres verde. ¿Quien demonios eres?","Olá, eu sou um besouro."
+TRILOBYTE1,"Vile...? No, you're not him. Who the hell are you?",Você está ciente que o minério que extraimos aqui é usado no desenvolvimento espacial?,"Vile..? No, no eres verde. ¿Quien demonios eres?","Olá, eu sou um besouro."
 TRILOBYTE2,Heh. I'm the real Vile. That copycat's stealing my look.,"Estou. Me diga, o que Sigma quer com esses minérios?",Ja. Soy el verdadero Vile. Esa copia ha robado mi estilo.,"Me diga, o que Sigma quer com esses minérios?"
 TRILOBYTE3,"If Sigma had wanted a geriatric jabroni, he would have asked. Get lost!","Tsk. Mesmo que eu explicasse, duvido que um Caçador desmiolado como você conseguisse entender.","Si Sigma hubiera querido a un vejestorio imbecil, entonces lo habría pedido. ¡Piérdete!","Eu não sei, eu sou um besouro."
 TRILOBYTE4,So Sigma's behind this after all... I'll make him regret forgetting me!,Eu vou enterrar essa sua carcaça bem aqui!,"Así que, al final Sigma está detrás de todo... ¡Voy a hacerlo arrepentirse de haberme olvidado!",Um dia quero aprender a rolar bosta como o meu primo.

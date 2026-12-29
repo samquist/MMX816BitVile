@@ -41,6 +41,10 @@ func _OnDeflect() -> void:
 	if not ending:
 		split(Vector2(-facing_direction, 0), null)
 
+func _OnScreenExit() -> void:
+	if not ending:
+		destroy()
+
 func split(normal : Vector2, ignored_target) -> void:
 	if ending:
 		return

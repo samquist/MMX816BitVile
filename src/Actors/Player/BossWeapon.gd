@@ -38,7 +38,7 @@ func start_cooldown() -> void:
 		cooldown.kill()
 	var cd = weapon.cooldown
 	if character.has_v_head:
-		cd = max(0.05, cd - 0.06)
+		cd = max(0.05, cd - 0.04)
 	timer = cd
 	Log("Setting cooldown to " + str(cd))
 	cooldown = create_tween()

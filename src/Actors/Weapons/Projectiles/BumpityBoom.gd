@@ -5,15 +5,12 @@ export var explosion : PackedScene
 
 var fired_from_air := false
 var last_speed := Vector2.ZERO
-var last_pos := Vector2.ZERO
-var distance := 0.0
-var last_bounce := -1.0
+var bounced := false
 
 onready var sound: AudioStreamPlayer2D = $sound
 onready var particles_2d: Particles2D = $particles2D
 
 func _Setup() -> void:
-	last_pos = global_position
 	if fired_from_air:
 		var rad = deg2rad(70.0)
 		set_horizontal_speed(cos(rad) * 260.0 * get_facing_direction())
@@ -30,19 +27,14 @@ func set_direction(new_direction) -> void:
 
 func _Update(delta) -> void:
 	if not ending:
-		distance += global_position.distance_to(last_pos)
-		last_pos = global_position
 		process_gravity(delta, 900.0)
 		if has_hit_scenery():
-			if fired_from_air or (is_on_floor() and is_on_wall()):
+			if fired_from_air or is_on_wall() or is_on_ceiling() or bounced or timer > 0.25:
 				explode()
 				return
+			bounced = true
 			bounce()
-		var limit = 140.0 if fired_from_air else 95.0
 		var vel = Vector2(get_horizontal_speed(), get_vertical_speed())
-		if distance >= limit or timer >= 0.85 or (timer > 0.1 and vel.length() < 25.0):
-			explode()
-			return
 		set_rotation(vel.angle())
 		last_speed = vel
 	
@@ -50,16 +42,15 @@ func _Update(delta) -> void:
 		destroy()
 
 func bounce() -> void:
-	if timer > last_bounce + 0.02 and get_slide_count() > 0:
+	if get_slide_count() > 0:
 		var normal = get_slide_collision(0).normal
-		var bounced = last_speed.bounce(normal)
+		var bounce_vel = last_speed.bounce(normal)
 		if abs(normal.y) > 0.5:
-			set_vertical_speed(bounced.y * 0.72)
+			set_vertical_speed(bounce_vel.y * 0.72)
 			set_horizontal_speed(last_speed.x * 0.92)
 		else:
-			set_horizontal_speed(bounced.x * 0.72)
-			set_vertical_speed(bounced.y * 0.72)
-		last_bounce = timer
+			set_horizontal_speed(bounce_vel.x * 0.72)
+			set_vertical_speed(bounce_vel.y * 0.72)
 		sound.play_rp()
 
 func _OnDeflect() -> void:

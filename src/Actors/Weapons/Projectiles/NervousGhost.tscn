@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=2]
+[gd_scene load_steps=12 format=2]
 
 [ext_resource path="res://src/Actors/Weapons/Projectiles/NervousGhost.gd" type="Script" id=1]
 [ext_resource path="res://src/Actors/Enemies/LaserLine/laser_line1.png" type="Texture" id=2]
@@ -7,6 +7,7 @@
 [ext_resource path="res://src/Actors/Enemies/LaserLine/laser_line.res" type="SpriteFrames" id=5]
 [ext_resource path="res://src/Sounds/NervousGhost.wav" type="AudioStream" id=7]
 [ext_resource path="res://src/Levels/Primrose/rotation_disabler.gd" type="Script" id=8]
+[ext_resource path="res://src/Levels/PitchBlack/light.png" type="Texture" id=9]
 
 [sub_resource type="RectangleShape2D" id=1]
 resource_local_to_scene = true
@@ -55,6 +56,14 @@ animation = "end"
 playing = true
 flip_h = true
 
+[node name="light_start" type="Light2D" parent="start"]
+scale = Vector2( 2.0, 2.0 )
+texture = ExtResource( 9 )
+color = Color( 0.75, 1, 0.2, 1 )
+energy = 0.6
+range_layer_min = -2
+range_layer_max = -1
+
 [node name="collision" type="AnimatedSprite" parent="."]
 visible = false
 material = SubResource( 3 )
@@ -62,6 +71,14 @@ z_index = 1
 frames = ExtResource( 5 )
 animation = "end"
 playing = true
+
+[node name="light_end" type="Light2D" parent="collision"]
+scale = Vector2( 2.0, 2.0 )
+texture = ExtResource( 9 )
+color = Color( 0.75, 1, 0.2, 1 )
+energy = 0.6
+range_layer_min = -2
+range_layer_max = -1
 
 [node name="collisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource( 1 )

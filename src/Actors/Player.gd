@@ -255,7 +255,7 @@ func equip_weapon(collectible : String) -> void:
 		update_defense()
 	elif collectible == "manowar_weapon" and not has_speed_devil:
 		has_speed_devil = true
-		get_node("Walk").horizontal_velocity *= 1.15
+		get_node("Walk").horizontal_velocity *= 1.1
 	
 func get_current_weapon():
 	return get_node("Shot").current_weapon

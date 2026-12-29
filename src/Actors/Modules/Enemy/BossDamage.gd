@@ -177,7 +177,7 @@ func should_ignore_damage (inflicter) -> bool:
 	if only_on_screen and not GameManager.is_on_screen(character.global_position):
 		return true
 	if ignore_nearby_hits and character.has_shield():
-		if inflicter.is_in_group("Props") or "bypass_shield" in inflicter:
+		if inflicter.is_in_group("Props") or "bypass_shield" in inflicter or ("SqueezeBomb" in inflicter.name and "Trilobyte" in character.name):
 			#print("BYPASS SHIELD DETECTED")
 			return false
 		return true

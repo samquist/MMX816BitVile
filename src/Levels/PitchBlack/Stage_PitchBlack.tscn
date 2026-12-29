@@ -6019,6 +6019,9 @@ position = Vector2( 4344, 1848 )
 [node name="BreakBox" parent="Scenery/canvasLayer/Boxes" instance=ExtResource( 58 )]
 position = Vector2( -616, 632 )
 
+[node name="BreakBox10" parent="Scenery/canvasLayer/Boxes" instance=ExtResource( 58 )]
+position = Vector2( -2232, 358 )
+
 [node name="BreakBox2" parent="Scenery/canvasLayer/Boxes" instance=ExtResource( 58 )]
 position = Vector2( -344, 632 )
 
@@ -6044,7 +6047,7 @@ position = Vector2( 4296, 1848 )
 position = Vector2( 5016, 1848 )
 
 [node name="PowerGenerator" parent="Scenery/canvasLayer" instance=ExtResource( 48 )]
-position = Vector2( -2278, 367 )
+position = Vector2( -2279.58, 367 )
 
 [node name="Fans" type="Node2D" parent="Scenery/canvasLayer"]
 position = Vector2( 0, 5 )
@@ -6429,7 +6432,7 @@ armor_part = "hermes_body"
 dialogue = ExtResource( 26 )
 
 [node name="animatedSprite" parent="Objects/Capsule" index="1"]
-frame = 10
+frame = 15
 
 [node name="collisionShape2D" parent="Objects/Capsule/area2D" index="0"]
 shape = SubResource( 49 )

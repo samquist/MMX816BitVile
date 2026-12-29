@@ -617,7 +617,7 @@ invulnerability_time = 1.75
 
 [node name="audioStreamPlayer" type="AudioStreamPlayer" parent="Damage"]
 pause_mode = 2
-volume_db = 10.0
+volume_db = 2.0
 bus = "SFX"
 
 [node name="sparks" type="AnimatedSprite" parent="Damage"]
@@ -864,7 +864,7 @@ weapon = ExtResource( 90 )
 [node name="MaroonedTomahawk" parent="AltFire" instance=ExtResource( 21 )]
 active = false
 shots = [ ExtResource( 126 ) ]
-max_shots_alive = 1
+max_shots_alive = 5
 max_charged_shots_alive = 0
 muzzle_color = 3
 weapon = ExtResource( 74 )
@@ -883,10 +883,11 @@ muzzle_color = 0
 active = false
 shots = [ ExtResource( 124 ) ]
 attack_duration = 0.0
-cooldown_time = 0.06
+cooldown_time = 0.22
 anim_speed_scale = 1.25
 muzzle_color = 4
 weapon = ExtResource( 99 )
+air_recoil_velocity = -180.0
 fire_sound = ExtResource( 125 )
 
 [node name="WildHorseKick" parent="LegFire" instance=ExtResource( 127 )]

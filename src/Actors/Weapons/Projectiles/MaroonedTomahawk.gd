@@ -100,6 +100,10 @@ func get_facing_direction() -> int:
 func hit(target) -> void:
 	if not active:
 		return
+	if timer < 0.32:
+		target_pos = position
+		timer = 0.32
+		scale = Vector2.ONE
 	if targets.empty() and shields.empty():
 		tick_timer = 0.0
 	if not target in targets:
