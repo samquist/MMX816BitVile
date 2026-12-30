@@ -28,7 +28,7 @@ func display():
 
 
 func _on_OptionsMenu_initialize() -> void:
-	if not OS.has_feature("editor"): 
+	if not OS.is_debug_build(): 
 		print("Debug options: ................. initialize")
 		get_parent().visible = GameManager.debug_enabled
 		if not GameManager.debug_enabled:

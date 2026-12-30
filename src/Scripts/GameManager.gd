@@ -569,7 +569,7 @@ func fill_subtanks() -> void:
 var used_cheats := false
 
 func is_cheating() -> bool:
-	if OS.has_feature("editor"):
+	if OS.is_debug_build():
 		return false
 	return used_cheats
 

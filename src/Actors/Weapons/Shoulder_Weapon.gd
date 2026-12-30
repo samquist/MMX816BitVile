@@ -3,7 +3,7 @@ class_name ShoulderWeapon
 
 export var attack_duration := 0.45
 export var freeze_movement := true
-export var cooldown_time := 0.14
+export var cooldown_time := 0.27
 export var fire_frame := 0
 export var wait_for_animation := false
 export var ground_animation := "shot_strong"

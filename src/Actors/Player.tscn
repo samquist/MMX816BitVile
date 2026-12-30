@@ -877,13 +877,14 @@ normal_sprites = ExtResource( 1 )
 arm_pointing_sprites = ExtResource( 10 )
 
 [node name="BumpityBoom" parent="LegFire" instance=ExtResource( 122 )]
+cooldown_time = 0.35
 muzzle_color = 0
 
 [node name="PeaceOutRoller" parent="LegFire" instance=ExtResource( 122 )]
 active = false
 shots = [ ExtResource( 124 ) ]
 attack_duration = 0.0
-cooldown_time = 0.22
+cooldown_time = 0.32
 anim_speed_scale = 1.25
 muzzle_color = 4
 weapon = ExtResource( 99 )

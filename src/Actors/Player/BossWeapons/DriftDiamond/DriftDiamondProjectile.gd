@@ -5,7 +5,7 @@ onready var return_sound: AudioStreamPlayer2D = $return_sound
 
 var speed := 330.0
 var return_speed := 290.0
-var max_distance := 130.0
+var max_distance := 140.0
 var start_x := 0.0
 var returning := false
 var hit_once := false

@@ -70,6 +70,8 @@ func reduce_health(_damage, inflicter) -> void:
 	else:
 		if is_resistance(inflicter):
 			dmg_value *= 0.75
+		if "Manowar" in character.name and (inflicter is FrontRunner or "OpticShield" in inflicter.name or "DarkArrow" in inflicter.name):
+			dmg_value = 1
 		character.reduce_health(dmg_value)
 		if inflicter is Lemon and not inflicter is FrontRunner:
 			invulnerability_time = 0.7

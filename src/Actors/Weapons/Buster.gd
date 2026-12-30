@@ -1,8 +1,8 @@
 extends Weapon
 class_name Buster
 
-export var auto_fire_interval := 0.117
-export var shot_range := 100.0
+export var auto_fire_interval := 0.12
+export var shot_range := 200.0
 var fire_cooldown := 0.0
 
 func _ready() -> void:

@@ -35,7 +35,7 @@ func _physics_process(delta: float) -> void:
 			_on_reset_checkpoint_pressed()
 
 func show_cheats():
-	if GameManager.debug_enabled or OS.has_feature("editor"):
+	if GameManager.debug_enabled or OS.is_debug_build():
 		if Configurations.get("ShowDebug"):
 			visible = true
 
