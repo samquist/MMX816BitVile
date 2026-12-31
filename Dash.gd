@@ -67,7 +67,7 @@ func _Update(_delta: float) -> void:
 		character.set_horizontal_speed(recoil_speed)
 		if character.animatedSprite.frames.has_animation("damage_resist"):
 			character.animatedSprite.animation = "damage_resist"
-			character.animatedSprite.frame = 2
+			character.animatedSprite.frame = 9
 			character.animatedSprite.playing = false
 		if recoil_timer <= 0.0:
 			EndAbility()
@@ -127,17 +127,31 @@ func _Interrupt():
 	invulnerable(false)
 	._Interrupt()
 
+var damage_to_bosses := 2.0
+
+func get_facing_direction() -> int:
+	return character.get_facing_direction()
+
 func check_dash_ram() -> bool:
 	if not ("has_mkii_arms" in character and character.has_mkii_arms):
 		return false
 	character.set_invulnerability(0.05)
-	for enemy in get_tree().get_nodes_in_group("Enemies"):
-		if is_instance_valid(enemy) and enemy is EnemyDamage and enemy.active and enemy.character.has_health():
-			if abs(enemy.global_position.x - character.global_position.x) < 18.0 and abs(enemy.global_position.y - character.global_position.y) < 20.0:
-				enemy.damage(5.0, character)
+	for node in get_tree().get_nodes_in_group("Enemies"):
+		if not is_instance_valid(node):
+			continue
+		var dmg = node if node is EnemyDamage else node.get_node_or_null("Damage")
+		if dmg and dmg is EnemyDamage and dmg.active and dmg.character.has_health():
+			var hit_area = dmg.custom_hitbox if ("custom_hitbox" in dmg and dmg.custom_hitbox) else dmg.area2D
+			var hit = false
+			if hit_area and hit_area.overlaps_body(character):
+				hit = true
+			elif abs(dmg.character.global_position.x - character.global_position.x) < 22.0 and abs(dmg.character.global_position.y - character.global_position.y) < 22.0:
+				hit = true
+			if hit:
+				dmg.damage(5.0, self)
 				ram_sound.play()
 				character.set_invulnerability(0.25)
-				if enemy.character.has_health():
+				if dmg.character.has_health():
 					start_recoil()
 					return true
 	return false
@@ -150,7 +164,7 @@ func start_recoil() -> void:
 	character.set_vertical_speed(-280.0, false)
 	if character.animatedSprite.frames.has_animation("damage_resist"):
 		character.animatedSprite.animation = "damage_resist"
-		character.animatedSprite.frame = 2
+		character.animatedSprite.frame = 9
 		character.animatedSprite.playing = false
 	if recoil_tween:
 		recoil_tween.kill()

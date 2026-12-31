@@ -65,11 +65,12 @@ func update_armor_palette() -> void:
 		swap_pal = load(sprite_dir + "x_v_palette.png")
 	elif full == "icarus":
 		swap_pal = load(sprite_dir + "x_mkii_palette.png")
-	var mat = playerSprite.material
-	if mat:
-		mat.set_shader_param("base_palette", base_pal)
-		mat.set_shader_param("swap_palette", swap_pal if swap_pal else base_pal)
-		mat.set_shader_param("use_palette_swap", swap_pal != null)
+	var all_sprites = [playerSprite] + layers
+	for sprite in all_sprites:
+		if sprite.material:
+			sprite.material.set_shader_param("base_palette", base_pal)
+			sprite.material.set_shader_param("swap_palette", swap_pal if swap_pal else base_pal)
+			sprite.material.set_shader_param("use_palette_swap", swap_pal != null)
 
 func display(part_name : String) -> void:
 	if part_name == "hermes_body":

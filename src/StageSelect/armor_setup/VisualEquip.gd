@@ -8,6 +8,9 @@ onready var menu: CanvasLayer = $"../../../../.."
 
 var current_armor : Array
 
+const palette_shader = preload("res://src/Actors/vile_palette_shader.shader")
+const sprite_dir = "res://src/Actors/Player/x_sprites/"
+
 signal unlocked_hermes
 signal unlocked_icarus
 
@@ -60,6 +63,26 @@ func emit_current_set_signals():
 	if parts == 4: Event.emit_signal("full_hermes")
 	elif parts == -4: Event.emit_signal("full_icarus")
 	else: Event.emit_signal("mixed_set")
+	update_armor_palette(parts)
+
+func update_armor_palette(parts : int) -> void:
+	if not armor or armor.get_child_count() == 0:
+		return
+	var mat = armor.get_child(0).material
+	if not (mat is ShaderMaterial and mat.shader == palette_shader):
+		mat = ShaderMaterial.new()
+		mat.shader = palette_shader
+		for kid in armor.get_children():
+			kid.material = mat
+	var base_pal = load(sprite_dir + "x_base_palette.png")
+	var swap_pal = null
+	if parts == 4:
+		swap_pal = load(sprite_dir + "x_v_palette.png")
+	elif parts == -4:
+		swap_pal = load(sprite_dir + "x_mkii_palette.png")
+	mat.set_shader_param("base_palette", base_pal)
+	mat.set_shader_param("swap_palette", swap_pal if swap_pal else base_pal)
+	mat.set_shader_param("use_palette_swap", swap_pal != null)
 	
 
 func get_collected_armor_pieces() -> Array:

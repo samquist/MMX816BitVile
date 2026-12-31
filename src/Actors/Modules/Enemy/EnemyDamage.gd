@@ -17,7 +17,7 @@ var damage_reduction := 1.0
 
 export var max_flash_time := 0.035
 var i_timer := 0.0 #independent timer
-const stun_spark_frames = preload("res://src/Effects/Textures/boss_intro_sparks.res")
+const stun_spark_frames = preload("res://src/Actors/Weapons/Projectiles/v_paralysis.tres")
 var stun_timer := 0.0
 var stun_cooldown := 0.0
 var stun_vfx : AnimatedSprite
@@ -103,7 +103,7 @@ func reduce_health(damage, inflicter) -> void:
 		character.set_invulnerability(0.11)
 	if character.has_health() and GameManager.is_player_in_scene() and GameManager.player.has_v_arms:
 		if inflicter is FrontRunner or "OpticShield" in inflicter.name or "DarkArrow" in inflicter.name:
-			stun_enemy(0.35)
+			stun_enemy(0.45)
 
 func stun_enemy(duration : float) -> void:
 	if stun_timer > 0.0 or stun_cooldown > 0.0:
@@ -115,16 +115,19 @@ func stun_enemy(duration : float) -> void:
 		stun_vfx = AnimatedSprite.new()
 		stun_vfx.frames = stun_spark_frames
 		stun_vfx.z_index = 10
-		add_child(stun_vfx)
+		character.add_child(stun_vfx)
+	stun_vfx.position = animatedSprite.position
+	stun_vfx.frame = 0
 	stun_vfx.visible = true
-	stun_vfx.playing = true
+	stun_vfx.play("default")
 
 func end_stun() -> void:
 	stun_timer = 0.0
-	stun_cooldown = 0.4
+	stun_cooldown = 1.0
 	character.set_physics_process(true)
 	animatedSprite.playing = true
 	if stun_vfx:
+		stun_vfx.stop()
 		stun_vfx.visible = false
 
 func should_call_hit(inflicter) -> bool:

@@ -37,14 +37,13 @@ void fragment() {
 	vec3 col = tex.rgb;
 
 	if (use_palette_swap) {
-		ivec2 psize = textureSize(base_palette, 0);
 		bool swapped = false;
 		for (int y = 0; y < 2; y++) {
 			for (int x = 0; x < 9; x++) {
-				if (!swapped && x < psize.x && y < psize.y) {
-					vec2 puv = (vec2(float(x), float(y)) + vec2(0.5)) / vec2(psize);
+				if (!swapped) {
+					vec2 puv = (vec2(float(x), float(y)) + vec2(0.5)) / vec2(9.0, 2.0);
 					vec4 bcol = texture(base_palette, puv);
-					if (bcol.a > 0.5 && distance(col, bcol.rgb) < 0.02) {
+					if (bcol.a > 0.5 && distance(col, bcol.rgb) < 0.025) {
 						col = texture(swap_palette, puv).rgb;
 						swapped = true;
 					}
@@ -53,9 +52,6 @@ void fragment() {
 		}
 	}
 
-	if (Alert > 0.5 && mod(TIME * 120.0, 2.0) >= 1.0) {
-		col = mix(col, vec3(1.0, 0.2, 0.2), 0.5);
-	}
 	if (Charge > 0.3 && sin(TIME * 120.0) > 0.0) {
 		col = mix(col, Color.rgb, 0.5);
 	}
