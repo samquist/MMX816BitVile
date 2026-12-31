@@ -117,7 +117,7 @@ func spawn_projectile() -> void:
 	Event.emit_signal("shot", self)
 
 func fire(_charge_level := 0) -> void:
-	if is_cooling_down() or shots.empty():
+	if is_cooling_down() or shots.empty() or not character.has_control():
 		return
 	aim_dir = get_aim()
 	was_on_floor = character.is_on_floor()
@@ -174,7 +174,7 @@ func cancel_attack() -> void:
 
 func _physics_process(delta : float) -> void:
 	if is_attacking:
-		if not character.has_health() or character.is_executing_either(blocking_states):
+		if not character.has_health() or not character.has_control() or character.is_executing_either(blocking_states):
 			cancel_attack()
 			return
 		var on_floor = character.is_on_floor()

@@ -54,6 +54,22 @@ func _ready() -> void:
 		sprite.playing = false
 		sprite.visible = false
 	set_layer(gun_sprite, gun_texture)
+	character.listen("equipped_armor", self, "update_armor_palette")
+	update_armor_palette()
+
+func update_armor_palette() -> void:
+	var full = character.is_full_armor()
+	var base_pal = load(sprite_dir + "x_base_palette.png")
+	var swap_pal = null
+	if full == "hermes":
+		swap_pal = load(sprite_dir + "x_v_palette.png")
+	elif full == "icarus":
+		swap_pal = load(sprite_dir + "x_mkii_palette.png")
+	var mat = playerSprite.material
+	if mat:
+		mat.set_shader_param("base_palette", base_pal)
+		mat.set_shader_param("swap_palette", swap_pal if swap_pal else base_pal)
+		mat.set_shader_param("use_palette_swap", swap_pal != null)
 
 func display(part_name : String) -> void:
 	if part_name == "hermes_body":

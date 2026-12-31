@@ -316,7 +316,6 @@ frames = ExtResource( 1 )
 animation = "idle"
 
 [node name="gun" type="AnimatedSprite" parent="animatedSprite"]
-show_behind_parent = true
 material = ExtResource( 53 )
 frames = ExtResource( 1 )
 animation = "idle"

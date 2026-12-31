@@ -6,4 +6,4 @@
 
 [resource]
 script = ExtResource( 1 )
-dialog = [ ExtResource( 2 ), "ENDING1-2", "ENDING1-3", "ENDING1-4", "ENDING1-5", ExtResource( 3 ), "ENDING1-6", ExtResource( 2 ), "ENDING1-7" ]
+dialog = [ ExtResource( 2 ), "ENDING1-2", "ENDING1-3", "ENDING1-4", "ENDING1-5", ExtResource( 3 ), "ENDING1-6", "ENDING1-7", ExtResource( 2 ), "ENDING1-8" ]
