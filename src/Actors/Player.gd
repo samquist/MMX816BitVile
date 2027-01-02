@@ -40,8 +40,14 @@ func deactivate():
 	stop_listening_to_inputs()
 	stop_charge()
 	stop_shot()
+	stop_alt_fire()
 	Log ("not active")
 	
+func stop_alt_fire() -> void:
+	for ability in [altfire_ability, legfire_ability]:
+		if ability and ability.current_weapon is ShoulderWeapon:
+			ability.current_weapon.end_for_cutscene()
+
 func activate():
 	if is_colliding():
 		reactivate_charge()

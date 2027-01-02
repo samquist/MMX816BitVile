@@ -32,7 +32,8 @@ var has_fired := false
 func _ready() -> void:
 	Event.listen("damage",self,"cancel_attack")
 	Event.listen("player_death",self,"cancel_attack")
-	character.listen("cutscene_deactivate",self,"cancel_attack")
+	character.listen("cutscene_deactivate",self,"end_for_cutscene")
+	Event.listen("enemy_kill",self,"on_enemy_kill")
 	character.listen("received_damage",self,"cancel_attack")
 
 func has_ammo() -> bool:
@@ -165,6 +166,27 @@ func finish_attack() -> void:
 		if fall:
 			fall.changed_animation = true
 
+func on_enemy_kill(enemy) -> void:
+	# bosses send the string "boss", regular enemies send themselves
+	if typeof(enemy) == TYPE_STRING and enemy == "boss":
+		end_for_cutscene()
+
+func end_for_cutscene() -> void:
+	if not is_attacking:
+		return
+	cancel_attack()
+	reset_pose()
+
+func reset_pose() -> void:
+	if not character.has_health() or character.is_executing_either(blocking_states):
+		return
+	character.animatedSprite.speed_scale = 1.0
+	character.animatedSprite.playing = true
+	if character.is_on_floor():
+		character.play_animation("weak" if character.is_low_health() else "idle")
+	else:
+		character.play_animation("fall", air_end_fall_frame)
+
 func cancel_attack() -> void:
 	is_attacking = false
 	attack_timer = 0.0
@@ -176,6 +198,7 @@ func _physics_process(delta : float) -> void:
 	if is_attacking:
 		if not character.has_health() or not character.has_control() or character.is_executing_either(blocking_states):
 			cancel_attack()
+			reset_pose()
 			return
 		var on_floor = character.is_on_floor()
 		if not was_on_floor and on_floor:
