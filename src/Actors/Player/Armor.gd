@@ -14,6 +14,8 @@ export var icarus_arms_texture : Texture
 export var hermes_legs_texture : Texture
 export var icarus_legs_texture : Texture
 
+export var show_armor_sprites := false
+
 const sprite_dir = "res://src/Actors/Player/x_sprites/"
 
 var base_frames : SpriteFrames
@@ -73,6 +75,8 @@ func update_armor_palette() -> void:
 			sprite.material.set_shader_param("use_palette_swap", swap_pal != null)
 
 func display(part_name : String) -> void:
+	if not show_armor_sprites:
+		return
 	if part_name == "hermes_body":
 		set_layer(gun_sprite, hermes_gun_texture)
 		set_layer(body_sprite, hermes_body_texture)

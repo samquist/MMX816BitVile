@@ -7,6 +7,9 @@ func _ready() -> void:
 	visible = false
 
 func _on_signal() -> void:
+	if not GameManager.player.get_node("Armor").show_armor_sprites:
+		visible = false
+		return
 	var part = name.replace("_armor", "")
 	var file_part = "chest" if part == "body" else part
 	for piece in GameManager.player.current_armor:
