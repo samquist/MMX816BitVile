@@ -134,7 +134,9 @@ func end_all_abilities() -> void:
 func should_play_song() -> bool:
 	if song_loop and GameManager.music_player:
 		return not GameManager.music_player.is_playing_boss_song() \
-		and not GameManager.music_player.is_playing_miniboss_song()
+		and not GameManager.music_player.is_playing_miniboss_song() \
+		and not GameManager.music_player.fade_out \
+		and GameManager.get_state() != "Cutscene"
 	return false
 
 func play_ridearmor_song() ->void:

@@ -97,12 +97,16 @@ func stop_shot():
 			ability.EndAbility()
 
 func is_alt_fire_attacking() -> bool:
-	return (altfire_ability and altfire_ability.current_weapon is ShoulderWeapon and altfire_ability.current_weapon.is_attacking) \
-		or (legfire_ability and legfire_ability.current_weapon is ShoulderWeapon and legfire_ability.current_weapon.is_attacking)
+	for ability in [altfire_ability, legfire_ability]:
+		if ability and ability.current_weapon is ShoulderWeapon and ability.current_weapon.is_attacking:
+			return true
+	return false
 
 func is_alt_fire_freezing() -> bool:
-	return (altfire_ability and altfire_ability.current_weapon is ShoulderWeapon and altfire_ability.current_weapon.is_attacking and altfire_ability.current_weapon.freeze_movement) \
-		or (legfire_ability and legfire_ability.current_weapon is ShoulderWeapon and legfire_ability.current_weapon.is_attacking and legfire_ability.current_weapon.freeze_movement)
+	for ability in [altfire_ability, legfire_ability]:
+		if ability and ability.current_weapon is ShoulderWeapon and ability.current_weapon.is_attacking and ability.current_weapon.freeze_movement:
+			return true
+	return false
 
 func make_invisible():
 	Log ("invisible")

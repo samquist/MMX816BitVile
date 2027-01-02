@@ -37,5 +37,6 @@ func update_colors(_n = null) -> void:
 		material.set_shader_param("Flash",0)
 		material.set_shader_param("Charge",0)
 		material.set_shader_param("Alpha",1)
-		$"../lives_icon".material = material
+		for part in armor_parts:
+			part.material = material
 	

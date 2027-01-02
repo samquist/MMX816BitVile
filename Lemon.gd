@@ -2,9 +2,14 @@ extends WeaponShot
 class_name Lemon
 
 var hit_time := 0.0
+var max_range := 0.0
+var owner_node
 
 func _physics_process(delta: float) -> void:
 	process_hittime(delta)
+	if active and max_range > 0.0 and is_instance_valid(owner_node):
+		if abs(global_position.x - owner_node.global_position.x) >= max_range:
+			destroy()
 
 func references_setup(direction):
 	set_direction(direction)

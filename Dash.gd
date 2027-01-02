@@ -13,14 +13,24 @@ var _dash
 var emitted_dash  := false
 var left_ground_timer := 0.0
 var can_dash := true
+const ram_sfx = preload("res://src/Sounds/Ridearmor - Punch.ogg")
+var recoil_timer := 0.0
+var recoil_speed := 0.0
+var recoil_tween : SceneTreeTween
+var ram_sound : AudioStreamPlayer
 
-export var shot_pos_adjust := Vector2 (18,4)
+export var shot_pos_adjust := Vector2 (6,4)
 func get_shot_adust_position() -> Vector2:
 	return shot_pos_adjust
 
 func _ready() -> void:
 	sprite_effect = get_node("duringImage")
 	ghost_particle = get_node("particles2D")
+	ram_sound = AudioStreamPlayer.new()
+	ram_sound.stream = ram_sfx
+	ram_sound.volume_db = -8.0
+	ram_sound.bus = "SFX"
+	add_child(ram_sound)
 	
 func get_activation_leeway_time() -> float:
 	return leeway
@@ -36,6 +46,9 @@ func _Setup() -> void:
 	changed_animation = false
 	left_ground_timer = 0
 	can_dash = true
+	recoil_timer = 0.0
+	if recoil_tween:
+		recoil_tween.kill()
 	deactivate_low_jumpcasts()
 	jumpcast_timer = 0
 
@@ -49,6 +62,16 @@ func emit_dash_particle():
 		emitted_dash = true
 
 func _Update(_delta: float) -> void:
+	if recoil_timer > 0.0:
+		recoil_timer -= _delta
+		character.set_horizontal_speed(recoil_speed)
+		if character.animatedSprite.frames.has_animation("damage_resist"):
+			character.animatedSprite.animation = "damage_resist"
+			character.animatedSprite.frame = 9
+			character.animatedSprite.playing = false
+		if recoil_timer <= 0.0:
+			EndAbility()
+		return
 	process_invulnerability()
 	increase_left_ground_timer(_delta)
 	if can_dash and should_dash():
@@ -57,6 +80,8 @@ func _Update(_delta: float) -> void:
 		emit_dash_particle()
 		if not character.is_on_floor():
 			character.set_vertical_speed(0)
+		if check_dash_ram():
+			return
 	else:
 		can_dash = false
 		if left_ground_timer == 0.0: #not left_ground:
@@ -92,19 +117,70 @@ func change_animation_if_falling(_s) -> void:
 	character.start_dashfall()
 
 func _Interrupt():
+	recoil_timer = 0.0
+	if recoil_tween:
+		recoil_tween.kill()
+	character.animatedSprite.playing = true
 	if not changed_animation:
 		character.call_deferred("increase_hitbox")
 	emit_particles(particles,false)
 	invulnerable(false)
 	._Interrupt()
 
+var damage_to_bosses := 2.0
+
+func get_facing_direction() -> int:
+	return character.get_facing_direction()
+
+func check_dash_ram() -> bool:
+	if not ("has_mkii_arms" in character and character.has_mkii_arms):
+		return false
+	character.set_invulnerability(0.05)
+	for node in get_tree().get_nodes_in_group("Enemies"):
+		if not is_instance_valid(node):
+			continue
+		var dmg = node if node is EnemyDamage else node.get_node_or_null("Damage")
+		if dmg and dmg is EnemyDamage and dmg.active and dmg.character.has_health():
+			var hit_area = dmg.custom_hitbox if ("custom_hitbox" in dmg and dmg.custom_hitbox) else dmg.area2D
+			var hit = false
+			if hit_area and hit_area.overlaps_body(character):
+				hit = true
+			elif abs(dmg.character.global_position.x - character.global_position.x) < 22.0 and abs(dmg.character.global_position.y - character.global_position.y) < 22.0:
+				hit = true
+			if hit:
+				dmg.damage(5.0, self)
+				ram_sound.play()
+				character.set_invulnerability(0.25)
+				if dmg.character.has_health():
+					start_recoil()
+					return true
+	return false
+
+func start_recoil() -> void:
+	can_dash = false
+	recoil_timer = 0.25
+	recoil_speed = -character.get_facing_direction() * (horizontal_velocity / 4.0)
+	character.set_horizontal_speed(recoil_speed)
+	character.set_vertical_speed(-280.0, false)
+	if character.animatedSprite.frames.has_animation("damage_resist"):
+		character.animatedSprite.animation = "damage_resist"
+		character.animatedSprite.frame = 9
+		character.animatedSprite.playing = false
+	if recoil_tween:
+		recoil_tween.kill()
+	recoil_tween = create_tween()
+	recoil_tween.tween_method(character, "set_vertical_speed", -280.0, 0.0, 0.25)
+	emit_particles(particles, false)
+	invulnerable(false)
+
 func invulnerable(state : bool):
 	if upgraded and invulnerability_duration > 0:
 		if state:
-			character.add_invulnerability(name)
+			if not name in character.toggleable_invulnerabilities:
+				character.toggleable_invulnerabilities.append(name)
 		else:
-			character.remove_invulnerability(name)
-		sprite_effect.visible = state
+			character.toggleable_invulnerabilities.erase(name)
+		sprite_effect.visible = false
 		ghost_particle.emitting = state
 
 
@@ -125,6 +201,8 @@ func _StartCondition() -> bool:
 	return false
 
 func _EndCondition() -> bool:
+	if recoil_timer > 0.0:
+		return false
 	if facing_a_wall():
 		return true
 	

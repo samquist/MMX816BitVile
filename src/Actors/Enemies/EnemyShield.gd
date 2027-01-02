@@ -42,6 +42,10 @@ func should_react() -> bool:
 
 func react(_body: Node) -> void:
 	for projectile in colliding_projectiles:
+		if "bypass_shield" in projectile:
+			continue
+		if "SqueezeBomb" in projectile.name and "Trilobyte" in character.name:
+			continue
 		if "has_deflectable" in projectile and projectile.has_deflectable:
 			if not "Laser" in projectile.name:
 				Log("Deflectable detected in " + projectile.name)

@@ -563,7 +563,7 @@ disable_after_usage = true
 _desperation = NodePath("../FireWalls")
 _collider = NodePath("../RoosterCollider")
 boss_sprites = ExtResource( 16 )
-weakness = "DriftDiamond"
+weakness = "GoGetterRight"
 
 [node name="Manowar" type="Node2D" parent="."]
 script = ExtResource( 11 )

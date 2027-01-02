@@ -22,11 +22,9 @@ func display(current_weapon) -> void:
 	emit_signal("displayed",current_weapon)
 
 func is_exception(current_weapon) -> bool:
-	if "Buster" in current_weapon.name:
-		return true
-	#if "XDrive" in current_weapon.name:
-	#	return true
-	return false
+	if current_weapon.name == "XDrive" or current_weapon.name == "GigaCrash":
+		return false
+	return true
 
 func _process(_delta: float) -> void:
 	if weapon:

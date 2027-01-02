@@ -2,6 +2,8 @@ extends Character
 
 export var skip_intro := false
 
+const muzzle_flash = preload("res://src/Actors/Weapons/Projectiles/MuzzleFlash.tscn")
+
 var current_armor = ["no_head", "no_body", "no_arms", "no_legs"]
 var armor_sprites = []
 var flash_timer := 0.0
@@ -12,6 +14,11 @@ var raycast_down : RayCast2D
 var colliding := true
 var using_upgrades := false
 var grabbed := false
+var has_frozen_castle := false
+var has_speed_devil := false
+var has_v_head := false
+var has_v_arms := false
+var has_mkii_arms := false
 onready var lowjumpcast: Label = $lowjumpcast
 
 signal walljump                  
@@ -143,29 +150,18 @@ func process_flash(delta):
 func equip_hermes_head_parts():
 	get_node("Charge").charge_time_reduction = 0.47
 	get_node("JumpDamage").deactivate()
+	has_v_head = true
 
 func equip_hermes_body_parts():
 	var dmg = get_node("Damage")
-	dmg.damage_reduction = 33 #used to be 25
 	dmg.prevent_knockbacks = false
 	dmg.conflicting_moves = ["Death", "WallSlide", "Ride"]
 	get_node("LifeSteal").activate()
+	update_defense()
 
-func equip_hermes_arms_parts(): #triple shot
-	var cannon = get_node("Shot")
-	var hermes_Buster = cannon.get_node("Hermes Buster")
-	var icarus_Buster = cannon.get_node("Icarus Buster")
-	var altfire = get_node("AltFire")
-	
-	hermes_Buster.active = true
-	icarus_Buster.active = false
-	cannon.upgraded = true
-	cannon.infinite_charged_ammo = false
-	cannon.infinite_regular_ammo = true
-	cannon.update_list_of_weapons()
-	cannon.set_current_weapon(hermes_Buster)
-	altfire.switch_to_hermes()
-	#get_node("Charge").level_4_charge = 2.8
+func equip_hermes_arms_parts():
+	has_v_arms = true
+	has_mkii_arms = false
 
 func equip_hermes_legs_parts(): #ghost dash
 	var dash = get_node("Dash")
@@ -181,31 +177,22 @@ func equip_hermes_legs_parts(): #ghost dash
 func equip_icarus_head_parts():
 	get_node("Charge").charge_time_reduction = 0.2
 	get_node("JumpDamage").activate()
+	has_v_head = false
 
 func equip_icarus_body_parts():
 	var dmg = get_node("Damage")
-	dmg.damage_reduction = 50 #used to be 40
 	dmg.prevent_knockbacks = true
 	dmg.conflicting_moves = ["Death", "Nothing"]
 	get_node("LifeSteal").deactivate()
+	update_defense()
 
-func equip_icarus_arms_parts(): #laser shot
-	var cannon = get_node("Shot")
-	var icarus_Buster = cannon.get_node("Icarus Buster")
-	var hermes_Buster = cannon.get_node("Hermes Buster")
-	var altfire = get_node("AltFire")
-	icarus_Buster.active = true
-	hermes_Buster.active = false
-	cannon.upgraded = true
-	cannon.infinite_charged_ammo = true
-	cannon.infinite_regular_ammo = false
-	cannon.update_list_of_weapons()
-	cannon.set_current_weapon(icarus_Buster)
-	altfire.switch_to_icarus()
-	#get_node("Charge").level_4_charge = 3.25
+func equip_icarus_arms_parts():
+	has_mkii_arms = true
+	has_v_arms = false
 
 func equip_icarus_legs_parts(): #double jump
 	get_node("Dash").upgraded = true
+	get_node("Dash").dash_duration = 0.35
 	get_node("Dash").invulnerability_duration = 0.475
 	get_node("AirJump").set_max_air_jumps(0)
 	get_node("AirDash").max_airdashes = 1
@@ -248,8 +235,27 @@ func equip_parts(collectible : String):
 func is_weapon(collectible : String) -> bool:
 	return "weapon" in collectible
 
+func update_defense() -> void:
+	var dmg = get_node("Damage")
+	if "icarus_body" in current_armor:
+		dmg.damage_reduction = 60 if has_frozen_castle else 50
+	elif "hermes_body" in current_armor:
+		dmg.damage_reduction = 50 if has_frozen_castle else 33
+	else:
+		dmg.damage_reduction = 33 if has_frozen_castle else 0
+
 func equip_weapon(collectible : String) -> void:
 	get_node("Shot").unlock_weapon(collectible)
+	if altfire_ability:
+		altfire_ability.unlock_weapon(collectible)
+	if legfire_ability:
+		legfire_ability.unlock_weapon(collectible)
+	if collectible == "trilobyte_weapon":
+		has_frozen_castle = true
+		update_defense()
+	elif collectible == "manowar_weapon" and not has_speed_devil:
+		has_speed_devil = true
+		get_node("Walk").horizontal_velocity *= 1.1
 	
 func get_current_weapon():
 	return get_node("Shot").current_weapon
@@ -293,7 +299,23 @@ func is_armor_part(collectible : String) -> bool:
 	return "icarus" in collectible or "hermes" in collectible
 
 func finished_equipping() -> void:
-	get_node("Shot").update_list_of_weapons()
+	var shot = get_node("Shot")
+	shot.update_list_of_weapons()
+	var saved_arm = GlobalVariables.get("equipped_arm")
+	if saved_arm:
+		var w = shot.get_node_or_null(saved_arm)
+		if w and w.active:
+			shot.set_current_weapon(w)
+	var saved_shoulder = GlobalVariables.get("equipped_shoulder")
+	if saved_shoulder and altfire_ability:
+		var w = altfire_ability.get_node_or_null(saved_shoulder)
+		if w and w.active:
+			altfire_ability.equip_weapon(w)
+	var saved_leg = GlobalVariables.get("equipped_leg")
+	if saved_leg and legfire_ability:
+		var w = legfire_ability.get_node_or_null(saved_leg)
+		if w and w.active:
+			legfire_ability.equip_weapon(w)
 
 func has_any_upgrades() -> bool:
 	return true
@@ -398,3 +420,8 @@ func stop_forced_movement(forcer = null):
 	if not is_executing("Ride"):
 		emit_signal("stop_forced_movement", forcer)
 		grabbed = false
+
+func spawn_muzzle_flash(color_idx : int, offset_pos : Vector2, angle_rad := 0.0) -> void:
+	var flash_fx = muzzle_flash.instance()
+	add_child(flash_fx)
+	flash_fx.setup(color_idx, offset_pos, get_facing_direction(), angle_rad)

@@ -21,7 +21,7 @@ func _ready() -> void:
 func play_animation_on_initialize():
 	if prevent_knockbacks:
 		return
-	if damage_reduction > 0.0:
+	if damage_reduction > 0.0 and character.animatedSprite.frames.has_animation("damage_resist"):
 		play_animation("damage_resist")
 	else:
 		.play_animation_on_initialize()

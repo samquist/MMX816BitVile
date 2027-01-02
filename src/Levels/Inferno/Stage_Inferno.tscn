@@ -7,7 +7,7 @@
 [ext_resource path="res://src/System/StateCamera.tscn" type="PackedScene" id=5]
 [ext_resource path="res://src/Sounds/OST - boss.ogg" type="AudioStream" id=6]
 [ext_resource path="res://src/Sounds/OST - Capsule.ogg" type="AudioStream" id=7]
-[ext_resource path="res://src/Sounds/OST - Stage Clear.ogg" type="AudioStream" id=8]
+[ext_resource path="res://src/Sounds/Stage Clear - Vile.ogg" type="AudioStream" id=8]
 [ext_resource path="res://src/Objects/FlyingPlatform/RoosterGuidedPlatform.tscn" type="PackedScene" id=9]
 [ext_resource path="res://src/Levels/Test/test_tileset.tres" type="TileSet" id=10]
 [ext_resource path="res://src/Objects/LifeUp.tscn" type="PackedScene" id=11]

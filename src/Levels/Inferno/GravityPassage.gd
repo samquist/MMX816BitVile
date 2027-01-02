@@ -8,7 +8,7 @@ onready var remains_particles: Particles2D = $remains_particles
 var emitted_signal := false
 
 func _on_area2D_body_entered(body: Node) -> void:
-	if "SqueezeBomb" in body.name and not emitted_signal:
+	if "GoGetterRight" in body.name and not emitted_signal:
 		emit_signal("opened")
 		emitted_signal = true
 		sprite.material.set_shader_param("Alpha_Blink",1)

@@ -13,7 +13,7 @@ func _on_damage_detector_body_entered(body: Node) -> void:
 	if "BlastLaunch" in body.name:
 		body.hit(self)
 		call_deferred("destroy")
-	elif "IntenseExplosion" in body.name:
+	elif "HumerusExplosion" in body.name:
 		call_deferred("destroy")
 	elif "CrystalBouncerCharged" in body.name:
 		call_deferred("destroy")

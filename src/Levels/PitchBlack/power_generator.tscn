@@ -19,7 +19,7 @@ extents = Vector2( 46, 51 )
 [node name="PowerGenerator" type="Node2D"]
 
 [node name="lamp" type="Sprite" parent="."]
-position = Vector2( 64, -38 )
+position = Vector2( 64, -40 )
 texture = ExtResource( 4 )
 
 [node name="wall" type="Sprite" parent="."]

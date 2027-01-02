@@ -6,8 +6,9 @@ export var debugging := false
 export var debug_visual := false
 export var activate_after_intro := true
 export var weakenesses : Array
+export var resistances : Array
 export var weakness_multiplier := 1.0
-const normal_invulnerability_time := 0.06
+const normal_invulnerability_time := 0.18
 const weakness_invulnerability_time := 1.75
 const charged_weakness_invul_time := 2.15
 const normal_flash_time := 0.35
@@ -67,15 +68,31 @@ func reduce_health(_damage, inflicter) -> void:
 	if is_weakness(inflicter):
 		dmg_value = handle_weakness(inflicter) 
 	else:
+		if is_resistance(inflicter):
+			dmg_value *= 0.75
+		if "Manowar" in character.name and (inflicter is FrontRunner or "OpticShield" in inflicter.name or "DarkArrow" in inflicter.name):
+			dmg_value = 1
 		character.reduce_health(dmg_value)
-		max_flash_time = normal_flash_time
-		invulnerability_time = normal_invulnerability_time
+		if inflicter is Lemon and not inflicter is FrontRunner:
+			invulnerability_time = 0.7
+		else:
+			invulnerability_time = normal_invulnerability_time
+		max_flash_time = max(normal_flash_time, invulnerability_time)
 	emit_signal("took_damage")
 	emit_signal("got_hit",inflicter)
 	increment_pds(dmg_value)
+	if character.has_health() and GameManager.is_player_in_scene() and GameManager.player.has_v_arms:
+		if inflicter is FrontRunner or "OpticShield" in inflicter.name or "DarkArrow" in inflicter.name:
+			stun_enemy(0.35)
 
 func is_weakness(inflicter) -> bool:
 	for word in weakenesses:
+		if word in inflicter.name:
+			return true
+	return false
+
+func is_resistance(inflicter) -> bool:
+	for word in resistances:
 		if word in inflicter.name:
 			return true
 	return false
@@ -162,7 +179,7 @@ func should_ignore_damage (inflicter) -> bool:
 	if only_on_screen and not GameManager.is_on_screen(character.global_position):
 		return true
 	if ignore_nearby_hits and character.has_shield():
-		if inflicter.is_in_group("Props") or "bypass_shield" in inflicter:
+		if inflicter.is_in_group("Props") or "bypass_shield" in inflicter or ("SqueezeBomb" in inflicter.name and "Trilobyte" in character.name):
 			#print("BYPASS SHIELD DETECTED")
 			return false
 		return true

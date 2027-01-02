@@ -17,13 +17,12 @@ z_index = 6
 collision_layer = 4
 collision_mask = 0
 script = ExtResource( 2 )
-damage = 8.0
-damage_to_bosses = 8.0
+damage = 5.0
+damage_to_bosses = 10.0
 damage_to_weakness = 15.0
-horizontal_velocity = 380.0
+horizontal_velocity = 408.0
 time_outside_screen = 0.3
 fire_sound = ExtResource( 3 )
-break_guards = true
 
 [node name="animatedSprite" type="AnimatedSprite" parent="."]
 frames = ExtResource( 1 )
@@ -49,8 +48,7 @@ process_material = ExtResource( 7 )
 
 [node name="audioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
 pause_mode = 2
-volume_db = -13.761
-pitch_scale = 0.7
+volume_db = 4.0
 bus = "SFX"
 
 [node name="Hit Particle" parent="." instance=ExtResource( 4 )]

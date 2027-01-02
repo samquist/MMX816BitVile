@@ -12,9 +12,7 @@ func _ready() -> void:
 func initialize():
 	emit_signal("initialize")
 	reset()
-	Tools.timer(6.5,"start",self,null,true)
-	Tools.timer(8.2,"flash",self,null,true)
-	
+	Tools.timer(1.2,"flash",self,null,true)
 
 func reset() -> void:
 	emit_signal("reset")
@@ -24,8 +22,6 @@ func start() -> void:
 
 func flash() -> void:
 	emit_signal("flash")
-	GameManager.pause("weapon_get")
-
 
 func _on_Armor_defined_weapon(weapon) -> void:
 	emit_signal("weapon_defined",weapon)

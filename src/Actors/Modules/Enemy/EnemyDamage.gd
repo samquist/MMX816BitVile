@@ -17,6 +17,10 @@ var damage_reduction := 1.0
 
 export var max_flash_time := 0.035
 var i_timer := 0.0 #independent timer
+const stun_spark_frames = preload("res://src/Actors/Weapons/Projectiles/v_paralysis.tres")
+var stun_timer := 0.0
+var stun_cooldown := 0.0
+var stun_vfx : AnimatedSprite
 
 
 var dps_timer := 0.0 #dps for debug
@@ -28,6 +32,12 @@ signal dps (value)
 signal got_hit(inflicter)
 
 func _ready() -> void:
+	var sfx = get_node_or_null("audioStreamPlayer2D")
+	if sfx and sfx.stream:
+		if sfx.stream.resource_path.ends_with("/HIT.wav"):
+			sfx.volume_db += 7.0
+		elif sfx.stream.resource_path.ends_with("/HIT_BOSS.wav"):
+			sfx.volume_db += 5.5
 	if active:
 		if not is_in_group("Enemies"):
 			add_to_group("Enemies", true)
@@ -89,6 +99,36 @@ func reduce_health(damage, inflicter) -> void:
 	emit_signal("got_hit",inflicter)
 	character.reduce_health(dmg_value)
 	increment_pds(dmg_value)
+	if inflicter is Lemon and not inflicter is FrontRunner:
+		character.set_invulnerability(0.11)
+	if character.has_health() and GameManager.is_player_in_scene() and GameManager.player.has_v_arms:
+		if inflicter is FrontRunner or "OpticShield" in inflicter.name or "DarkArrow" in inflicter.name:
+			stun_enemy(0.45)
+
+func stun_enemy(duration : float) -> void:
+	if stun_timer > 0.0 or stun_cooldown > 0.0:
+		return
+	stun_timer = duration
+	character.set_physics_process(false)
+	animatedSprite.playing = false
+	if not stun_vfx:
+		stun_vfx = AnimatedSprite.new()
+		stun_vfx.frames = stun_spark_frames
+		stun_vfx.z_index = 10
+		character.add_child(stun_vfx)
+	stun_vfx.position = animatedSprite.position
+	stun_vfx.frame = 0
+	stun_vfx.visible = true
+	stun_vfx.play("default")
+
+func end_stun() -> void:
+	stun_timer = 0.0
+	stun_cooldown = 1.0
+	character.set_physics_process(true)
+	animatedSprite.playing = true
+	if stun_vfx:
+		stun_vfx.stop()
+		stun_vfx.visible = false
 
 func should_call_hit(inflicter) -> bool:
 	return should_be_damaged(inflicter)
@@ -119,6 +159,12 @@ func should_ignore_damage (inflicter) -> bool:
 
 func _physics_process(delta: float) -> void:
 	calculate_dps(delta)
+	if stun_timer > 0.0:
+		stun_timer -= delta
+		if stun_timer <= 0.0 or not character.has_health():
+			end_stun()
+	elif stun_cooldown > 0.0:
+		stun_cooldown -= delta
 	if i_timer != 0:
 		i_timer = i_timer + delta
 	if should_stop_blinking():
@@ -175,6 +221,8 @@ func visible() -> void:
 
 func deactivate():
 	#can_get_hit = false
+	if stun_timer > 0.0:
+		end_stun()
 	active = false
 	$"../area2D/collisionShape2D".call_deferred("set_disabled",true)
 

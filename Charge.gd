@@ -81,8 +81,6 @@ func BANDAID_stop_audio_if_not_executing():
 func _StartCondition() -> bool:
 	if not current_weapon:
 		update_current_weapon(arm_cannon.current_weapon)
-	if current_weapon is Buster and not current_weapon.can_charge:
-		return false
 	if current_weapon is BossWeapon and not arm_cannon.upgraded:
 		return false
 	if not character.is_executing("Ride") and not character.block_charging:

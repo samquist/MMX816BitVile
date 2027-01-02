@@ -1,202 +1,166 @@
 extends Node2D
 
-export var show_head := false
-export var show_body := false
-export var show_arms := false
-export var show_legs := false
-var last_armor_collected := "nothing"
+export var nogun_texture : Texture
+export var gun_texture : Texture
 
-export var NeutralColor1 : Color
-export var NeutralColor2 : Color
-export var NeutralColor3 : Color
-export var HermesColor1 : Color
-export var HermesColor2 : Color
-export var HermesColor3 : Color
-export var IcarusColor1 : Color
-export var IcarusColor2 : Color
-export var IcarusColor3 : Color
-export var BodyColor1 : Color
-export var BodyColor2 : Color
-onready var NeutralColors = [NeutralColor1,NeutralColor2,NeutralColor3]
-onready var HermesColors = [HermesColor1,HermesColor2,HermesColor3]
-onready var IcarusColors = [IcarusColor1,IcarusColor2,IcarusColor3]
-onready var BodyColors = [Color.pink, BodyColor1,BodyColor2]
-var transition_time = 0.0
+export var hermes_gun_texture : Texture
+export var icarus_gun_texture : Texture
+export var hermes_head_texture : Texture
+export var icarus_head_texture : Texture
+export var hermes_body_texture : Texture
+export var icarus_body_texture : Texture
+export var hermes_arms_texture : Texture
+export var icarus_arms_texture : Texture
+export var hermes_legs_texture : Texture
+export var icarus_legs_texture : Texture
+
+const sprite_dir = "res://src/Actors/Player/x_sprites/"
+
+var base_frames : SpriteFrames
+var leftarm_frames : SpriteFrames
+var leftarm_missile_frames : SpriteFrames
+var leftarm_punch_frames : SpriteFrames
+
+var normal_layer_frames = {}
+var leftarm_layer_frames = {}
+var missile_arms_frames : SpriteFrames
+var punch_arms_frames : SpriteFrames
 
 onready var character = get_parent()
+onready var shot_ability = character.get_node("Shot")
 onready var playerSprite = character.get_node("animatedSprite")
-onready var head_armor = playerSprite.get_node("head_armor")
-onready var body_armor = playerSprite.get_node("body_armor")
-onready var arms_armor = playerSprite.get_node("arms_armor")
-onready var cann_armor = playerSprite.get_node("cannon_armor")
-onready var legs_armor = playerSprite.get_node("legs_armor")
-onready var armor = [head_armor,body_armor,arms_armor,cann_armor,legs_armor]
+onready var gun_sprite = playerSprite.get_node("gun")
+onready var head_sprite = playerSprite.get_node("head")
+onready var body_sprite = playerSprite.get_node("body")
+onready var arms_sprite = playerSprite.get_node("arms")
+onready var legs_sprite = playerSprite.get_node("legs")
+onready var layers = [legs_sprite, body_sprite, head_sprite, arms_sprite, gun_sprite]
 
 func _ready() -> void:
-	Event.listen("collected", self, "collected")
-	Event.listen("x_appear", self, "flash_family_colors")
+	if not nogun_texture:
+		return
+	base_frames = playerSprite.frames
+	leftarm_frames = shot_ability.arm_pointing_sprites
+	var nogun_frames = make_frames(base_frames, nogun_texture)
+	leftarm_missile_frames = make_frames(leftarm_frames, load(sprite_dir + "x_leftarm_missile.png"))
+	leftarm_punch_frames = make_frames(leftarm_frames, load(sprite_dir + "x_leftarm_punch.png"))
+	var anim = playerSprite.animation
+	playerSprite.frames = nogun_frames
+	playerSprite.animation = anim
+	shot_ability.normal_sprites = nogun_frames
+	character.get_node("AltFire").normal_sprites = nogun_frames
+	character.get_node("LegFire").normal_sprites = nogun_frames
+	for sprite in layers:
+		sprite.playing = false
+		sprite.visible = false
+	set_layer(gun_sprite, gun_texture)
+	character.listen("equipped_armor", self, "update_armor_palette")
+	update_armor_palette()
 
-func collected(collectible : String):
-	if "hermes" in collectible:
-		last_armor_collected = collectible.replace("hermes_","")
-	elif "icarus" in collectible:
-		last_armor_collected = collectible.replace("icarus_","")
+func update_armor_palette() -> void:
+	var full = character.is_full_armor()
+	var base_pal = load(sprite_dir + "x_base_palette.png")
+	var swap_pal = null
+	if full == "hermes":
+		swap_pal = load(sprite_dir + "x_v_palette.png")
+	elif full == "icarus":
+		swap_pal = load(sprite_dir + "x_mkii_palette.png")
+	var all_sprites = [playerSprite] + layers
+	for sprite in all_sprites:
+		if sprite.material:
+			sprite.material.set_shader_param("base_palette", base_pal)
+			sprite.material.set_shader_param("swap_palette", swap_pal if swap_pal else base_pal)
+			sprite.material.set_shader_param("use_palette_swap", swap_pal != null)
 
+func display(part_name : String) -> void:
+	if part_name == "hermes_body":
+		set_layer(gun_sprite, hermes_gun_texture)
+		set_layer(body_sprite, hermes_body_texture)
+	elif part_name == "icarus_body":
+		set_layer(gun_sprite, icarus_gun_texture)
+		set_layer(body_sprite, icarus_body_texture)
+	elif part_name == "hermes_head":
+		set_layer(head_sprite, hermes_head_texture)
+	elif part_name == "icarus_head":
+		set_layer(head_sprite, icarus_head_texture)
+	elif part_name == "hermes_arms":
+		set_layer(arms_sprite, hermes_arms_texture, sprite_dir + "x_v_arms_leftarm.png")
+		missile_arms_frames = make_frames(leftarm_frames, load(sprite_dir + "x_v_arms_leftarm_missile.png"))
+		punch_arms_frames = make_frames(leftarm_frames, load(sprite_dir + "x_v_arms_leftarm_punch.png"))
+	elif part_name == "icarus_arms":
+		set_layer(arms_sprite, icarus_arms_texture, sprite_dir + "x_mkii_arms_leftarm.png")
+		missile_arms_frames = make_frames(leftarm_frames, load(sprite_dir + "x_mkii_arms_leftarm_missile.png"))
+		punch_arms_frames = make_frames(leftarm_frames, load(sprite_dir + "x_mkii_arms_leftarm_punch.png"))
+	elif part_name == "hermes_legs":
+		set_layer(legs_sprite, hermes_legs_texture)
+	elif part_name == "icarus_legs":
+		set_layer(legs_sprite, icarus_legs_texture)
 
-func display(full_part_name : String):
-	var part_location = full_part_name.replace("icarus_","").replace("hermes_","")
-	call("display_" + part_location)
-	
-	for part in armor:
-		if part_location in part.name:
-			if "icarus" in full_part_name:
-				if is_using_full_set():
-					apply_family_color("icarus")
-					part.family = "icarus"
-				else:
-					change_colors(part,IcarusColors)
-					turn_yellow_over_time()
-					part.family = "icarus"
-			elif "hermes" in full_part_name:
-				if is_using_full_set():
-					apply_family_color("hermes")
-					part.family = "hermes"
-				else:
-					change_colors(part,HermesColors)
-					turn_yellow_over_time()
-					part.family = "hermes"
+func set_layer(sprite : AnimatedSprite, tex : Texture, leftarm_path := "") -> void:
+	if not tex:
+		normal_layer_frames.erase(sprite)
+		leftarm_layer_frames.erase(sprite)
+		sprite.frames = null
+		sprite.visible = false
+		return
+	normal_layer_frames[sprite] = make_frames(base_frames, tex)
+	if leftarm_path != "":
+		var la_tex = load(leftarm_path)
+		if la_tex:
+			leftarm_layer_frames[sprite] = make_frames(leftarm_frames, la_tex)
+	sprite.frames = normal_layer_frames[sprite]
+	sprite.animation = playerSprite.animation
+	sprite.frame = playerSprite.frame
 
-func flash_family_colors():
-	if not is_using_full_set():
-		for part in armor:
-			if part.family == "icarus":
-				change_colors(part,IcarusColors)
-				turn_yellow_over_time()
-			elif part.family == "hermes":
-				change_colors(part,HermesColors)
-				turn_yellow_over_time()
-
-func apply_family_color(family_name : String) -> void:
-	for part in armor:
-		part.stop_going_to_neutral_colors()
-		if "neutral" in family_name:
-			change_colors(part,NeutralColors)
-		elif "icarus" in family_name:
-			change_colors(part,IcarusColors)
-		elif "hermes" in family_name:
-			change_colors(part,HermesColors)
-
-func change_colors(part, new_colors):
-	part.material.set_shader_param("R_MainColor4", new_colors[0])
-	part.material.set_shader_param("R_MainColor5", new_colors[1])
-	part.material.set_shader_param("R_MainColor6", new_colors[2])
+func make_frames(source_frames : SpriteFrames, tex : Texture) -> SpriteFrames:
+	var frames = SpriteFrames.new()
+	frames.resource_name = source_frames.resource_name
+	frames.remove_animation("default")
+	for anim in source_frames.get_animation_names():
+		frames.add_animation(anim)
+		frames.set_animation_speed(anim, source_frames.get_animation_speed(anim))
+		frames.set_animation_loop(anim, source_frames.get_animation_loop(anim))
+		for i in range(source_frames.get_frame_count(anim)):
+			var frame_tex = source_frames.get_frame(anim, i)
+			if frame_tex is AtlasTexture:
+				var at = AtlasTexture.new()
+				at.atlas = tex
+				at.region = frame_tex.region
+				at.margin = frame_tex.margin
+				at.filter_clip = frame_tex.filter_clip
+				frames.add_frame(anim, at)
+			else:
+				frames.add_frame(anim, frame_tex)
+	return frames
 
 func _process(_delta: float) -> void:
-	handle_armor_visibleness()
-	synchronize_part_animations(character.get_animation())
-	synchronize_shaders()
-
-func is_using_full_set():
-	var icarus_parts := 0
-	var hermes_parts := 0
-	for part in character.current_armor:
-		if "icarus" in part:
-			icarus_parts += 1
-		elif "hermes" in part:
-			hermes_parts += 1
-	return icarus_parts == 4 or hermes_parts == 4
-
-func turn_yellow_over_time():
-	for part in armor:
-		part.go_to_neutral_colors()
-
-func synchronize_shaders() -> void:
-	var _chargecolor = character.animatedSprite.material.get_shader_param("Color")
-	var _charge = character.animatedSprite.material.get_shader_param("Charge")
-	var _alpha = character.animatedSprite.material.get_shader_param("Alpha")
-	var _flash = character.animatedSprite.material.get_shader_param("Flash")
-	
-	for part in armor:
-		part.material.set_shader_param("Color", _chargecolor)
-		part.material.set_shader_param("Charge", _charge)
-		part.material.set_shader_param("Alpha", _alpha)
-		part.material.set_shader_param("Flash", _flash)
-
-
-func synchronize_part_animations(character_animation :String)-> void:
-	var anim_to_play
-	if character_animation == "recover" and is_shooting():
-		anim_to_play = "shot_recover"
-	else:
-		anim_to_play = character_animation
-	
-	for part in armor:
-		if "armor" in character_animation:
-			if last_armor_collected in part.name:
-				play_animation_on_part(part, anim_to_play)
+	var wname = shot_ability.current_weapon.name if shot_ability.current_weapon else ""
+	var target_pointing = leftarm_frames
+	if wname == "BlastLauncher":
+		target_pointing = leftarm_missile_frames
+	elif wname == "DriftDiamond":
+		target_pointing = leftarm_punch_frames
+	if shot_ability.arm_pointing_sprites != target_pointing:
+		shot_ability.arm_pointing_sprites = target_pointing
+		if playerSprite.frames.resource_name == "pointing_cannon":
+			playerSprite.frames = target_pointing
+	var shooting = playerSprite.frames.resource_name == "pointing_cannon"
+	for sprite in layers:
+		var target_frames = null
+		if shooting:
+			if sprite == arms_sprite and wname == "BlastLauncher" and missile_arms_frames:
+				target_frames = missile_arms_frames
+			elif sprite == arms_sprite and wname == "DriftDiamond" and punch_arms_frames:
+				target_frames = punch_arms_frames
+			else:
+				target_frames = leftarm_layer_frames.get(sprite, null)
 		else:
-			play_animation_on_part(part, anim_to_play)
-
-func play_animation_on_part(part, anim_to_play):
-	if get_animation(part) != anim_to_play:
-		part.play(anim_to_play)
-	if playerSprite.frame != part.frame:
-		part.frame = playerSprite.frame
-	
-
-func enable_part_visual(partname :String) -> void:
-	for part in armor:
-		if partname in part.name:
-			part.visible = true
-	
-func disable_part_visual(partname :String) -> void:
-	for part in armor:
-		if partname in part.name:
-			part.visible = false
-
-func get_animation(part) -> String:
-	return part.animation
-
-func is_shooting() -> bool:
-	return playerSprite.frames.resource_name == "pointing_cannon"
-	
-func handle_armor_visibleness():
-	head_armor.visible = show_head
-	body_armor.visible = show_body
-	legs_armor.visible = show_legs
-	swap_arms_and_cannon()
-
-func swap_arms_and_cannon():
-	if is_shooting() and show_arms:
-		arms_armor.visible = false
-		cann_armor.visible = true
-	elif not is_shooting() and show_arms:
-		arms_armor.visible = true
-		cann_armor.visible = false
-	else: #show_arms == false
-		arms_armor.visible = false
-		cann_armor.visible = false
-
-func display_head():
-	show_head = true
-
-func display_body():
-	show_body = true
-
-func display_arms():
-	show_arms = true
-
-func display_legs():
-	show_legs = true
-	
-func hide_head():
-	show_head = false
-
-func hide_body():
-	show_body = false
-
-func hide_arms():
-	show_arms = false
-
-func hide_legs():
-	show_legs = false
+			target_frames = normal_layer_frames.get(sprite, null)
+		if sprite.frames != target_frames:
+			sprite.frames = target_frames
+		sprite.visible = sprite.frames != null
+		if sprite.visible:
+			sprite.animation = playerSprite.animation
+			sprite.frame = playerSprite.frame
+			sprite.flip_h = playerSprite.flip_h
+			sprite.flip_v = playerSprite.flip_v

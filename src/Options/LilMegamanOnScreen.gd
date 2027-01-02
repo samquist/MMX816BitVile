@@ -1,4 +1,5 @@
 extends AnimatedSprite
+const muzzle_flash = preload("res://src/Actors/Weapons/Projectiles/MuzzleFlash.tscn")
 onready var option_holder: VBoxContainer = $"../Menu/OptionHolder"
 var choices : Array
 onready var shot = get_child(0)
@@ -28,6 +29,10 @@ func _process(delta: float) -> void:
 func _on_pressed(option) -> void:
 	shot.visible = true
 	shot.position = initial_shot_pos
+	
+	var flash_fx = muzzle_flash.instance()
+	add_child(flash_fx)
+	flash_fx.setup(0, Vector2(19, -1), 1, 0.0)
 	
 	var t = create_tween()
 	t.tween_property(shot,"position:x",400.0,1)

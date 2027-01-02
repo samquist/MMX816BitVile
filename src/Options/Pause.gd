@@ -3,6 +3,7 @@ onready var fader: ColorRect = $CoverScreen
 onready var bg: TextureRect = $bg
 onready var pause: TextureRect = $pause
 onready var choice: AudioStreamPlayer = $choice
+onready var equip: AudioStreamPlayer = $equip
 onready var key_config: CanvasLayer = $KeyConfig
 onready var options_menu: CanvasLayer = $OptionsMenu
 onready var achievements: CanvasLayer = $AchievementsScreen
